@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import productsRaw from '../../data/products.generated.json';
+import { site } from '../../config/site';
+import type { Product } from '../../types/product';
+import { hasOEM, isSupportedBrand } from '../../lib/product-search.mjs';
+import { getFamilyForProduct } from '../../lib/product-families';
+
+export function getStaticPaths() {
+  return (productsRaw as Product[])
+    .filter((product) => product.publicationStatus !== 'draft')
+    .map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props as { product: Product };
+if (product.redirectTo) return Astro.redirect(`/products/${product.redirectTo}/`, 301);
+
+const family = getFamilyForProduct(product);
+const productHasOem = hasOEM(product);
+const canonical = new URL(`/products/${product.slug}/`, site.domain).toString();
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  ...(productHasOem ? { sku: product.reference, mpn: product.reference } : {}),
+  url: canonical,
+  category: product.category,
+  ...(isSupportedBrand(product.brand) ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
+  ...(product.images.length ? { image: product.images.map((img) => new URL(img, site.domain).toString()) } : {}),
+  ...(product.alibabaUrl ? { sameAs: product.alibabaUrl } : {}),
+};
+const description =
+  product.description ||
+  `${product.name}${productHasOem ? ` — OEM ${product.reference}${product.referenceSuffix || ''}` : ''}. Confirm pricing and MOQ on Alibaba.`;
+const pageTitle = productHasOem ? `${product.name} ${product.reference} | Speed PWC Parts` : `${product.name} | Speed PWC Parts`;
+---
+<BaseLayout title={pageTitle} description={description} image={product.images[0]}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <section class="sku-hero">
+    <div class="container">
+      <nav class="sku-crumb mono" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/products/">Products</a><span>/</span>
+        {family && (
+          <>
+            <a href={`/products/family/${family.slug}/`}>{family.name}</a>
+            <span>/</span>
+          </>
+        )}
+        <span>{productHasOem ? product.reference : product.name}</span>
+      </nav>
+
+      {family && family.variants.length > 1 && (
+        <div class="sibling-bar">
+          <span class="mono sibling-label">Other {family.name} Sizes / OEMs:</span>
+          <div class="sibling-pills">
+            {family.variants.slice(0, 10).map((v) => (
+              <a
+                class={`sib-pill mono ${v.slug === product.slug ? 'is-current' : ''}`}
+                href={`/products/${v.slug}/`}
+              >
+                {v.displayOem}{v.spec?.sizeBadge ? ` · ${v.spec.sizeBadge}` : ''}
+              </a>
+            ))}
+            <a class="sib-pill sib-all" href={`/products/family/${family.slug}/`}>
+              Compare all {family.variants.length} →
+            </a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section-light sku-main">
+    <div class="container sku-grid">
+      <div class="sku-gallery-box">
+        <div class="sku-img-wrap">
+          {product.images[0] ? (
+            <a href={product.images[0]} target="_blank" rel="noopener noreferrer" aria-label="Open full product image">
+              <img src={product.images[0]} alt={product.name} width="1200" height="900" fetchpriority="high" />
+            </a>
+          ) : (
+            <span class="mono">{productHasOem ? `OEM ${product.reference}` : product.name} — Drawing pending confirmation</span>
+          )}
+        </div>
+        {product.images.length > 1 && (
+          <div class="sku-thumbs">
+            {product.images.map((img, i) => (
+              <a href={img} target="_blank" rel="noopener noreferrer" aria-label={`Open full image ${i + 1}`}>
+                <img src={img} alt="" width="140" height="100" loading="lazy" />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="sku-info-box">
+        <p class="kicker">● {isSupportedBrand(product.brand) ? `${product.brand} · ` : ''}{family?.name || product.category}</p>
+        <h1>{product.name}</h1>
+        {productHasOem && (
+          <p class="sku-oem mono">OEM <strong>{product.reference}{product.referenceSuffix || ''}</strong></p>
+        )}
+        {product.legacyReferences?.length && (
+          <p class="sku-notice">
+            Current OEM: <strong>{product.reference}</strong>. Previous numbers: {product.legacyReferences.join(', ')}.
+          </p>
+        )}
+        {product.catalogReferences?.length && (
+          <p class="sku-meta mono">Catalog codes: {product.catalogReferences.join(' / ')}</p>
+        )}
+        <p class="sku-desc">
+          {product.description ||
+            (productHasOem
+              ? `Confirm pricing, MOQ, and vehicle fitment directly on Alibaba or via the WhatsApp / Email orbs at bottom-right with OEM ${product.reference}.`
+              : 'Confirm pricing, MOQ, and vehicle fitment directly on Alibaba or via the WhatsApp / Email orbs at bottom-right.')}
+        </p>
+
+        <div class="sku-actions">
+          <a class="btn btn-primary" href={product.alibabaUrl || site.alibabaStoreUrl} target="_blank" rel="noopener noreferrer">
+            {product.alibabaUrl ? 'Check Price & MOQ on Alibaba ↗' : 'Inquire on Alibaba Store ↗'}
+          </a>
+          {family && (
+            <a
+              class="btn btn-dark"
+              href={productHasOem ? `/products/family/${family.slug}/?oem=${encodeURIComponent(product.reference)}` : `/products/family/${family.slug}/`}
+            >
+              Open Interactive Size Configurator →
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sku-hero {
+    padding: 112px 0 28px;
+    background: var(--surface-1);
+    color: var(--ink-primary);
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  .sku-crumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+  }
+  .sku-crumb a:hover { color: var(--orange-text); }
+  .sibling-bar {
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--surface-card-soft);
+    border: 1px solid var(--line-subtle);
+  }
+  .sibling-label {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--orange-text);
+    margin-bottom: 10px;
+  }
+  .sibling-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sib-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-card);
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+  }
+  .sib-pill.is-current {
+    background: var(--orange-fill);
+    border-color: var(--orange-fill);
+    color: #fff;
+    font-weight: 700;
+  }
+  .sib-all {
+    background: var(--orange-soft-bg);
+    border-color: var(--orange-soft-border);
+    color: var(--orange-text);
+    font-weight: 700;
+  }
+  .sku-main { padding-top: 40px; }
+  .sku-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .sku-gallery-box,
+  .sku-info-box {
+    min-width: 0;
+    background: var(--surface-card);
+    color: var(--ink-primary);
+    border: 1px solid var(--line-subtle);
+    border-radius: 22px;
+    padding: 26px;
+  }
+  .sku-img-wrap {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line-subtle);
+    border-radius: 14px;
+    padding: 16px;
+    color: #334155;
+  }
+  .sku-img-wrap img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; display: block; }
+  .sku-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .sku-thumbs a { width: 76px; height: 56px; border: 1px solid var(--line-subtle); border-radius: 8px; background: #fff; padding: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .sku-thumbs img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; display: block; }
+  .sku-info-box h1 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+    line-height: 1.24;
+    margin: 0 0 14px;
+    color: var(--ink-primary);
+  }
+  .sku-oem { font-size: 1.12rem; color: var(--ink-muted); margin: 0 0 14px; }
+  .sku-oem strong { color: var(--orange-text); }
+  .sku-notice {
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--orange-soft-bg);
+    border: 1px solid var(--orange-soft-border);
+    font-size: 0.94rem;
+    color: var(--ink-primary);
+    margin: 0 0 14px;
+  }
+  .sku-meta { font-size: 0.92rem; color: var(--ink-muted); margin: 0 0 12px; }
+  .sku-desc { color: var(--ink-secondary); font-size: 1.02rem; line-height: 1.62; margin: 0 0 24px; }
+  .sku-actions { display: flex; flex-direction: column; gap: 10px; }
+  .sku-actions .btn { white-space: normal; text-align: center; line-height: 1.25; }
+  @media (max-width: 860px) {
+    .sku-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

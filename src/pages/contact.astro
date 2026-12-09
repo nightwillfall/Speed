@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+<BaseLayout
+  title={`Direct Contact | ${site.brandName} PWC Parts`}
+  description="Reach Speed PWC Parts directly via Alibaba, email, or WhatsApp."
+>
+  <section class="util-page">
+    <div class="container util-card">
+      <p class="kicker">● INSTANT CONTACT CHANNELS</p>
+      <h1>Reach Us From Any Page via the Bottom-Right Floating Orbs.</h1>
+      <p>
+        You no longer need a separate contact form — tap or click the floating Alibaba, Email, and WhatsApp orbs at the bottom-right corner on any page, or use the verified channels below:
+      </p>
+      <div class="contact-list mono">
+        <div><strong>Alibaba:</strong> <a href={site.alibabaStoreUrl} target="_blank" rel="noopener noreferrer">{site.alibabaStoreUrl}</a></div>
+        {site.emails.map((em, i) => (
+          <div><strong>Email {i + 1}:</strong> <a href={`mailto:${em}`}>{em}</a></div>
+        ))}
+        {site.whatsappNumbers.map((wa) => (
+          <div><strong>WhatsApp ({wa.label}):</strong> <a href={`https://wa.me/${wa.raw}`} target="_blank" rel="noopener noreferrer">{wa.display}</a></div>
+        ))}
+      </div>
+      <div class="contact-qr-grid">
+        {site.whatsappNumbers.map((wa) => (
+          <a class="contact-qr-card" href={`https://wa.me/${wa.raw}`} target="_blank" rel="noopener noreferrer">
+            <img src={wa.qr} alt={`WhatsApp QR ${wa.label} (${wa.display})`} width="220" height="220" loading="lazy" decoding="async" />
+            <span class="mono">{wa.label} · {wa.display}</span>
+          </a>
+        ))}
+      </div>
+      <a class="btn btn-primary" href="/products/">Explore Product Families →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .util-page {
+    padding: 140px 0 96px;
+    background: var(--surface-band);
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+  }
+  .util-card {
+    max-width: 740px;
+    padding: 40px;
+    border-radius: 26px;
+    background: var(--surface-card);
+    border: 1px solid var(--line-subtle);
+    color: var(--ink-primary);
+  }
+  .util-card h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: oblique;
+    font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+    line-height: 1.14;
+    margin: 0 0 16px;
+  }
+  .util-card p { color: var(--ink-muted); font-size: 1.04rem; line-height: 1.62; margin: 0 0 22px; }
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--surface-card-soft);
+    border: 1px solid var(--line-subtle);
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+  .contact-list a { color: var(--orange-text); text-decoration: underline; }
+  .contact-qr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .contact-qr-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--surface-card-soft);
+    border: 1px solid var(--line-subtle);
+    text-decoration: none;
+    color: var(--ink-primary);
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+  .contact-qr-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+  }
+  .contact-qr-card img {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #ffffff;
+    display: block;
+  }
+  .contact-qr-card span {
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  @media (max-width: 560px) {
+    .contact-qr-grid { grid-template-columns: 1fr; }
+  }
+</style>

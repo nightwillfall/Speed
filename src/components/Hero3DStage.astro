@@ -1,0 +1,325 @@
+---
+import imageManifest from '../data/image-manifest.json';
+import { getOrbitFamilies } from '../lib/product-families';
+
+const orbitFamilies = getOrbitFamilies();
+
+// Balanced 3D halo anchors surrounding the centered Jet Ski (keeps top nav & bottom corner copy completely unobstructed)
+const ANCHORS: [number, number, number][] = [
+  [-3.85, 1.48, -0.25], // Drive Shaft (top-left)
+  [-4.35, 0.15, 0.35], // Wear Ring (mid-left)
+  [-2.65, -0.78, 0.65], // Impeller (inner lower-left, clear of bottom-left text)
+  [0.12, 1.72, -0.65], // Carbon Ring Kit (upper-center halo, below navbar)
+  [3.85, 1.44, -0.25], // Gear Unit Assy (top-right)
+  [4.32, 0.18, 0.35], // Spark Plugs & Ignition (mid-right)
+  [2.72, -0.78, 0.65], // IBR Reverse System (inner lower-right, clear of bottom-right text)
+];
+
+const orbitPayload = orbitFamilies.slice(0, 7).map((fam, idx) => ({
+  slug: fam.slug,
+  name: fam.name,
+  specCount: fam.variants.length,
+  metric: fam.heroMetric,
+  href: `/products/family/${fam.slug}/`,
+  anchor: ANCHORS[idx] || [3.5, 0, 0],
+}));
+---
+<section class="hero-3d" data-hero-3d data-orbit-parts={JSON.stringify(orbitPayload)}>
+  <!-- Layer 1: Luminous Arctic-Cyan to Speed-Sunset-Orange Sky Backdrop -->
+  <div class="hero-sky" aria-hidden="true"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+
+  <!-- Layer 2: Colossal Centered Google Font Behind the 3D Jet Ski (fades softly toward the craft) -->
+  <div class="hero-giant-title" aria-hidden="true">
+    <span>SPEED</span>
+  </div>
+
+  <!-- Layer 3: Full-Viewport Transparent Three.js WebGL Stage -->
+  <canvas class="hero-canvas" data-hero-canvas aria-label="Interactive 3D Jet Ski surrounded by floating Speed replacement parts"></canvas>
+
+  <!-- WebGL Fallback Visual (shown only if WebGL is unavailable) -->
+  <div class="hero-fallback">
+    <img src={imageManifest.racing['airborne-33'].url} alt={imageManifest.racing['airborne-33'].alt} width="1920" height="1280" fetchpriority="high" />
+  </div>
+
+  <!-- Hover-Only Floating Part Pill ("词条展开" — hidden until hovering a 3D part) -->
+  <a class="hero-part-pill" data-hover-pill href="/products/">
+    <span class="pill-dot" aria-hidden="true"></span>
+    <span class="pill-copy">
+      <strong data-pill-name>Drive Shaft</strong>
+      <small class="mono" data-pill-meta>18 Specs →</small>
+    </span>
+  </a>
+
+  <!-- Ultra-Clean Flanking Corner Editorial Copy (matching reference breathing room) -->
+  <div class="container hero-corners">
+    <div class="corner-left">
+      <h1 class="sr-only">Speed PWC Parts — Precision Jet Ski Replacement Hardware</h1>
+      <p>
+        Precision-machined PWC driveline, propulsion &amp; sealing components built in Yuhuan for Sea-Doo, Yamaha &amp; Kawasaki.
+      </p>
+      <div class="corner-actions">
+        <a class="btn btn-dark" href="/products/">Explore Parts Dial →</a>
+        <a class="btn btn-glass" href="#race-proof">Watch Race Reel</a>
+      </div>
+    </div>
+
+    <div class="corner-right">
+      <p>
+        <strong>Hover any floating 3D part</strong> to inspect its category, or click to enter the size &amp; OEM configurator.
+      </p>
+      <div class="quick-part-links" aria-label="Direct 3D part shortcuts">
+        {orbitPayload.slice(0, 4).map((p) => (
+          <a href={p.href}>{p.name}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-3d {
+    position: relative;
+    min-height: max(740px, 100svh);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+  }
+
+  .hero-sky {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.34) 0%, transparent 46%),
+      linear-gradient(
+        180deg,
+        #22d3ee 0%,
+        #5eead4 34%,
+        #b8f1e6 55%,
+        #f8a065 79%,
+        #f26a21 100%
+      );
+  }
+
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.055;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(11, 21, 34, 0.7) 0.65px, transparent 0.65px);
+    background-size: 4px 4px;
+  }
+
+  /* Colossal Centered Google Font physically BEHIND the 3D canvas */
+  .hero-giant-title {
+    position: absolute;
+    inset: clamp(78px, 11vh, 132px) 0 auto 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-giant-title span {
+    font-family: var(--font-hero);
+    font-weight: 900;
+    font-size: clamp(3.2rem, 18.5vw, 21rem);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.78) 42%,
+      rgba(255, 255, 255, 0.18) 78%,
+      rgba(255, 255, 255, 0.01) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 16px 40px rgba(8, 35, 52, 0.08));
+  }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    display: block;
+    touch-action: pan-y;
+  }
+
+  .hero-fallback {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+  }
+
+  .hero-fallback img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.82;
+  }
+
+  .hero-3d.is-fallback .hero-canvas {
+    display: none;
+  }
+
+  .hero-3d.is-fallback .hero-fallback {
+    display: block;
+  }
+
+  /* Hover-Only Floating Glass Pill ("词条") */
+  .hero-part-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 18;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 15px 9px 12px;
+    border-radius: 999px;
+    background: rgba(9, 14, 22, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-500px, -500px, 0) scale(0.9);
+    transition: opacity 150ms ease;
+    white-space: nowrap;
+  }
+
+  .hero-part-pill.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .pill-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--orange);
+    box-shadow: 0 0 12px rgba(242, 106, 33, 0.9);
+    flex-shrink: 0;
+  }
+
+  .pill-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .pill-copy strong {
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+
+  .pill-copy small {
+    font-size: 0.72rem;
+    color: #ff9c66;
+  }
+
+  /* Flanking Bottom Corners (clean open space around 3D craft) */
+  .hero-corners {
+    position: relative;
+    z-index: 12;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: clamp(26px, 4.2vh, 46px);
+    pointer-events: none;
+  }
+
+  .corner-left,
+  .corner-right {
+    max-width: 380px;
+    pointer-events: auto;
+  }
+
+  .corner-left p,
+  .corner-right p {
+    margin: 0 0 16px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.52;
+    color: #ffffff;
+    text-shadow: 0 2px 16px rgba(10, 22, 34, 0.32);
+  }
+
+  .corner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .corner-right {
+    text-align: right;
+  }
+
+  .quick-part-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .quick-part-links a {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(10, 18, 28, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(10px);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+
+  .quick-part-links a:hover {
+    background: rgba(10, 18, 28, 0.72);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 820px) {
+    .hero-3d {
+      min-height: 640px;
+    }
+    .hero-corners {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 84px;
+    }
+    .corner-right {
+      text-align: left;
+      max-width: 100%;
+    }
+    .quick-part-links {
+      justify-content: flex-start;
+    }
+  }
+</style>
+
+<script>
+  import { initPwcHero3D, type OrbitPartConfig } from '../scripts/pwc-hero-3d';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero-3d]');
+  if (hero) {
+    const raw = hero.dataset.orbitParts;
+    const parts: OrbitPartConfig[] = raw ? JSON.parse(raw) : [];
+    initPwcHero3D(hero, parts);
+  }
+</script>

@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+<BaseLayout
+  title={`OEM Support & Fitment Guide | ${site.brandName} PWC Parts`}
+  description="How to verify OEM numbers, drive shaft dimensions, and PWC fitment before ordering through Alibaba or direct engineering support."
+>
+  <section class="sup-hero">
+    <div class="container">
+      <p class="kicker">● TECHNICAL SOURCING SUPPORT</p>
+      <h1>START WITH THE OEM &amp; DIMENSIONS.</h1>
+      <p class="section-lead">
+        Prepare your OEM number, PWC brand, model, and year for instant confirmation with our Yuhuan engineering desk.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container sup-grid">
+      <article class="sup-card">
+        <span class="mono sup-step">STEP 01</span>
+        <h2>Match by Family &amp; Size</h2>
+        <p>
+          Open the <a href="/products/">Products Dial or Family Grid</a>, select your component category (such as Drive Shaft or Wear Ring), and compare exact length (mm), head/tail spline teeth, and rotary ring position.
+        </p>
+        <a class="btn btn-dark" href="/products/family/drive-shaft/">Open Drive Shaft Configurator →</a>
+      </article>
+
+      <article class="sup-card">
+        <span class="mono sup-step">STEP 02</span>
+        <h2>Cross-Check Legacy OEMs</h2>
+        <p>
+          Searching historical codes such as <span class="mono">1761</span> or <span class="mono">1923</span> automatically resolves to the current canonical Sea-Doo Drive Shaft <span class="mono">271002072 (457 mm · 18T/18T)</span>.
+        </p>
+        <a class="btn btn-outline-light" href="/products/?q=1761">Test Legacy Lookup (1761) →</a>
+      </article>
+
+      <article class="sup-card">
+        <span class="mono sup-step">STEP 03</span>
+        <h2>Direct Quote, MOQ &amp; Custom OEM</h2>
+        <p>
+          For live wholesale pricing, MOQ, bulk production, or buyer-label orders, visit Alibaba or tap or click the bottom-right floating orbs to copy <strong>{site.email}</strong> or our WhatsApp lines instantly.
+        </p>
+        <a class="btn btn-primary" href={site.alibabaStoreUrl} target="_blank" rel="noopener noreferrer">Open Alibaba Store ↗</a>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sup-hero {
+    padding: 120px 0 48px;
+    background: var(--surface-1);
+    color: var(--ink-primary);
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  .sup-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: oblique;
+    font-size: clamp(1.7rem, 3vw, 2.75rem);
+    line-height: 1.12;
+    margin: 0 0 14px;
+    color: var(--ink-primary);
+  }
+  .sup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .sup-card {
+    background: var(--surface-card);
+    color: var(--ink-primary);
+    border: 1px solid var(--line-subtle);
+    border-radius: 22px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sup-step { color: var(--orange-text); font-size: 0.88rem; font-weight: 700; }
+  .sup-card h2 { margin: 0; font-size: 1.44rem; color: var(--ink-primary); }
+  .sup-card p { margin: 0 0 10px; color: var(--ink-muted); font-size: 1rem; line-height: 1.65; }
+  .sup-card p a { color: var(--orange-text); font-weight: 700; text-decoration: underline; }
+  .sup-card .btn { margin-top: auto; align-self: flex-start; }
+  @media (max-width: 900px) {
+    .sup-grid { grid-template-columns: 1fr; }
+  }
+</style>

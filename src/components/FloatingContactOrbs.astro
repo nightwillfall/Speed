@@ -1,0 +1,482 @@
+---
+import { site } from '../config/site';
+---
+<aside class="contact-orbs" aria-label="Quick contact channels" data-contact-orbs>
+  <!-- Orb 1: Alibaba Store (direct jump) -->
+  <div class="orb-row" data-orb-row="alibaba">
+    <div class="orb-panel orb-panel-alibaba" role="region" aria-label="Alibaba official store">
+      <div class="orb-panel-head">Alibaba Official Store</div>
+      <div class="orb-panel-sub">yhspeed.en.alibaba.com</div>
+      <a class="orb-chip orb-chip-orange" href={site.alibabaStoreUrl} target="_blank" rel="noopener noreferrer">
+        Visit Store ↗
+      </a>
+    </div>
+    <a
+      class="orb-btn orb-alibaba"
+      href={site.alibabaStoreUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open Speed Alibaba official store"
+      title="Alibaba Official Store"
+    >
+      <span class="orb-pulse-ring" aria-hidden="true"></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l2-5h14l2 5" />
+        <path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0V9z" />
+        <path d="M5 14v6h14v-6" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- Orb 2: Direct Email (dual addresses + copy/mail) -->
+  <div class="orb-row" data-orb-row="email">
+    <div class="orb-panel orb-panel-email" role="region" aria-label="Email contact">
+      <div class="orb-panel-head">Direct Email</div>
+      <div class="orb-wa-list">
+        {site.emails.map((em) => (
+          <div class="orb-contact-line">
+            <span class="orb-mono">{em}</span>
+            <div class="orb-actions">
+              <button type="button" class="orb-chip orb-chip-sky" data-copy-text={em}>Copy</button>
+              <a class="orb-chip orb-chip-ghost" href={`mailto:${em}`} aria-label={`Send email to ${em}`}>Mail ↗</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <button
+      type="button"
+      class="orb-btn orb-email"
+      aria-label="Show email address"
+      aria-expanded="false"
+      data-orb-trigger
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+        <path d="m3.5 7 8.5 6 8.5-6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Orb 3: WhatsApp Dual Numbers (radial reveal + copy / chat) -->
+  <div class="orb-row" data-orb-row="whatsapp">
+    <div class="orb-panel orb-panel-wa" role="region" aria-label="WhatsApp contact numbers">
+      <div class="orb-panel-head">WhatsApp Direct</div>
+      <div class="orb-wa-list">
+        {site.whatsappNumbers.map((wa) => (
+          <div class="orb-contact-line">
+            <span class="orb-mono">{wa.display}</span>
+            <div class="orb-actions">
+              <button type="button" class="orb-chip orb-chip-emerald" data-copy-text={wa.display}>Copy</button>
+              <a
+                class="orb-chip orb-chip-ghost"
+                href={`https://wa.me/${wa.raw}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Chat on WhatsApp ${wa.display}`}
+              >
+                Chat ↗
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="orb-qr-grid">
+        {site.whatsappNumbers.map((wa) => (
+          <a class="orb-qr-item" href={`https://wa.me/${wa.raw}`} target="_blank" rel="noopener noreferrer" aria-label={`Scan WhatsApp QR ${wa.display}`}>
+            <img src={wa.qr} alt={`WhatsApp QR ${wa.label} ${wa.display}`} width="118" height="118" loading="lazy" decoding="async" />
+            <span class="orb-qr-cap">{wa.label} · {wa.display}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <button
+      type="button"
+      class="orb-btn orb-wa"
+      aria-label="Show WhatsApp numbers"
+      aria-expanded="false"
+      data-orb-trigger
+    >
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+    </button>
+  </div>
+  <span class="sr-only" aria-live="polite" data-orb-live></span>
+</aside>
+
+<style>
+  .contact-orbs {
+    position: fixed;
+    right: clamp(14px, 2.2vw, 28px);
+    bottom: clamp(16px, 2.5vw, 28px);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    pointer-events: none;
+  }
+
+  .orb-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    pointer-events: auto;
+  }
+
+  /* Invisible hover bridge so moving from orb to panel never collapses */
+  .orb-panel {
+    position: absolute;
+    right: 60px;
+    bottom: 0;
+    min-width: 248px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(9, 13, 20, 0.94);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    visibility: hidden;
+    transform-origin: right center;
+    transform: translate3d(14px, 0, 0) scale(0.92);
+    pointer-events: none;
+    transition:
+      opacity 180ms ease-out,
+      transform 260ms ease-out,
+      visibility 0s linear 220ms;
+  }
+
+  .orb-panel::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -18px;
+    width: 20px;
+    height: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orb-panel {
+      transition:
+        opacity 180ms ease-out,
+        transform 320ms linear(0, 0.42 15%, 1.05 42%, 0.99 68%, 1),
+        visibility 0s linear 220ms;
+    }
+  }
+
+  .orb-panel-alibaba { border-color: rgba(242, 106, 33, 0.48); }
+  .orb-panel-email { border-color: rgba(56, 189, 248, 0.45); min-width: 318px; }
+  .orb-panel-wa { border-color: rgba(16, 185, 129, 0.48); min-width: 326px; }
+
+  @media (hover: hover) {
+    .orb-row:hover .orb-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+      transition-delay: 0s;
+    }
+  }
+
+  .orb-row.is-open .orb-panel,
+  .orb-row[data-orb-row="alibaba"]:focus-within .orb-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0) scale(1);
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .orb-panel-head {
+    font-size: 0.84rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .orb-panel-alibaba .orb-panel-head { color: #ff9257; }
+  .orb-panel-email .orb-panel-head { color: #7dd3fc; }
+  .orb-panel-wa .orb-panel-head { color: #34d399; }
+
+  .orb-panel-sub {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+  }
+
+  .orb-wa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .orb-qr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  :global([data-theme='light']) .orb-qr-grid {
+    border-top-color: rgba(11, 22, 38, 0.12);
+  }
+
+  .orb-qr-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 6px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    transition: transform 150ms ease, background-color 150ms ease;
+  }
+
+  :global([data-theme='light']) .orb-qr-item {
+    background: #f4f7fb;
+  }
+
+  .orb-qr-item:hover {
+    transform: translateY(-2px);
+    background: rgba(16, 185, 129, 0.16);
+  }
+
+  .orb-qr-item img {
+    width: 112px;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #ffffff;
+    display: block;
+  }
+
+  .orb-qr-cap {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  :global([data-theme='light']) .orb-qr-cap {
+    color: #3b5169;
+  }
+
+  .orb-contact-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .orb-mono {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .orb-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .orb-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 140ms ease, transform 120ms ease;
+  }
+
+  :global([data-theme='light']) .orb-panel {
+    background: rgba(255, 255, 255, 0.97);
+    color: #0b1626;
+    border-color: rgba(11, 22, 38, 0.14);
+    box-shadow: 0 20px 50px rgba(11, 22, 38, 0.16);
+  }
+  :global([data-theme='light']) .orb-panel-alibaba .orb-panel-head { color: #c2410c; }
+  :global([data-theme='light']) .orb-panel-email .orb-panel-head { color: #0369a1; }
+  :global([data-theme='light']) .orb-panel-wa .orb-panel-head { color: #047857; }
+  :global([data-theme='light']) .orb-panel-sub { color: #475d75; }
+  :global([data-theme='light']) .orb-mono { color: #0b1626; }
+  :global([data-theme='light']) .orb-chip-sky { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  :global([data-theme='light']) .orb-chip-emerald { background: #d1fae5; color: #047857; border-color: #a7f3d0; }
+  :global([data-theme='light']) .orb-chip-ghost { background: #f1f5f9; color: #1e293b; border-color: #cbd5e1; }
+
+  .orb-chip:active { transform: scale(0.96); }
+  .orb-chip-orange { background: var(--orange-fill); color: #fff; width: 100%; min-height: 38px; }
+  .orb-chip-orange:hover { background: #dc5812; }
+  .orb-chip-sky { background: rgba(56, 189, 248, 0.22); color: #bae6fd; border-color: rgba(56, 189, 248, 0.35); }
+  .orb-chip-sky:hover { background: rgba(56, 189, 248, 0.38); }
+  .orb-chip-emerald { background: rgba(16, 185, 129, 0.24); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.4); }
+  .orb-chip-emerald:hover { background: rgba(16, 185, 129, 0.4); }
+  .orb-chip-ghost { background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border-color: rgba(255, 255, 255, 0.14); }
+  .orb-chip-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+
+  .orb-btn {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .orb-btn:hover { transform: scale(1.07); }
+  .orb-btn:active { transform: scale(0.95); }
+
+  .orb-alibaba {
+    background: linear-gradient(135deg, #ff7d38, #e6580f);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(242, 106, 33, 0.46);
+  }
+
+  .orb-email {
+    background: linear-gradient(135deg, #0f1b2d, #182c47);
+    color: #7dd3fc;
+    border-color: rgba(125, 211, 252, 0.45);
+  }
+
+  .orb-wa {
+    background: linear-gradient(135deg, #16c486, #0b9664);
+    color: #fff;
+    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.42);
+  }
+
+  .orb-pulse-ring {
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    border: 2px solid rgba(242, 106, 33, 0.72);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orb-pulse-ring {
+      animation: speedOrbPulse 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+  }
+
+  @keyframes speedOrbPulse {
+    0% { transform: scale(1); opacity: 0.75; }
+    72% { transform: scale(1.42); opacity: 0; }
+    100% { transform: scale(1.42); opacity: 0; }
+  }
+
+  @media (max-width: 640px) {
+    .orb-btn { width: 46px; height: 46px; }
+    .orb-panel { right: 54px; min-width: min(286px, calc(100vw - 82px)); }
+    .orb-contact-line { flex-wrap: wrap; gap: 6px; }
+    .orb-chip { min-height: 44px; padding: 0 14px; font-size: 0.8rem; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-contact-orbs]');
+  if (root) {
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-orb-row]')];
+    const orbLive = root.querySelector<HTMLElement>('[data-orb-live]');
+
+    const closeAll = (except?: HTMLElement | null) => {
+      rows.forEach((row) => {
+        if (row !== except) {
+          row.classList.remove('is-open');
+          row.querySelector('[data-orb-trigger]')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+    };
+
+    rows.forEach((row) => {
+      const trigger = row.querySelector<HTMLButtonElement>('[data-orb-trigger]');
+      if (!trigger) return;
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !row.classList.contains('is-open');
+        closeAll(willOpen ? row : null);
+        row.classList.toggle('is-open', willOpen);
+        trigger.setAttribute('aria-expanded', String(willOpen));
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target as Node)) closeAll();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const activeRow = rows.find((r) => r.classList.contains('is-open') || r.contains(document.activeElement));
+        const restoreTrigger = activeRow?.querySelector<HTMLButtonElement>('[data-orb-trigger]');
+        closeAll();
+        if (restoreTrigger && activeRow?.contains(document.activeElement)) {
+          restoreTrigger.focus();
+        }
+      }
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const text = btn.dataset.copyText || '';
+        let ok = false;
+        if (navigator.clipboard?.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          } catch {
+            ok = false;
+          }
+        }
+        if (!ok) {
+          try {
+            const tmp = document.createElement('textarea');
+            tmp.value = text;
+            tmp.setAttribute('readonly', '');
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.select();
+            ok = document.execCommand('copy');
+            tmp.remove();
+          } catch {
+            ok = false;
+          }
+        }
+        const orig = btn.textContent;
+        btn.textContent = ok ? 'Copied ✓' : 'Copy failed';
+        if (orbLive) orbLive.textContent = ok ? `Copied ${text}` : 'Copy failed — please select manually';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1600);
+      });
+    });
+  }
+</script>

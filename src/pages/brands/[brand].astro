@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { supportedBrands } from '../../lib/product-search.mjs';
+import { getAllFamilies } from '../../lib/product-families';
+
+export function getStaticPaths() {
+  return supportedBrands.map((brand) => ({
+    params: { brand: brand.toLowerCase().replace(/[^a-z]+/g, '-') },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props as { brand: string };
+const families = getAllFamilies().filter((f) => f.brands.includes(brand));
+const totalSpecs = families.reduce((sum, f) => sum + f.variants.filter((v) => v.brand === brand).length, 0);
+---
+<BaseLayout
+  title={`${brand} Compatible PWC Parts | Speed PWC Parts`}
+  description={`Explore aggregated PWC replacement part families engineered for ${brand} platforms.`}
+>
+  <section class="brand-hero">
+    <div class="container">
+      <p class="kicker">● PLATFORM COMPATIBILITY · {families.length} FAMILIES · {totalSpecs} SPECS</p>
+      <h1>PARTS FOR {brand.toUpperCase()}.</h1>
+      <p class="section-lead">
+        Select any hardware family below to inspect exact dimensions, OEM codes, and Alibaba links compatible with {brand} personal watercraft.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <h2 class="sr-only">{brand} Compatible Product Families</h2>
+      <div class="family-grid">
+        {families.map((fam) => {
+          const brandSpecs = fam.variants.filter((v) => v.brand === brand).length;
+          return (
+            <a class="family-card" href={`/products/family/${fam.slug}/?brand=${encodeURIComponent(brand)}`}>
+              <div class="family-card-media">
+                <img src={fam.coverImage} alt={fam.name} loading="lazy" width="600" height="450" />
+              </div>
+              <div class="family-card-body">
+                <div class="family-meta-row">
+                  <span class="spec-badge">{brandSpecs} {brand} Specs</span>
+                  <span class="system-tag">{fam.system}</span>
+                </div>
+                <h3>{fam.name}</h3>
+                <p>{fam.summary}</p>
+                <div class="family-card-foot">
+                  <span class="mono">{fam.heroMetric}</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brand-hero {
+    padding: 120px 0 48px;
+    background: var(--surface-1);
+    color: var(--ink-primary);
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  .brand-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: oblique;
+    font-size: clamp(1.7rem, 3vw, 2.75rem);
+    line-height: 1.12;
+    margin: 0 0 14px;
+    color: var(--ink-primary);
+  }
+</style>

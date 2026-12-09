@@ -1,0 +1,21 @@
+{
+  "name": "speed-cool-3d-v3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4323",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "test:logic": "node scripts/test-logic.mjs",
+    "audit:dist": "node scripts/audit-dist.mjs",
+    "qa:interact": "node scripts/interaction-qa.mjs",
+    "lighthouse": "node scripts/lighthouse-qa.mjs",
+    "verify": "npm run test:logic && npm run build && npm run audit:dist && npm run qa:interact"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.13.5",
+    "sharp": "^0.34.3"
+  }
+}

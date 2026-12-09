@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+<BaseLayout
+  title={`PDF Product Catalog | ${site.brandName} PWC Parts`}
+  description="Download the complete 46-page Speed PWC Parts PDF catalog or explore interactive hardware families online."
+>
+  <section class="util-page">
+    <div class="container util-card">
+      <p class="kicker">● PRODUCT CATALOG PDF</p>
+      <h1>Download the 46-Page Catalog or Use the Interactive Selector.</h1>
+      <p>
+        We replaced static page scrolling with our interactive <strong>Parts Dial &amp; Size Configurator</strong> so you can compare exact lengths and OEM codes in seconds. Need the offline brochure? Download the full PDF below.
+      </p>
+      <div class="util-actions">
+        <a class="btn btn-primary" href="/products/">Open Interactive Products →</a>
+        <a class="btn btn-outline-light" href={site.catalogDownloadUrl} download>Download Full PDF (46p · 17.9 MB) ↓</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .util-page {
+    padding: 140px 0 96px;
+    background: var(--surface-band);
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+  }
+  .util-card {
+    max-width: 740px;
+    padding: 40px;
+    border-radius: 26px;
+    background: var(--surface-card);
+    border: 1px solid var(--line-subtle);
+    color: var(--ink-primary);
+  }
+  .util-card h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: oblique;
+    font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+    line-height: 1.14;
+    margin: 0 0 16px;
+  }
+  .util-card p { color: var(--ink-muted); font-size: 1.04rem; line-height: 1.62; margin: 0 0 24px; }
+  .util-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>
