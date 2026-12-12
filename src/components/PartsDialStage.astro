@@ -15,6 +15,7 @@ const dialPayload = dialFamilies.map((fam) => ({
   brands: fam.brands,
   variantCount: fam.variants.length,
   variants: fam.variants.map((v) => ({
+    id: v.id,
     oem: v.displayOem,
     rawOem: v.oem,
     hasOem: v.hasOem,

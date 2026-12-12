@@ -1,4 +1,5 @@
 export interface DialVariantPreview {
+  id: string;
   oem: string;
   rawOem: string;
   hasOem: boolean;
@@ -234,11 +235,12 @@ export function initPartsDial(stage: HTMLElement, items: DialFamilyData[], defau
         }
       };
 
+      if (drawerFull) drawerFull.href = `/products/family/${item.slug}/?` + new URLSearchParams(v.hasOem ? {oem:v.rawOem} : {id:v.id});
       if (drawerAlibaba) {
         drawerAlibaba.href = v.alibabaUrl || defaultAlibabaUrl;
         setBtnLabel(
           drawerAlibaba,
-          v.hasDirectAlibabaUrl ? 'Check Price & MOQ on Alibaba ↗' : 'Inquire on Alibaba Store ↗'
+          v.hasDirectAlibabaUrl ? 'Check Price & MOQ on Alibaba ↗' : 'Visit Alibaba Store ↗'
         );
       }
       if (drawerCopy) {

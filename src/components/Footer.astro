@@ -1,226 +1,60 @@
----
-import { companyProfile, site, trademarkDisclaimer } from '../config/site';
----
-<footer class="site-footer">
-  <div class="container footer-top">
-    <div class="footer-brand">
-      <a class="footer-wordmark" href="/" aria-label={`${site.brandName} Home`}>
-        <img
-          src="/assets/brand/speed-trademark.webp"
-          alt="SPEED"
-          width="176"
-          height="38"
-          loading="lazy"
-          decoding="async"
-        />
+<footer>
+  <div class="wrap">
+    <div class="footbrand">
+      <img alt="" class="logo" width="773" height="141" src="/assets/brand/speed-trademark-white.webp" />
+      <p>Yuhuan Speed Technology Co., Ltd.</p>
+    </div>
+    <div>
+      <h3>Products</h3>
+      <a href="/products/">All categories</a>
+      <a href="/products/?view=dial">Parts dial</a>
+      <a href="/catalog/">PDF Catalog</a>
+    </div>
+    <div>
+      <h3>Company</h3>
+      <a href="/about/">About</a>
+      <a href="/support/">Support</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <div>
+      <h3>Request a quote</h3>
+      <a href="https://wa.me/8615000364165">
+        WhatsApp{' '}
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M5 19 19 5M6 5h13v13" />
+        </svg>
       </a>
-      <p>{site.tagline}. {companyProfile.location} · Established {companyProfile.established}.</p>
-      <div class="footer-contact-chips">
-        {site.emails.map((em) => (
-          <a class="footer-chip-link mono" href={`mailto:${em}`}>{em}</a>
-        ))}
-        {site.whatsappNumbers.map((wa) => (
-          <a class="footer-chip-link mono" href={`https://wa.me/${wa.raw}`} target="_blank" rel="noopener noreferrer">
-            WA: {wa.display}
-          </a>
-        ))}
-      </div>
-      <div class="footer-qr-strip">
-        {site.whatsappNumbers.map((wa) => (
-          <a class="footer-qr-card" href={`https://wa.me/${wa.raw}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp QR ${wa.display}`}>
-            <img src={wa.qr} alt={`WhatsApp QR ${wa.label} (${wa.display})`} width="104" height="104" loading="lazy" decoding="async" />
-            <span class="mono">{wa.display}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-
-    <div class="footer-col">
-      <h2>Navigation</h2>
-      <a href="/">Home</a>
-      <a href="/products/">Products &amp; Dial</a>
-      <a href="/about/">Racing &amp; About</a>
-      <a href="/support/">OEM Support</a>
-    </div>
-
-    <div class="footer-col">
-      <h2>Resources</h2>
-      <a href={site.catalogDownloadUrl} download>Download 46-Page PDF Catalog (17.9 MB)</a>
-      <a href="/brands/sea-doo/">Sea-Doo Compatible Parts</a>
-      <a href="/brands/yamaha/">Yamaha Compatible Parts</a>
-      <a href="/brands/kawasaki/">Kawasaki Compatible Parts</a>
-    </div>
-
-    <div class="footer-col">
-      <h2>Trade Channel</h2>
-      <a href={site.alibabaStoreUrl} target="_blank" rel="noopener noreferrer">Official Alibaba Store ↗</a>
-      <a href={`mailto:${site.email}`}>Email Engineering Desk</a>
-      <span class="footer-hint">Use the floating orbs at bottom-right anytime for 1-click contact copy.</span>
+      <a href="mailto:shlqjx168@163.com">shlqjx168@163.com</a>
+      <a href="https://yhspeed.en.alibaba.com/">
+        Alibaba Store{' '}
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M5 19 19 5M6 5h13v13" />
+        </svg>
+      </a>
     </div>
   </div>
-
-  <div class="container footer-bottom">
-    <p>{trademarkDisclaimer}</p>
-    <p class="mono">© {new Date().getFullYear()} {site.companyName}</p>
-  </div>
+  <p class="wrap legal">
+    Sea-Doo, Yamaha, Kawasaki and BRP are trademarks of their respective owners. All parts shown are
+    aftermarket replacements unless stated otherwise.
+  </p>
 </footer>
-
-<style>
-  .site-footer {
-    background: var(--surface-1);
-    color: var(--ink-secondary);
-    border-top: 1px solid var(--line-subtle);
-    padding: 72px 0 36px;
-  }
-
-  .footer-top {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr 1fr;
-    gap: 36px;
-  }
-
-  .footer-wordmark {
-    display: inline-flex;
-    align-items: center;
-    margin-bottom: 16px;
-  }
-
-  .footer-wordmark img {
-    height: 38px;
-    width: auto;
-    object-fit: contain;
-  }
-
-  .footer-brand p {
-    margin: 0 0 18px;
-    color: var(--ink-muted);
-    font-size: 1rem;
-    line-height: 1.6;
-    max-width: 38ch;
-  }
-
-  .footer-contact-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .footer-chip-link {
-    padding: 6px 12px;
-    border-radius: 8px;
-    background: var(--surface-card-soft);
-    border: 1px solid var(--line-subtle);
-    font-size: 0.86rem;
-    color: var(--ink-primary);
-    text-decoration: none;
-    transition: border-color 150ms ease, color 150ms ease;
-  }
-
-  .footer-chip-link:hover {
-    border-color: var(--orange);
-    color: var(--orange-text);
-  }
-
-  .footer-qr-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .footer-qr-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    padding: 8px;
-    border-radius: 12px;
-    background: var(--surface-card-soft);
-    border: 1px solid var(--line-subtle);
-    text-decoration: none;
-    transition: border-color 150ms ease, transform 150ms ease;
-  }
-
-  .footer-qr-card:hover {
-    border-color: var(--orange);
-    transform: translateY(-2px);
-  }
-
-  .footer-qr-card img {
-    width: 96px;
-    height: 96px;
-    object-fit: cover;
-    border-radius: 8px;
-    background: #ffffff;
-    display: block;
-  }
-
-  .footer-qr-card span {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--ink-muted);
-  }
-
-  .footer-col h2 {
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--orange-text);
-    margin: 0 0 16px;
-  }
-
-  .footer-col a {
-    display: block;
-    font-size: 0.98rem;
-    color: var(--ink-secondary);
-    margin-bottom: 11px;
-    transition: color 150ms ease;
-  }
-
-  .footer-col a:hover {
-    color: var(--orange-text);
-  }
-
-  .footer-hint {
-    display: block;
-    font-size: 0.92rem;
-    color: var(--ink-muted);
-    line-height: 1.55;
-    margin-top: 8px;
-  }
-
-  .footer-bottom {
-    margin-top: 52px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line-subtle);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    font-size: 0.88rem;
-    color: var(--ink-muted);
-  }
-
-  .footer-bottom p {
-    margin: 0;
-    max-width: 64ch;
-  }
-
-  @media (max-width: 920px) {
-    .footer-top {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .footer-top {
-      grid-template-columns: 1fr;
-    }
-    .footer-bottom {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
-</style>

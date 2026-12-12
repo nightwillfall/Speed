@@ -2,7 +2,7 @@ export const site = {
   brandName: 'Speed',
   companyName: 'Yuhuan Speed Technology Co., Ltd.',
   tagline: 'Precision Jet Ski & PWC Parts Manufacturer',
-  domain: import.meta.env.SITE_URL || 'https://speed-pwc-parts.pages.dev',
+  domain: import.meta.env.SITE_URL || 'https://speed-pwc-web-v2.pages.dev',
   alibabaStoreUrl: 'https://yhspeed.en.alibaba.com/',
   catalogUrl: '/catalog/',
   catalogDownloadUrl: '/downloads/speed-product-catalog.pdf',

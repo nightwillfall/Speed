@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 
-const site = process.env.SITE_URL || 'https://speed-pwc-parts.pages.dev';
+const site = process.env.SITE_URL || 'https://speed-pwc-web-v2.pages.dev';
 
 export default defineConfig({
   site,

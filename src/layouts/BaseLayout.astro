@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import FloatingContactOrbs from '../components/FloatingContactOrbs.astro';
+import '../styles/review.css';
+import '../styles/site.css';
 import imageManifest from '../data/image-manifest.json';
 import { companyProfile, site } from '../config/site';
 
@@ -32,6 +33,7 @@ const organizationSchema = {
   },
 };
 ---
+
 <!doctype html>
 <html lang="en" data-theme="light">
   <head>
@@ -39,9 +41,27 @@ const organizationSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="preload" href="/fonts/librestile/librestile-ext-bold-oblique.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/poppins/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/poppins/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/librestile/librestile-ext-bold-oblique.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/poppins/poppins-600-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/poppins/poppins-400-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -56,12 +76,16 @@ const organizationSchema = {
           var meta = document.getElementById('meta-theme-color');
           if (meta) meta.setAttribute('content', resolved === 'light' ? '#f4f7fb' : '#050b14');
           if (persist) {
-            try { localStorage.setItem(STORAGE_KEY, resolved); } catch (e) {}
+            try {
+              localStorage.setItem(STORAGE_KEY, resolved);
+            } catch (e) {}
           }
           window.dispatchEvent(new CustomEvent('speed-theme-change', { detail: { theme: resolved } }));
         }
         var saved = null;
-        try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        try {
+          saved = localStorage.getItem(STORAGE_KEY);
+        } catch (e) {}
         applyTheme(saved === 'light' || saved === 'dark' ? saved : 'light', false);
 
         window.__setSpeedTheme = function (next) {
@@ -80,82 +104,54 @@ const organizationSchema = {
     {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
     <meta name="twitter:card" content={socialImageUrl ? 'summary_large_image' : 'summary'} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+    <meta name="robots" content="noindex,nofollow" />
     <title>{title}</title>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+  <body
+    class={
+      Astro.url.pathname === '/'
+        ? 'home'
+        : Astro.url.pathname.startsWith('/products/family/')
+          ? 'spec'
+          : Astro.url.pathname === '/products/'
+            ? 'results'
+            : 'info'
+    }
+  >
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <Header variant={navVariant} />
-    <main id="main" tabindex="-1"><slot /></main>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
     <Footer />
-    <FloatingContactOrbs />
+    <dialog id="quote" aria-labelledby="quote-title">
+      <button class="close" aria-label="Close">
+        ×
+      </button>
+      <h2 id="quote-title">Get a quote</h2>
+      <label>
+        Message<textarea rows="7"></textarea>
+      </label>
+      <div class="channels">
+        {site.whatsappNumbers.map((n) => (
+          <a data-wa={n.raw} target="_blank" rel="noopener">
+            WhatsApp · {n.label}
+          </a>
+        ))}
+        {site.emails.map((e) => (
+          <a data-mail={e}>{e}</a>
+        ))}
+        <a href={site.alibabaStoreUrl} target="_blank" rel="noopener">
+          Alibaba Store ↗
+        </a>
+        <button data-copy>Copy message</button>
+      </div>
+      <p>Review and send in your chosen app. For Alibaba, copy the message first.</p>
+    </dialog>
     <script>
-      /* Site-wide Apple Liquid Glass specular sweep + cursor glow (zero layout/font mutation) */
-      (function initLiquidGlassButtons() {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const SELECTOR = [
-          'a.btn',
-          'button.btn',
-          'a.act2-cta',
-          'a.circle-cta',
-          'a.mobile-cta',
-          'a.aero-pill-cta',
-          'button.dial-arrow-btn',
-          'button.switch-btn',
-          'button.tel-tab',
-          'button.drawer-close',
-          'button[type="submit"]',
-        ].join(',');
-
-        const ORANGE_PRIMARY = new Set(['act2-cta', 'circle-cta', 'mobile-cta', 'aero-pill-cta']);
-
-        const bindButton = (btn: HTMLElement) => {
-          if (btn.dataset.lgBound === '1') return;
-          btn.dataset.lgBound = '1';
-          btn.classList.add('lg-glass-btn');
-          for (const cls of ORANGE_PRIMARY) {
-            if (btn.classList.contains(cls)) btn.classList.add('lg-orange-glass');
-          }
-
-          const fx = document.createElement('span');
-          fx.className = 'lg-fx';
-          fx.setAttribute('aria-hidden', 'true');
-          const sweep = document.createElement('span');
-          sweep.className = 'lg-sweep';
-          const cursor = document.createElement('span');
-          cursor.className = 'lg-cursor';
-          fx.appendChild(sweep);
-          fx.appendChild(cursor);
-          btn.appendChild(fx);
-
-          const triggerSweep = () => {
-            if (reduceMotion) return;
-            sweep.classList.remove('is-sweeping');
-            void sweep.offsetWidth;
-            sweep.classList.add('is-sweeping');
-          };
-
-          btn.addEventListener('pointerenter', (e) => {
-            btn.classList.add('is-lg-hover');
-            const r = btn.getBoundingClientRect();
-            btn.style.setProperty('--lg-x', `${(e.clientX - r.left).toFixed(1)}px`);
-            btn.style.setProperty('--lg-y', `${(e.clientY - r.top).toFixed(1)}px`);
-            triggerSweep();
-          });
-          btn.addEventListener('pointermove', (e) => {
-            const r = btn.getBoundingClientRect();
-            btn.style.setProperty('--lg-x', `${(e.clientX - r.left).toFixed(1)}px`);
-            btn.style.setProperty('--lg-y', `${(e.clientY - r.top).toFixed(1)}px`);
-          }, { passive: true });
-          btn.addEventListener('pointerleave', () => {
-            btn.classList.remove('is-lg-hover');
-          });
-          btn.addEventListener('pointerdown', () => {
-            triggerSweep();
-          });
-        };
-
-        document.querySelectorAll<HTMLElement>(SELECTOR).forEach(bindButton);
-      })();
+      import '../scripts/site.js';
     </script>
   </body>
 </html>

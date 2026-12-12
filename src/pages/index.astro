@@ -1,1538 +1,358 @@
 ---
+import '../styles/carousel.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import imageManifest from '../data/image-manifest.json';
-import { getAllFamilies, getOrbitFamilies } from '../lib/product-families';
-
-const allFamilies = getAllFamilies();
-const families = getOrbitFamilies();
-const totalSpecs = allFamilies.reduce((sum, f) => sum + f.variants.length, 0);
-const familyBySlug = Object.fromEntries(families.map((f) => [f.slug, f]));
-
-type Station = {
-  slug: string;
-  num: string;
-  label: string;
-  slideImg: string;
-  bgKey: keyof typeof imageManifest.racing;
-};
-
-// Keep ONLY 01, 02, 04, 05, 07 for the Act 2 circular sliding showcase
-const STATIONS: Station[] = [
-  { slug: 'ibr-system', num: '01', label: 'IBR Reverse', slideImg: '/assets/parts/slide-01-ibr.webp', bgKey: 'panning-speed-33' },
-  { slug: 'wear-ring', num: '02', label: 'Wear Ring', slideImg: '/assets/parts/slide-02-wear.webp', bgKey: 'airborne-33' },
-  { slug: 'carbon-ring-kit', num: '04', label: 'Carbon Ring Kit', slideImg: '/assets/parts/slide-04-carbon.webp', bgKey: 'full-lean-33' },
-  { slug: 'drive-shaft', num: '05', label: 'Drive Shaft', slideImg: '/assets/parts/slide-05-shaft.webp', bgKey: 'chop-charge-33' },
-  { slug: 'spark-plugs-ignition', num: '07', label: 'Spark & Ignition', slideImg: '/assets/parts/slide-07-spark.webp', bgKey: 'twilight-launch-33' },
-];
-
-const stations = STATIONS.map((s) => {
-  const fam = familyBySlug[s.slug];
-  const bg = imageManifest.racing[s.bgKey];
-  return {
-    ...s,
-    href: fam ? `/products/family/${fam.slug}/` : '/products/',
-    specCount: fam ? fam.variants.length : 0,
-    bgUrl: bg?.url || '/assets/hero/hero-33-light.webp',
-  };
-});
-
-const SHOWROOM_KEYS = [
-  'panning-speed-33',
-  'airborne-33',
-  'dual-flags-33-37',
-  'flag-victory-33',
-  'twilight-launch-33',
-  'full-lean-33',
-  'chop-charge-33',
-  'hull-logo-33',
-  'front-air-7',
-  'carve-7',
-  'full-air-33',
-  'buoy-turn-33',
-  'flag-parade-33',
-];
+import { getAllFamilies } from '../lib/product-families';
+const families = getAllFamilies();
+const counts = Object.fromEntries(families.map((f) => [f.slug, f.variants.length]));
 ---
 
 <BaseLayout
-  title="Speed | Precision PWC & Jet Ski Replacement Parts"
-  description="Factory-direct Sea-Doo, Yamaha and Kawasaki drive shafts, wear rings, carbon seal kits and jet pump hardware. Field-validated on #33 championship craft."
-  navVariant="floating"
+  title="Speed | Precision PWC Parts"
+  description="Factory-direct watercraft parts for Sea-Doo, Yamaha and Kawasaki. Search by OEM or part name."
 >
-  <!-- ================= ACT 1 + ACT 2 — one pinned stage, one photograph ================= -->
-  <section class="stage-track" id="stage-track" aria-label="Speed PWC introduction">
-    <div class="stage-pin">
-      <div class="stage-frame" data-frame aria-hidden="true">
-        <img
-          class="hero-photo hero-photo--dark"
-          data-hero-photo
-          src="/assets/hero/hero-33-dark.webp"
-          alt=""
-          width="2400"
-          height="1500"
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          class="hero-photo hero-photo--light"
-          data-hero-photo
-          src="/assets/hero/hero-33-light.webp"
-          alt=""
-          width="2400"
-          height="1500"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <!-- Act 2 switching racing photo backdrop (crossfades smoothly in sync with the 5 circular slides) -->
-        <div class="act2-bg-gallery" data-act2-bg aria-hidden="true">
-          {stations.map((s, idx) => (
-            <img
-              class={`act2-bg-img ${idx === 0 ? 'is-active' : ''}`}
-              data-act2-bg-img={idx}
-              src={s.bgUrl}
-              alt=""
-              width="1920"
-              height="1280"
-              loading="lazy"
-              decoding="async"
-            />
-          ))}
-        </div>
-        <div class="stage-scrim"></div>
-        <div class="speed-layer" data-speed>Speed</div>
-        <!-- Foreground Rider + #33 Craft Cutout (Act 1 depth layer; smoothly yields as Act 2 racing backdrop fades in) -->
-        <img
-          class="hero-photo hero-foreground hero-photo--dark"
-          data-hero-photo
-          data-hero-fg
-          src="/assets/hero/hero-33-rider-dark.webp"
-          alt=""
-          width="2400"
-          height="1500"
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          class="hero-photo hero-foreground hero-photo--light"
-          data-hero-photo
-          data-hero-fg
-          src="/assets/hero/hero-33-rider-light.webp"
-          alt=""
-          width="2400"
-          height="1500"
-          decoding="async"
-        />
-      </div>
-
-      <!-- ACT 1 -->
-      <div class="act act1" data-act="1">
-        <h1 class="kinetic-title" data-kinetic aria-label="Speed PWC">
-          <span class="kc" data-kc-idx="0" data-ch="S">S</span><span class="kc" data-kc-idx="1" data-ch="p">p</span><span class="kc" data-kc-idx="2" data-ch="e">e</span><span class="kc" data-kc-idx="3" data-ch="e">e</span><span class="kc" data-kc-idx="4" data-ch="d">d</span><span class="kc kc-space" data-kc-idx="5">&nbsp;</span><span class="kc" data-kc-idx="6" data-ch="P">P</span><span class="kc" data-kc-idx="7" data-ch="W">W</span><span class="kc" data-kc-idx="8" data-ch="C">C</span>
+  <section class="hero">
+    <div class="scene">
+      <img
+        alt=""
+        width="2400"
+        height="1500"
+        class="sea"
+        fetchpriority="high"
+        src="/assets/hero/hero-33-light.webp"
+      />
+      <span class="raceNum" aria-hidden="true">
+        33
+      </span>
+      <img alt="" width="2400" height="1500" class="rider" src="/assets/hero/hero-33-rider-light.webp" />
+    </div>
+    <div class="wrap inside">
+      <div class="lead">
+        <h1>
+          Precision
+          <br />
+          PWC Parts
         </h1>
-        <button class="scroll-cta" type="button" data-scroll-cta>
-          <span class="scroll-label">SCROLL TO EXPLORE</span>
-          <span class="scroll-chevrons" aria-hidden="true">
-            <svg viewBox="0 0 36 44" width="36" height="44" fill="none">
-              <path class="chev chev-1" d="M7 7L18 18L29 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-              <path class="chev chev-2" d="M7 18L18 29L29 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-              <path class="chev chev-3" d="M7 29L18 40L29 29" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-        </button>
-      </div>
-
-      <!-- ACT 2: Lowered 5-Disc Cascading Symmetric Circular Carousel (01, 02, 04, 05, 07) -->
-      <div class="act act2" data-act="2">
-        <h2 class="sr-only">Featured PWC Parts Carousel</h2>
-        <div class="act2-orbit-stage" data-act2-carousel>
-          <div class="act2-horizon" aria-hidden="true">
-            <span class="act2-horizon-line"></span>
-            <span class="act2-horizon-arc"></span>
-          </div>
-          <button type="button" class="act2-side-arrow act2-side-arrow--prev" data-act2-prev aria-label="Previous part">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
+        <p>Factory-direct replacement parts for personal watercraft.</p>
+        <form class="find" action="/products/">
+          <svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.85"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="10.5" cy="10.5" r="7.6" />
+            <path d="m16 16 5 5" />
+          </svg>
+          <input
+            name="q"
+            type="search"
+            aria-label="OEM number or part name"
+            placeholder="OEM number or part name"
+          />
+          <button class="primary" type="submit">
+            Search
           </button>
-          <div class="act2-orbs">
-            {stations.map((s, idx) => (
-              <a
-                class="act2-orb-card"
-                href={s.href}
-                data-orb-slide={idx}
-                data-pos={idx === 0 ? '0' : idx === 1 ? '1' : idx === 2 ? '2' : idx === stations.length - 1 ? '-1' : '-2'}
-                aria-label={`${s.num} ${s.label}`}
-              >
-                <span class="act2-orb-circle">
-                  <img src={s.slideImg} alt={s.label} width="640" height="640" decoding="async" />
-                </span>
-              </a>
-            ))}
-          </div>
-          <button type="button" class="act2-side-arrow act2-side-arrow--next" data-act2-next aria-label="Next part">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 6l6 6-6 6" />
-            </svg>
-          </button>
+        </form>
+        <div class="makes">
+          <span>Browse by brand</span>
+          <a href="/products/?brand=Sea-Doo">Sea-Doo</a>
+          <a href="/products/?brand=Yamaha">Yamaha</a>
+          <a href="/products/?brand=Kawasaki">Kawasaki</a>
         </div>
+      </div>
+      <div class="slide">
+        <div class="progress">
+          01 <i></i> <span>03</span>
+        </div>
+        <button class="icon round" aria-label="Previous image">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+        </button>
+        <button class="icon round" aria-label="Next image">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </div>
   </section>
-
-  <!-- ================= ACT 3 — SHOWROOM ================= -->
-  <section class="showroom" id="showroom" aria-label="Showroom">
-    <div class="showroom-video" aria-hidden="true">
-      <video
-        data-bg-video
-        data-src={imageManifest.video.sunsetPov}
-        poster={imageManifest.racing['airborne-33'].url}
-        muted
-        loop
-        playsinline
-        preload="none"
-        aria-hidden="true"
-      ></video>
-    </div>
-    <div class="showroom-scrim" aria-hidden="true"></div>
-
-    <div class="ring" data-ring>
-      {SHOWROOM_KEYS.map((key, idx) => {
-        const shot = imageManifest.racing[key];
-        if (!shot) return null;
-        return (
-          <figure class="ring-card" data-ring-card data-card-idx={idx}>
-            <img src={`/assets/racing/thumbs/${key}.webp`} alt={shot.alt} loading="eager" decoding="sync" width="480" height="318" />
-          </figure>
-        );
-      })}
-    </div>
-
-    <div class="showroom-center">
-      <h2 class="st">PRECISION PWC HARDWARE.</h2>
-      <p class="sd">Drive shafts, wear rings, carbon kits and propulsion hardware built for Sea-Doo, Yamaha &amp; Kawasaki.</p>
-      <p class="sk">CHAMPIONSHIP PROVEN · {totalSpecs} CATALOG PART SPECS</p>
-      <a class="circle-cta" href="/products/" aria-label="Explore products">
-        <span class="ccl">EXPLORE<br />PRODUCTS</span>
-        <span class="cca" aria-hidden="true">↘</span>
+  <section class="wrap families" aria-label="Featured categories" aria-roledescription="carousel">
+    <div class="sectionhead">
+      <h2>
+        <i class="stripe" aria-hidden="true">
+          <b></b>
+          <b></b>
+          <b></b>
+        </i>
+        Browse by category
+      </h2>
+      <a href="/products/?view=grid" class="jump">
+        View all {families.length} categories{' '}
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 12h16m-7-7 7 7-7 7" />
+        </svg>
       </a>
+    </div>
+    <div class="categories">
+      <a href="/products/family/drive-shaft/" class="cat c0">
+        <div class="figure">
+          <img alt="" width="640" height="640" class="" src="/assets/parts/slide-05-shaft.webp" />
+        </div>
+        <div class="ct">
+          <div>
+            <strong>Drive Shafts</strong>
+            <small>{counts['drive-shaft']} options</small>
+          </div>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </div>
+      </a>
+      <a href="/products/family/wear-ring/" class="cat c1">
+        <div class="figure">
+          <img alt="" width="640" height="640" class="" src="/assets/parts/slide-02-wear.webp" />
+        </div>
+        <div class="ct">
+          <div>
+            <strong>Wear Rings</strong>
+            <small>{counts['wear-ring']} options</small>
+          </div>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </div>
+      </a>
+      <a href="/products/family/carbon-ring-kit/" class="cat c2">
+        <div class="figure">
+          <img alt="" width="640" height="640" class="" src="/assets/parts/slide-04-carbon.webp" />
+        </div>
+        <div class="ct">
+          <div>
+            <strong>Carbon Ring Kits</strong>
+            <small>{counts['carbon-ring-kit']} options</small>
+          </div>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </div>
+      </a>
+      <a href="/products/family/ibr-system/" class="cat c3">
+        <div class="figure">
+          <img alt="" width="640" height="640" class="" src="/assets/parts/slide-01-ibr.webp" />
+        </div>
+        <div class="ct">
+          <div>
+            <strong>IBR Reverse</strong>
+            <small>{counts['ibr-system']} options</small>
+          </div>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </div>
+      </a>
+      <a href="/products/family/spark-plugs-ignition/" class="cat c4">
+        <div class="figure">
+          <img alt="" width="640" height="640" class="" src="/assets/parts/slide-07-spark.webp" />
+        </div>
+        <div class="ct">
+          <div>
+            <strong>Spark & Ignition</strong>
+            <small>{counts['spark-plugs-ignition']} options</small>
+          </div>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </div>
+      </a>
+      <a href="/products/?view=grid" class="allcat">
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="7" height="7" rx="1.2" />
+          <rect x="14" y="3" width="7" height="7" rx="1.2" />
+          <rect x="3" y="14" width="7" height="7" rx="1.2" />
+          <rect x="14" y="14" width="7" height="7" rx="1.2" />
+        </svg>
+        <strong>All {families.length} categories</strong>
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 12h16m-7-7 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+    <div class="carousel-controls">
+      <button data-prev aria-label="Previous category">←</button>
+      {[0,1,2,3,4].map(i=><button data-dot={i} aria-label={'Category '+(i+1)}></button>)}
+      <button data-next aria-label="Next category">→</button>
+      <button data-pause aria-label="Pause categories">Ⅱ</button>
+      <span class="sr-only carousel-status"></span>
+    </div>
+  </section>
+  <script>import '../scripts/carousel.js';</script>
+  <section class="wrap story">
+    <div class="storypic">
+      <img alt="" width="1920" height="1280" loading="lazy" class="" src="/assets/racing/airborne-33.webp" />
+      <a class="play" href="/assets/racing/sunset-pov.mp4">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path fill="currentColor" stroke-width="0" d="M6 3v18l15-9z" />
+        </svg>{' '}
+        Watch video
+      </a>
+    </div>
+    <div class="storybody">
+      <h2>Behind Speed</h2>
+      <p>
+        We manufacture replacement parts in Yuhuan, China, from drive shafts and wear rings to carbon seal
+        kits. Send us your OEM number or a part photo to check fit before you order.
+      </p>
+      <div class="links">
+        <a href="/about/" class="jump">
+          About our factory{' '}
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </a>
+        <a href="/catalog/">
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3" />
+          </svg>{' '}
+          PDF Catalog
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
-<style is:global>
-  .stage-track,
-  .showroom {
-    --home-space-tight: 0.5rem;
-    --home-space-related: 1rem;
-    --home-space-group: 1.5rem;
-    --home-space-section: 2rem;
-    --home-gutter: clamp(1.25rem, 3vw, 1.5rem);
-  }
-
-  /* ---------------- shared pinned stage ---------------- */
-  .stage-track {
-    position: relative;
-    height: 225dvh;
-    background: #04090f;
-  }
-  [data-theme='light'] .stage-track {
-    background: #356784;
-  }
-  .stage-pin {
-    position: sticky;
-    top: 0;
-    height: 100dvh;
-    overflow: hidden;
-  }
-  .stage-frame {
-    position: absolute;
-    inset: 0;
-    isolation: isolate;
-  }
-  .hero-photo {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
-    display: block;
-    transform: scale(1.015);
-    transform-origin: 50% 58%;
-    will-change: transform, filter;
-  }
-  .hero-foreground {
-    z-index: 3;
-    pointer-events: none;
-  }
-  .act2-bg-gallery {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    opacity: 0;
-    overflow: hidden;
-    pointer-events: none;
-    will-change: opacity;
-  }
-  .act2-bg-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 42%;
-    opacity: 0;
-    filter: blur(4px) brightness(0.68) contrast(1.06) saturate(0.96);
-    transform: scale(1.06);
-    transition: opacity 860ms cubic-bezier(0.22, 1, 0.36, 1), transform 3200ms ease-out;
-  }
-  .act2-bg-img.is-active {
-    opacity: 1;
-    transform: scale(1.02);
-  }
-  .hero-photo--light { display: none; }
-  [data-theme='light'] .hero-photo--dark { display: none; }
-  [data-theme='light'] .hero-photo--light { display: block; }
-
-  .stage-frame .stage-scrim {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      180deg,
-      rgba(2, 8, 18, 0.34) 0%,
-      rgba(4, 14, 28, 0.08) 26%,
-      rgba(4, 12, 24, 0.00) 54%,
-      rgba(2, 7, 16, 0.14) 78%,
-      rgba(2, 7, 16, 0.72) 100%
-    );
-  }
-  [data-theme='light'] .stage-frame .stage-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(16, 56, 86, 0.16) 0%,
-      rgba(16, 56, 86, 0.04) 30%,
-      rgba(16, 56, 86, 0.00) 56%,
-      rgba(10, 34, 54, 0.16) 80%,
-      rgba(10, 34, 54, 0.46) 100%
-    );
-  }
-
-  /* Brighter, unmistakable Speed background wordmark in Act 2 — elevated cleanly above lowered circular ribbon */
-  .speed-layer {
-    position: absolute;
-    inset-inline: 0;
-    top: 7.5vh;
-    z-index: 2;
-    opacity: 0;
-    pointer-events: none;
-    user-select: none;
-    will-change: opacity, transform;
-    text-align: center;
-    font-family: var(--font-hero);
-    font-weight: 700;
-    font-style: oblique;
-    font-size: min(14vw, 22vh);
-    line-height: 1.04;
-    letter-spacing: 0.02em;
-    padding-inline: 0.12em;
-    white-space: nowrap;
-    color: transparent;
-    background-image: linear-gradient(
-      180deg,
-      rgba(242, 249, 255, 0.82) 0%,
-      rgba(218, 235, 252, 0.62) 42%,
-      rgba(178, 208, 236, 0.28) 72%,
-      rgba(150, 186, 220, 0.04) 94%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    filter: drop-shadow(0 12px 38px rgba(10, 24, 44, 0.42));
-  }
-  [data-theme='light'] .speed-layer {
-    background-image: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.78) 0%,
-      rgba(240, 249, 255, 0.56) 46%,
-      rgba(226, 243, 255, 0.20) 78%,
-      rgba(226, 243, 255, 0.02) 96%
-    );
-    filter: drop-shadow(0 8px 28px rgba(10, 44, 72, 0.22));
-  }
-
-  .act {
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-  }
-  .act2 { opacity: 0; }
-
-  /* ---------------- ACT 1 ---------------- */
-  .act1 {
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: var(--home-space-section);
-    padding-bottom: 10vh;
-    will-change: opacity, transform;
-  }
-  /* Hero Speed PWC: strict font/proportion preservation + opacity 1.00 zero-outer-glow Liquid Glass internal refraction */
-  .kinetic-title {
-    display: flex;
-    align-items: baseline;
-    margin: 0;
-    font-family: var(--font-hero);
-    font-weight: 700;
-    font-style: oblique;
-    font-size: clamp(3.375rem, calc(0.25rem + 7.82vw), 7.75rem);
-    line-height: 1.02;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    color: rgba(255, 255, 255, 1);
-    cursor: pointer;
-    user-select: none;
-    transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .kinetic-title.is-pressed {
-    transform: scale(0.98);
-  }
-  .kc {
-    position: relative;
-    display: inline-block;
-    padding: 0.08em 0.1em;
-    margin: -0.08em -0.1em;
-    color: rgba(255, 255, 255, 1);
-    text-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-    -webkit-text-stroke: 0px rgba(255, 255, 255, 0);
-    transition: -webkit-text-stroke 220ms ease;
-    will-change: transform, opacity;
-  }
-  .kinetic-title.is-hot .kc,
-  .kinetic-title.is-pressed .kc {
-    color: rgba(255, 255, 255, 1);
-    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.85);
-  }
-  .kc[data-ch]::before,
-  .kc[data-ch]::after {
-    content: attr(data-ch);
-    position: absolute;
-    inset: 0;
-    padding: inherit;
-    pointer-events: none;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    text-shadow: none;
-    -webkit-text-stroke: 0 transparent;
-  }
-  /* Internal Layer 1: 112deg diagonal prism sweep (pure white core + subtle brand-orange & ice-blue prismatic edge) */
-  .kc[data-ch]::before {
-    opacity: 0;
-    background-image: linear-gradient(
-      112deg,
-      rgba(255, 255, 255, 0) 34%,
-      rgba(120, 212, 255, 0.62) 44%,
-      rgba(255, 255, 255, 1) 50%,
-      rgba(242, 106, 33, 0.56) 56%,
-      rgba(255, 255, 255, 0) 66%
-    );
-    background-size: calc(var(--tw, 980px) * 2.5) 100%;
-    background-repeat: no-repeat;
-    background-position: calc(var(--sweep-x, -400px) - var(--cx, 0px)) 0;
-    transition: opacity 160ms ease;
-  }
-  .kinetic-title.is-sweeping .kc[data-ch]::before {
-    opacity: 1;
-  }
-  /* Internal Layer 2: Smooth cursor-following radial specular highlight strictly inside glyph */
-  .kc[data-ch]::after {
-    opacity: 0;
-    background-image: radial-gradient(
-      210px circle at calc(var(--mx-px, 50%) - var(--cx, 0px)) calc(var(--my-px, 50%) - var(--cy, 0px)),
-      rgba(255, 255, 255, 1) 0%,
-      rgba(255, 255, 255, 0.92) 22%,
-      rgba(128, 214, 255, 0.52) 48%,
-      rgba(242, 106, 33, 0.44) 70%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    transition: opacity 220ms ease;
-  }
-  .kinetic-title.is-hot .kc[data-ch]::after {
-    opacity: 1;
-  }
-  .kc-space { width: 0.58em; padding: 0; margin: 0; }
-
-  .scroll-cta {
-    display: grid;
-    justify-items: center;
-    gap: var(--home-space-related);
-    padding: var(--home-space-tight) var(--home-space-group);
-    background: none;
-    border: 0;
-    cursor: pointer;
-    color: inherit;
-    will-change: opacity, transform;
-  }
-  .scroll-label {
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: clamp(0.9375rem, calc(0.75rem + 0.55vw), 1.25rem);
-    letter-spacing: 0.34em;
-    padding-left: 0.34em;
-    color: #f6faff;
-    text-shadow: 0 4px 22px rgba(2, 8, 20, 0.85);
-    transition: letter-spacing 280ms ease, color 280ms ease;
-  }
-  [data-theme='light'] .scroll-label {
-    color: #ffffff;
-    text-shadow: 0 4px 20px rgba(8, 36, 62, 0.62);
-  }
-  .scroll-cta:hover .scroll-label,
-  .scroll-cta:focus-visible .scroll-label {
-    letter-spacing: 0.42em;
-    color: #ff9c66;
-  }
-  [data-theme='light'] .scroll-cta:hover .scroll-label,
-  [data-theme='light'] .scroll-cta:focus-visible .scroll-label {
-    color: #ffd1b5;
-  }
-
-  .scroll-chevrons {
-    display: grid;
-    place-items: center;
-    color: #ff8c4a;
-    filter: drop-shadow(0 0 12px rgba(242, 106, 33, 0.72));
-    animation: chevronBob 2.2s ease-in-out infinite;
-    transition: transform 240ms ease;
-  }
-  [data-theme='light'] .scroll-chevrons {
-    color: #ff8c4a;
-    filter: drop-shadow(0 3px 12px rgba(8, 34, 58, 0.48));
-  }
-  .scroll-cta:hover .scroll-chevrons {
-    transform: translateY(5px);
-  }
-  .scroll-chevrons .chev {
-    opacity: 0.25;
-    animation: chevronCascade 1.8s ease-in-out infinite;
-  }
-  .scroll-chevrons .chev-1 { animation-delay: 0s; }
-  .scroll-chevrons .chev-2 { animation-delay: 0.24s; }
-  .scroll-chevrons .chev-3 { animation-delay: 0.48s; }
-
-  @keyframes chevronCascade {
-    0%, 100% { opacity: 0.22; }
-    45% { opacity: 1; }
-  }
-  @keyframes chevronBob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(7px); }
-  }
-
-  /* ---------------- ACT 2 — Lowered 5-Disc Cascading Symmetric Circular Carousel ---------------- */
-  .act2 {
-    --orb-d: clamp(315px, min(34.5vw, 54dvh), 485px);
-    pointer-events: none;
-    display: grid;
-    place-items: center;
-    overflow: clip;
-  }
-  .act2.is-interactive {
-    pointer-events: auto;
-  }
-  .act2-orbit-stage {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: grid;
-    place-items: center;
-  }
-  /* Subtle symmetric precision horizon rail & orbital hairline arc anchoring the left/right wings */
-  .act2-horizon {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-  }
-  .act2-horizon-line {
-    position: absolute;
-    left: clamp(20px, 3vw, 48px);
-    right: clamp(20px, 3vw, 48px);
-    top: 58%;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.24) 14%,
-      rgba(255, 255, 255, 0.12) 50%,
-      rgba(255, 255, 255, 0.24) 86%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  }
-  .act2-horizon-arc {
-    position: absolute;
-    left: 50%;
-    top: 58%;
-    width: calc(var(--orb-d) * 2.52);
-    height: calc(var(--orb-d) * 1.16);
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  }
-
-  /* Minimal symmetric flanking glass arrows on far left / right */
-  .act2-side-arrow {
-    position: absolute;
-    top: 58%;
-    transform: translateY(-50%);
-    z-index: 8;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(12, 24, 40, 0.34);
-    color: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 12px 28px rgba(3, 10, 22, 0.28);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease, color 220ms ease;
-  }
-  .act2-side-arrow--prev { left: clamp(18px, 2.4vw, 42px); }
-  .act2-side-arrow--next { right: clamp(18px, 2.4vw, 42px); }
-  .act2-side-arrow:hover,
-  .act2-side-arrow:focus-visible {
-    background: rgba(242, 106, 33, 0.84);
-    border-color: rgba(255, 220, 198, 0.72);
-    color: #ffffff;
-    transform: translateY(-50%) scale(1.06);
-  }
-  .act2-side-arrow:active {
-    transform: translateY(-50%) scale(0.95);
-  }
-
-  .act2-orbs {
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-  .act2-orb-card {
-    position: absolute;
-    left: 50%;
-    top: 58%;
-    display: block;
-    text-decoration: none;
-    transition:
-      transform 840ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 640ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity;
-  }
-  .act2-orb-circle {
-    width: var(--orb-d);
-    height: var(--orb-d);
-    border-radius: 50%;
-    background: radial-gradient(circle at 46% 38%, #ffffff 64%, #edf2f7 100%);
-    border: 0;
-    box-shadow:
-      0 34px 86px rgba(3, 10, 22, 0.48),
-      0 10px 28px rgba(3, 10, 22, 0.24);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: clamp(12px, 1.5vw, 22px);
-    overflow: hidden;
-    transition:
-      background-color 700ms ease,
-      box-shadow 520ms ease,
-      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .act2-orb-circle img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-    transform: scale(1.04);
-    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 640ms ease, filter 640ms ease;
-  }
-
-  /* Active Center White Circle — lowered below Speed watermark */
-  .act2-orb-card[data-pos='0'] {
-    z-index: 6;
-    opacity: 1;
-    transform: translate3d(-50%, -50%, 0) scale(1);
-    pointer-events: auto;
-  }
-  .act2-orb-card[data-pos='0']:hover .act2-orb-circle {
-    box-shadow:
-      0 40px 96px rgba(3, 10, 22, 0.56),
-      0 0 0 2px rgba(242, 106, 33, 0.72),
-      0 0 42px rgba(242, 106, 33, 0.24);
-    transform: scale(1.018);
-  }
-  .act2-orb-card[data-pos='0']:hover .act2-orb-circle img {
-    transform: scale(1.08);
-  }
-
-  /* Inner Symmetric Left & Right Frosted Glass Discs (~47% tucked behind center circle) */
-  .act2-orb-card[data-pos='-1'],
-  .act2-orb-card[data-pos='1'] {
-    z-index: 4;
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .act2-orb-card[data-pos='-1'] {
-    transform: translate3d(calc(-50% - var(--orb-d) * 0.52), -50%, 0) scale(0.72);
-  }
-  .act2-orb-card[data-pos='1'] {
-    transform: translate3d(calc(-50% + var(--orb-d) * 0.52), -50%, 0) scale(0.72);
-  }
-  .act2-orb-card[data-pos='-1'] .act2-orb-circle,
-  .act2-orb-card[data-pos='1'] .act2-orb-circle {
-    background: rgba(212, 222, 234, 0.52);
-    border: 0;
-    backdrop-filter: blur(14px) saturate(118%);
-    -webkit-backdrop-filter: blur(14px) saturate(118%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.26),
-      0 22px 54px rgba(4, 12, 24, 0.26);
-  }
-  [data-theme='dark'] .act2-orb-card[data-pos='-1'] .act2-orb-circle,
-  [data-theme='dark'] .act2-orb-card[data-pos='1'] .act2-orb-circle {
-    background: rgba(196, 212, 230, 0.36);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 22px 54px rgba(2, 8, 18, 0.36);
-  }
-  .act2-orb-card[data-pos='-1'] .act2-orb-circle img,
-  .act2-orb-card[data-pos='1'] .act2-orb-circle img {
-    opacity: 0.78;
-    filter: contrast(0.95) saturate(0.86);
-    transform: scale(1);
-  }
-  .act2-orb-card[data-pos='-1']:hover .act2-orb-circle img,
-  .act2-orb-card[data-pos='1']:hover .act2-orb-circle img {
-    opacity: 0.94;
-  }
-
-  /* Outer Cascading Wing Discs (-2 & +2) filling the left/right widescreen space symmetrically */
-  .act2-orb-card[data-pos='-2'],
-  .act2-orb-card[data-pos='2'] {
-    z-index: 2;
-    opacity: 0.84;
-    pointer-events: auto;
-  }
-  .act2-orb-card[data-pos='-2'] {
-    transform: translate3d(calc(-50% - var(--orb-d) * 0.92), -50%, 0) scale(0.49);
-  }
-  .act2-orb-card[data-pos='2'] {
-    transform: translate3d(calc(-50% + var(--orb-d) * 0.92), -50%, 0) scale(0.49);
-  }
-  .act2-orb-card[data-pos='-2'] .act2-orb-circle,
-  .act2-orb-card[data-pos='2'] .act2-orb-circle {
-    background: rgba(198, 212, 228, 0.36);
-    border: 0;
-    backdrop-filter: blur(18px) saturate(112%);
-    -webkit-backdrop-filter: blur(18px) saturate(112%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.2),
-      0 18px 44px rgba(4, 12, 24, 0.22);
-  }
-  [data-theme='dark'] .act2-orb-card[data-pos='-2'] .act2-orb-circle,
-  [data-theme='dark'] .act2-orb-card[data-pos='2'] .act2-orb-circle {
-    background: rgba(176, 198, 220, 0.24);
-  }
-  .act2-orb-card[data-pos='-2'] .act2-orb-circle img,
-  .act2-orb-card[data-pos='2'] .act2-orb-circle img {
-    opacity: 0.64;
-    filter: contrast(0.92) saturate(0.78);
-    transform: scale(0.98);
-  }
-  .act2-orb-card[data-pos='-2']:hover,
-  .act2-orb-card[data-pos='2']:hover {
-    opacity: 0.98;
-  }
-
-  /* Seamless off-stage entry slots for wrap-around teleport (prevents flying across the back) */
-  .act2-orb-card[data-pos='enter-left'] {
-    z-index: 1;
-    opacity: 0;
-    pointer-events: none;
-    transform: translate3d(calc(-50% - var(--orb-d) * 1.18), -50%, 0) scale(0.36);
-  }
-  .act2-orb-card[data-pos='enter-right'] {
-    z-index: 1;
-    opacity: 0;
-    pointer-events: none;
-    transform: translate3d(calc(-50% + var(--orb-d) * 1.18), -50%, 0) scale(0.36);
-  }
-
-  /* ---------------- SHOWROOM (ACT 3) ---------------- */
-  .showroom {
-    position: relative;
-    height: 100dvh;
-    min-height: 680px;
-    overflow: hidden;
-    isolation: isolate;
-    background: #050c18;
-  }
-  [data-theme='light'] .showroom {
-    background: #dfe9f5;
-  }
-  .showroom-video {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-  .showroom-video video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.96) contrast(1.06) saturate(1.1);
-  }
-  [data-theme='light'] .showroom-video video {
-    filter: brightness(1.06) contrast(1.03) saturate(1.04);
-  }
-
-  /* Keep the sunset POV video clearly luminous across the screen; localize contrast behind center copy */
-  .showroom-scrim {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background:
-      radial-gradient(ellipse 36% 40% at 50% 50%, rgba(4, 11, 22, 0.66) 0%, rgba(4, 11, 22, 0.22) 64%, rgba(3, 8, 18, 0.26) 100%);
-  }
-  [data-theme='light'] .showroom-scrim {
-    background:
-      radial-gradient(ellipse 40% 42% at 50% 50%, rgba(244, 248, 253, 0.72) 0%, rgba(244, 248, 253, 0.18) 65%, rgba(226, 236, 248, 0.14) 100%);
-  }
-
-  .ring {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .ring-card {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: clamp(164px, 13.8vw, 212px);
-    aspect-ratio: 16 / 10.6;
-    margin: 0;
-    overflow: hidden;
-    border-radius: 10px;
-    border: 1.5px solid rgba(255, 255, 255, 0.34);
-    background: #081222;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
-    pointer-events: auto;
-    cursor: pointer;
-    will-change: transform;
-    transition: border-color 260ms ease, box-shadow 260ms ease;
-  }
-  [data-theme='light'] .ring-card {
-    border-color: rgba(255, 255, 255, 0.92);
-    background: #162b42;
-    box-shadow: 0 18px 40px rgba(10, 24, 44, 0.24);
-  }
-  .ring-card img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: contrast(1.04) saturate(1.06);
-  }
-  .ring-card.is-inspected {
-    border-color: #f26a21;
-    box-shadow: 0 28px 66px rgba(0, 0, 0, 0.68), 0 0 34px rgba(242, 106, 33, 0.42);
-    z-index: 30 !important;
-  }
-
-  .showroom-center {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 12;
-    display: grid;
-    justify-items: center;
-    gap: var(--home-space-related);
-    width: min(32.5rem, calc(100% - 2 * var(--home-gutter)));
-    padding: var(--home-space-section);
-    border-radius: 26px;
-    background: rgba(5, 13, 25, 0.46);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    text-align: center;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
-  }
-  [data-theme='light'] .showroom-center {
-    background: rgba(255, 255, 255, 0.78);
-    border-color: rgba(11, 22, 38, 0.14);
-    box-shadow: 0 22px 54px rgba(11, 22, 38, 0.16);
-  }
-  .showroom-center .sk {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.6;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    text-wrap: balance;
-    color: #ff8c4c;
-  }
-  [data-theme='light'] .showroom-center .sk {
-    color: #c2410c;
-  }
-  .showroom-center .st {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-style: oblique;
-    font-size: clamp(1.75rem, calc(1rem + 1.5vw), 2.375rem);
-    line-height: 1.16;
-    letter-spacing: 0.01em;
-    text-wrap: balance;
-    text-transform: uppercase;
-    color: #f8fafc;
-    text-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
-  }
-  [data-theme='light'] .showroom-center .st {
-    color: #0b1626;
-    text-shadow: none;
-  }
-  .showroom-center .sd {
-    margin: 0;
-    font-size: clamp(1rem, calc(0.875rem + 0.25vw), 1.125rem);
-    line-height: 1.65;
-    text-wrap: pretty;
-    color: rgba(226, 236, 248, 0.92);
-    max-width: 40ch;
-  }
-  [data-theme='light'] .showroom-center .sd {
-    color: #24374d;
-  }
-
-  .circle-cta {
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: var(--home-space-tight);
-    width: 142px;
-    height: 142px;
-    margin-top: 4px;
-    border-radius: 50%;
-    color: #fff;
-    text-decoration: none;
-  }
-  .circle-cta:hover,
-  .circle-cta:focus-visible {
-    transform: scale(1.05);
-  }
-  .circle-cta:active {
-    transform: scale(0.96);
-  }
-  .ccl {
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 1.22;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .cca {
-    font-size: 21px;
-    line-height: 1;
-    color: #ff9c63;
-  }
-  [data-theme='light'] .cca {
-    color: #ffffff;
-  }
-
-  /* ---------------- responsive ---------------- */
-  @media (max-width: 1200px) {
-    .act2-meta { left: 22px; max-width: 310px; }
-    .act2-cta-wrap { right: 80px; }
-    .act2-hint { font-size: 0.75rem; }
-  }
-
-  @media (max-width: 960px) {
-    /* Keep one immersive background while the two acts follow document order.
-       Natural rows leave room for larger text, zoom, and short viewports. */
-    .stage-track {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(100dvh, auto) auto;
-      height: auto;
-      isolation: isolate;
-    }
-    .stage-pin { display: contents; }
-    .stage-frame {
-      position: sticky;
-      inset: auto;
-      top: 0;
-      grid-column: 1;
-      grid-row: 1 / 3;
-      align-self: start;
-      height: 100dvh;
-      z-index: 0;
-    }
-    .act {
-      position: relative;
-      inset: auto;
-      grid-column: 1;
-      min-inline-size: 0;
-    }
-    .act1 {
-      grid-row: 1;
-      min-block-size: 100dvh;
-      padding-inline: var(--home-gutter);
-    }
-    .speed-layer { top: 15dvh; font-size: 15.5vw; }
-    .kinetic-title { font-size: clamp(2rem, calc(0.125rem + 8.1vw), 4.125rem); letter-spacing: 0.015em; }
-    .kc-space { width: 0.46em; padding: 0; margin: 0; }
-    .scroll-label { font-size: 0.875rem; letter-spacing: 0.18em; }
-
-    .act2 {
-      --orb-d: clamp(220px, 55vw, 300px);
-      display: grid;
-      grid-row: 2;
-      align-content: center;
-      padding: 4.5rem 0 4.5rem;
-      opacity: 1;
-      overflow: clip;
-      background: rgba(4, 12, 24, 0.34);
-    }
-    [data-theme='light'] .act2 {
-      background: rgba(10, 34, 54, 0.24);
-    }
-    .act2-orbit-stage {
-      width: 100%;
-      height: clamp(290px, 72vw, 390px);
-      margin-top: 0;
-    }
-    .act2-horizon,
-    .act2-side-arrow {
-      display: none;
-    }
-    .act2-orb-card {
-      top: 50%;
-    }
-    .act2-orb-circle {
-      padding: 12px;
-    }
-    .act2-orb-card[data-pos='-1'] {
-      transform: translate3d(calc(-50% - var(--orb-d) * 0.48), -50%, 0) scale(0.68);
-    }
-    .act2-orb-card[data-pos='1'] {
-      transform: translate3d(calc(-50% + var(--orb-d) * 0.48), -50%, 0) scale(0.68);
-    }
-    .act2-orb-card[data-pos='-2'],
-    .act2-orb-card[data-pos='2'] {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .showroom {
-      display: grid;
-      place-items: center;
-      height: auto;
-      min-height: max(46rem, 100dvh);
-      padding: 4rem var(--home-gutter);
-    }
-    .ring-card { width: clamp(128px, 34vw, 170px); }
-    .showroom-center {
-      position: relative;
-      left: auto;
-      top: auto;
-      transform: none;
-      width: min(32.5rem, 100%);
-      padding: var(--home-space-group);
-    }
-    .showroom-center .st { font-size: clamp(1.5rem, calc(1rem + 2.4vw), 2rem); }
-    .showroom-center .sd { font-size: 1rem; }
-    .circle-cta { width: 118px; height: 118px; }
-    .ccl { font-size: 0.875rem; }
-
-    @container anatomy (width < 20rem) {
-      .nodes { grid-template-columns: minmax(0, 1fr); }
-      .node:last-child:nth-child(odd) { grid-column: auto; inline-size: 100%; }
-    }
-  }
-
-  @media (max-width: 640px) {
-    /* Keep the three contact actions within one bottom row on this page. */
-    body .contact-orbs[data-contact-orbs] {
-      flex-direction: row;
-      right: var(--home-gutter, 1.25rem);
-      bottom: max(1rem, env(safe-area-inset-bottom));
-    }
-    body .contact-orbs[data-contact-orbs] .orb-row { position: static; }
-    body .contact-orbs[data-contact-orbs] .orb-panel {
-      position: fixed;
-      inset-inline: 1.25rem;
-      bottom: calc(5rem + env(safe-area-inset-bottom));
-      min-width: 0;
-      max-block-size: calc(100dvh - 7rem);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      transform-origin: bottom right;
-    }
-    body .contact-orbs[data-contact-orbs] .orb-panel::after { display: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .kc,
-    .node,
-    .node-float,
-    .scroll-chevrons,
-    .scroll-chevrons .chev,
-    .act2-hint {
-      animation: none !important;
-      will-change: auto;
-    }
-    .ring-card,
-    .circle-cta,
-    .pod,
-    .pill,
-    .pill-expand {
-      transition: none;
-    }
-    .hero-photo,
-    .speed-layer {
-      transform: none !important;
-      filter: none !important;
-    }
-  }
-</style>
-
-<script>
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const compactStage = window.matchMedia('(max-width: 960px)');
-  const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-  const smooth = (t: number) => t * t * (3 - 2 * t);
-  const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-
-  /* ---------- Act 1 <-> Act 2 responsive scroll transition ---------- */
-  const track = document.getElementById('stage-track') as HTMLElement | null;
-  const heroPhotos = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-photo]'));
-  const heroFgEls = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-fg]'));
-  const act2Bg = document.querySelector<HTMLElement>('[data-act2-bg]');
-  const speedLayer = document.querySelector('[data-speed]') as HTMLElement | null;
-  const act1El = document.querySelector('[data-act="1"]') as HTMLElement | null;
-  const act2El = document.querySelector('[data-act="2"]') as HTMLElement | null;
-  const scrollCta = document.querySelector('[data-scroll-cta]') as HTMLElement | null;
-  const kineticTitle = document.querySelector('[data-kinetic]') as HTMLElement | null;
-  const kineticChars = kineticTitle ? Array.from(kineticTitle.querySelectorAll<HTMLElement>('.kc')) : [];
-
-  /* ---------- Act 2 Alibaba-Style 5-Part Cascading Circular Slider + Synced Racing Backdrop ---------- */
-  const orbSlides = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-orb-slide]'));
-  const bgSlides = Array.from(document.querySelectorAll<HTMLImageElement>('[data-act2-bg-img]'));
-  const act2Prev = document.querySelector<HTMLButtonElement>('[data-act2-prev]');
-  const act2Next = document.querySelector<HTMLButtonElement>('[data-act2-next]');
-  let act2Idx = 0;
-  let act2Timer = 0;
-
-  const setAct2Slide = (next: number, animate = true) => {
-    const n = orbSlides.length;
-    if (!n) return;
-    act2Idx = ((next % n) + n) % n;
-    orbSlides.forEach((el, i) => {
-      let diff = i - act2Idx;
-      if (diff > n / 2) diff -= n;
-      if (diff < -n / 2) diff += n;
-      const nextPos = String(diff); // '-2' | '-1' | '0' | '1' | '2'
-      const prevPos = el.dataset.pos || nextPos;
-      const isWrapToRight = animate && prevPos === '-2' && nextPos === '2';
-      const isWrapToLeft = animate && prevPos === '2' && nextPos === '-2';
-
-      if (isWrapToRight || isWrapToLeft) {
-        // Teleport invisibly to outer entry edge so the disc glides in cleanly without flying across the center
-        el.style.transition = 'none';
-        el.dataset.pos = isWrapToRight ? 'enter-right' : 'enter-left';
-        void el.offsetWidth;
-        el.style.transition = '';
-      }
-      el.dataset.pos = nextPos;
-      el.tabIndex = diff === 0 ? 0 : -1;
-    });
-    bgSlides.forEach((img, i) => img.classList.toggle('is-active', i === act2Idx));
-  };
-
-  const resetAct2Timer = () => {
-    window.clearInterval(act2Timer);
-    if (orbSlides.length < 2) return;
-    act2Timer = window.setInterval(() => {
-      setAct2Slide(act2Idx + 1, true);
-    }, 2600);
-  };
-
-  orbSlides.forEach((el, i) => {
-    el.addEventListener('click', (e) => {
-      if (i !== act2Idx) {
-        e.preventDefault();
-        setAct2Slide(i, true);
-        resetAct2Timer();
-      }
-    });
-  });
-  act2Prev?.addEventListener('click', () => {
-    setAct2Slide(act2Idx - 1, true);
-    resetAct2Timer();
-  });
-  act2Next?.addEventListener('click', () => {
-    setAct2Slide(act2Idx + 1, true);
-    resetAct2Timer();
-  });
-  setAct2Slide(0, false);
-  resetAct2Timer();
-
-  // Track kinetic scroll exit progress so pointer hover & scroll exit compose cleanly
-  let scrollExitProgress = 0;
-
-  function updateStage() {
-    if (!track) return;
-    if (compactStage.matches) {
-      scrollExitProgress = 0;
-      heroPhotos.forEach((img) => img.style.removeProperty('transform'));
-      heroFgEls.forEach((img) => img.style.removeProperty('opacity'));
-      if (act1El) {
-        act1El.style.opacity = '1';
-        act1El.style.pointerEvents = 'auto';
-        act1El.style.removeProperty('transform');
-        act1El.style.removeProperty('filter');
-      }
-      if (scrollCta) {
-        scrollCta.style.removeProperty('opacity');
-        scrollCta.style.removeProperty('transform');
-      }
-      if (act2El) {
-        act2El.style.opacity = '1';
-        act2El.classList.add('is-interactive');
-      }
-      if (act2Bg) {
-        const anatomyTop = act2El?.getBoundingClientRect().top ?? Infinity;
-        act2Bg.style.opacity = anatomyTop < window.innerHeight * 0.75 ? '1' : '0';
-      }
-      if (speedLayer) {
-        const anatomyTop = act2El?.getBoundingClientRect().top ?? Infinity;
-        speedLayer.style.opacity = anatomyTop < window.innerHeight * 0.75 ? '1' : '0';
-        speedLayer.style.removeProperty('transform');
-      }
-      return;
-    }
-    const total = Math.max(1, track.offsetHeight - window.innerHeight);
-    const raw = clamp01(-track.getBoundingClientRect().top / total);
-    const eased = smooth(clamp01(raw / 0.54));
-    const showAct2 = reduceMotion ? raw >= 0.28 : eased > 0.32;
-
-    if (reduceMotion) {
-      scrollExitProgress = showAct2 ? 1 : 0;
-      if (speedLayer) speedLayer.style.opacity = showAct2 ? '1' : '0';
-      if (act2Bg) act2Bg.style.opacity = showAct2 ? '1' : '0';
-      heroFgEls.forEach((img) => { img.style.opacity = showAct2 ? '0' : '1'; });
-      if (act1El) {
-        act1El.style.opacity = showAct2 ? '0' : '1';
-        act1El.style.pointerEvents = showAct2 ? 'none' : 'auto';
-      }
-      if (act2El) {
-        act2El.style.opacity = showAct2 ? '1' : '0';
-        act2El.classList.toggle('is-interactive', showAct2);
-      }
-      return;
-    }
-
-    // 1. Background camera zooms subtly in immediately as user scrolls
-    const zoom = 1.015 + eased * 0.085;
-    const panY = eased * -14;
-    heroPhotos.forEach((img) => {
-      img.style.transform = `scale(${zoom.toFixed(4)}) translate3d(0, ${panY.toFixed(2)}px, 0)`;
-    });
-
-    // 2. Act 1 Speed PWC kinetic exit
-    const exitT = easeOutCubic(clamp01(eased / 0.48));
-    scrollExitProgress = exitT;
-    if (act1El) {
-      act1El.style.opacity = String(clamp01(1 - exitT * 1.18));
-      act1El.style.transform = `translate3d(0, ${(exitT * -56).toFixed(2)}px, 0) scale(${(1 + exitT * 0.09).toFixed(3)})`;
-      act1El.style.filter = exitT > 0.04 ? `blur(${(exitT * 5.5).toFixed(2)}px)` : 'none';
-      act1El.style.pointerEvents = exitT > 0.65 ? 'none' : 'auto';
-    }
-    if (scrollCta) {
-      const ctaFade = easeOutCubic(clamp01(eased / 0.24));
-      scrollCta.style.opacity = String(clamp01(1 - ctaFade));
-      scrollCta.style.transform = `translate3d(0, ${(ctaFade * 24).toFixed(2)}px, 0)`;
-    }
-
-    // 3. Crossfade Act 1 rider foreground into Act 2 switching racing backdrop, keeping Speed backdrop wordmark
-    const bgSwapT = smooth(clamp01((eased - 0.18) / 0.52));
-    if (act2Bg) act2Bg.style.opacity = String(bgSwapT);
-    heroFgEls.forEach((img) => {
-      img.style.opacity = String(clamp01(1 - bgSwapT * 1.15));
-    });
-
-    if (speedLayer) {
-      const sp = easeOutCubic(clamp01((eased - 0.16) / 0.52));
-      speedLayer.style.opacity = String(sp);
-      speedLayer.style.transform = `translate3d(0, ${((1 - sp) * 44).toFixed(2)}px, 0) scale(${(0.95 + sp * 0.05).toFixed(3)})`;
-    }
-
-    // 4. Act 2 Circular Sliding Showcase glides in cleanly
-    if (act2El) {
-      const enter = smooth(clamp01((eased - 0.24) / 0.62));
-      act2El.style.opacity = String(clamp01(enter * 1.35));
-      act2El.style.transform = `translate3d(0, ${((1 - enter) * 28).toFixed(2)}px, 0)`;
-      act2El.classList.toggle('is-interactive', showAct2);
-    }
-  }
-
-  // Keyboard accessibility: Tabbing into Act 2 or Act 1 jumps cleanly to that state
-  act2El?.addEventListener('focusin', () => {
-    if (!track || compactStage.matches) return;
-    const total = Math.max(1, track.offsetHeight - window.innerHeight);
-    const raw = clamp01(-track.getBoundingClientRect().top / total);
-    if (raw < 0.5) {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: track.offsetTop + total * 0.65, behavior: 'instant' as ScrollBehavior });
-        updateStage();
-      });
-    }
-  });
-  act1El?.addEventListener('focusin', () => {
-    if (!track || compactStage.matches) return;
-    const total = Math.max(1, track.offsetHeight - window.innerHeight);
-    const raw = clamp01(-track.getBoundingClientRect().top / total);
-    if (raw > 0.25) {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: track.offsetTop, behavior: 'instant' as ScrollBehavior });
-        updateStage();
-      });
-    }
-  });
-
-  let queued = false;
-  window.addEventListener('scroll', () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => { updateStage(); queued = false; });
-  }, { passive: true });
-  window.addEventListener('resize', updateStage);
-  updateStage();
-
-  /* ---------- Act 1 Speed PWC Liquid Glass internal refraction + scroll exit fan-out ---------- */
-  if (kineticTitle) {
-    const midIdx = (kineticChars.length - 1) / 2;
-    let targetMx = 0;
-    let targetMy = 0;
-    let smoothMx = 0;
-    let smoothMy = 0;
-    let isHovered = false;
-    let sweepRaf = 0;
-
-    const syncCharOffsets = () => {
-      const titleRect = kineticTitle.getBoundingClientRect();
-      kineticTitle.style.setProperty('--tw', `${Math.max(300, titleRect.width).toFixed(1)}px`);
-      kineticChars.forEach((el) => {
-        el.style.setProperty('--cx', `${el.offsetLeft.toFixed(1)}px`);
-        el.style.setProperty('--cy', `${el.offsetTop.toFixed(1)}px`);
-      });
-    };
-    syncCharOffsets();
-    window.addEventListener('resize', syncCharOffsets);
-    document.fonts?.ready.then(syncCharOffsets);
-
-    const triggerTitleSweep = () => {
-      if (reduceMotion) return;
-      if (sweepRaf) cancelAnimationFrame(sweepRaf);
-      syncCharOffsets();
-      const tw = Math.max(300, kineticTitle.getBoundingClientRect().width);
-      const startX = -tw * 1.45;
-      const endX = tw * 0.95;
-      const duration = 750;
-      const startTime = performance.now();
-      kineticTitle.classList.add('is-sweeping');
-
-      const stepSweep = (now: number) => {
-        const p = clamp01((now - startTime) / duration);
-        // Smooth optical glide easing
-        const easedP = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        const x = startX + (endX - startX) * easedP;
-        kineticTitle.style.setProperty('--sweep-x', `${x.toFixed(1)}px`);
-        if (p < 1) {
-          sweepRaf = requestAnimationFrame(stepSweep);
-        } else {
-          kineticTitle.classList.remove('is-sweeping');
-          sweepRaf = 0;
-        }
-      };
-      sweepRaf = requestAnimationFrame(stepSweep);
-    };
-
-    kineticTitle.addEventListener('pointerenter', (e) => {
-      if (scrollExitProgress > 0.5) return;
-      syncCharOffsets();
-      const r = kineticTitle.getBoundingClientRect();
-      targetMx = e.clientX - r.left;
-      targetMy = e.clientY - r.top;
-      smoothMx = targetMx;
-      smoothMy = targetMy;
-      kineticTitle.style.setProperty('--mx-px', `${smoothMx.toFixed(1)}px`);
-      kineticTitle.style.setProperty('--my-px', `${smoothMy.toFixed(1)}px`);
-      isHovered = true;
-      kineticTitle.classList.add('is-hot');
-      triggerTitleSweep();
-    });
-
-    kineticTitle.addEventListener('pointermove', (e) => {
-      if (scrollExitProgress > 0.5) return;
-      const r = kineticTitle.getBoundingClientRect();
-      targetMx = e.clientX - r.left;
-      targetMy = e.clientY - r.top;
-    }, { passive: true });
-
-    kineticTitle.addEventListener('pointerleave', () => {
-      isHovered = false;
-      kineticTitle.classList.remove('is-hot', 'is-pressed');
-    });
-
-    kineticTitle.addEventListener('pointerdown', (e) => {
-      if (scrollExitProgress > 0.5) return;
-      const r = kineticTitle.getBoundingClientRect();
-      targetMx = e.clientX - r.left;
-      targetMy = e.clientY - r.top;
-      kineticTitle.classList.add('is-pressed', 'is-hot');
-      triggerTitleSweep();
-    });
-
-    window.addEventListener('pointerup', () => {
-      kineticTitle.classList.remove('is-pressed');
-    });
-
-    if (!reduceMotion) {
-      const renderKinetic = () => {
-        if (isHovered) {
-          smoothMx += (targetMx - smoothMx) * 0.16;
-          smoothMy += (targetMy - smoothMy) * 0.16;
-          kineticTitle.style.setProperty('--mx-px', `${smoothMx.toFixed(1)}px`);
-          kineticTitle.style.setProperty('--my-px', `${smoothMy.toFixed(1)}px`);
-        }
-
-        // Preserve exact resting proportions (zero hover stretching); apply per-letter fan-out strictly on scroll exit
-        if (scrollExitProgress > 0.001) {
-          kineticChars.forEach((el, idx) => {
-            const fanX = (idx - midIdx) * scrollExitProgress * 18;
-            const fanY = -Math.abs(idx - midIdx) * scrollExitProgress * 5;
-            el.style.transform = `translate3d(${fanX.toFixed(2)}px, ${fanY.toFixed(2)}px, 0) rotate(${((idx - midIdx) * scrollExitProgress * 1.4).toFixed(2)}deg)`;
-          });
-        } else {
-          kineticChars.forEach((el) => {
-            if (el.style.transform) el.style.transform = '';
-          });
-        }
-        requestAnimationFrame(renderKinetic);
-      };
-      requestAnimationFrame(renderKinetic);
-    }
-  }
-
-  /* ---------- Act 3 Showroom continuous orbiting photo ring ---------- */
-  const showroom = document.getElementById('showroom');
-  const ringCards = Array.from(document.querySelectorAll<HTMLElement>('[data-ring-card]'));
-  if (showroom && ringCards.length) {
-    let phase = 0;
-    let speedMult = 1;
-    let targetSpeedMult = 1;
-    let inspectedIdx = -1;
-    let lastTs = performance.now();
-
-    ringCards.forEach((card, idx) => {
-      card.addEventListener('pointerenter', () => {
-        inspectedIdx = idx;
-        targetSpeedMult = 0.12;
-        card.classList.add('is-inspected');
-      });
-      card.addEventListener('pointerleave', () => {
-        if (inspectedIdx === idx) inspectedIdx = -1;
-        targetSpeedMult = 1;
-        card.classList.remove('is-inspected');
-      });
-    });
-
-    const layoutOrbit = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
-      lastTs = now;
-
-      speedMult += (targetSpeedMult - speedMult) * 0.08;
-      if (!reduceMotion) {
-        phase += dt * 0.095 * speedMult;
-      }
-
-      const w = showroom.clientWidth || window.innerWidth;
-      const h = showroom.clientHeight || window.innerHeight;
-      const isCompact = w <= 960;
-
-      // Wide perimeter ellipse surrounding the central showroom content cleanly
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-      const rx = isCompact ? w * 0.45 : w * 0.445;
-      const ry = isCompact ? h * 0.44 : h * 0.445;
-      const total = ringCards.length;
-
-      ringCards.forEach((card, i) => {
-        const theta = phase + (i / total) * Math.PI * 2;
-        // Subtle organic dual-harmonic wave so motion feels liquid and buoyant, never rigid
-        const radialRipple = 1 + 0.045 * Math.sin(theta * 2 + i * 0.7);
-        const x = cx + Math.cos(theta) * rx * radialRipple;
-        const y = cy + Math.sin(theta) * ry * radialRipple;
-        const depth = 0.92 + 0.14 * (0.5 + 0.5 * Math.sin(theta + Math.PI / 4));
-        const isInspected = inspectedIdx === i;
-        const scale = isInspected ? 1.18 : depth;
-        const tilt = isInspected ? 0 : Math.cos(theta) * 4.5;
-
-        card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        if (!isInspected) {
-          card.style.zIndex = String(Math.round(3 + depth * 6));
-        }
-      });
-
-      if (!reduceMotion) {
-        requestAnimationFrame(layoutOrbit);
-      }
-    };
-
-    requestAnimationFrame(layoutOrbit);
-    if (reduceMotion) {
-      window.addEventListener('resize', () => layoutOrbit(performance.now()));
-    }
-  }
-
-  /* ---------- Act 1 CTA drives the pinned stage forward ---------- */
-  document.querySelector('[data-scroll-cta]')?.addEventListener('click', () => {
-    if (!track) return;
-    if (compactStage.matches) {
-      act2El?.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' });
-      return;
-    }
-    const total = Math.max(1, track.offsetHeight - window.innerHeight);
-    const target = track.offsetTop + total * 0.62;
-    window.scrollTo({ top: target, behavior: reduceMotion ? 'auto' : 'smooth' });
-  });
-</script>
-
-<script>
-  const bgVideo = document.querySelector<HTMLVideoElement>('[data-bg-video]');
-  if (bgVideo && bgVideo.dataset.src) {
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      bgVideo.src = bgVideo.dataset.src;
-      bgVideo.play().catch(() => {});
-    }
-  }
-</script>

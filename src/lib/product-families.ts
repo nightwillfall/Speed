@@ -370,7 +370,7 @@ export function getAllFamilies(): ProductFamily[] {
         (oem ? verifiedSpecsByOem[oem] : undefined) ||
         (p.catalogReferences || []).map((r) => verifiedSpecsByOem[r]).find(Boolean);
 
-      const brand = isSupportedBrand(p.brand) ? p.brand! : 'Sea-Doo';
+      const brand = isSupportedBrand(p.brand) ? p.brand! : 'Confirm fitment';
       const shortLabel = cleanVariantLabel(p, def.slug);
       const displayOem = variantHasOem ? `${oem}${p.referenceSuffix || ''}` : shortLabel;
       const images = p.images || [];

@@ -95,7 +95,7 @@ const pageTitle = productHasOem ? `${product.name} ${product.reference} | Speed 
         )}
       </div>
 
-      <div class="sku-info-box">
+      <div class="sku-info-box" data-current={[product.brand,product.name,productHasOem ? product.reference : ""].join(" ")}>
         <p class="kicker">● {isSupportedBrand(product.brand) ? `${product.brand} · ` : ''}{family?.name || product.category}</p>
         <h1>{product.name}</h1>
         {productHasOem && (
@@ -112,13 +112,13 @@ const pageTitle = productHasOem ? `${product.name} ${product.reference} | Speed 
         <p class="sku-desc">
           {product.description ||
             (productHasOem
-              ? `Confirm pricing, MOQ, and vehicle fitment directly on Alibaba or via the WhatsApp / Email orbs at bottom-right with OEM ${product.reference}.`
-              : 'Confirm pricing, MOQ, and vehicle fitment directly on Alibaba or via the WhatsApp / Email orbs at bottom-right.')}
+              ? `Confirm pricing, MOQ, and vehicle fitment directly on Alibaba or via Get a quote with OEM ${product.reference}.`
+              : 'Confirm pricing, MOQ, and vehicle fitment directly on Alibaba or via Get a quote.')}
         </p>
 
         <div class="sku-actions">
           <a class="btn btn-primary" href={product.alibabaUrl || site.alibabaStoreUrl} target="_blank" rel="noopener noreferrer">
-            {product.alibabaUrl ? 'Check Price & MOQ on Alibaba ↗' : 'Inquire on Alibaba Store ↗'}
+            {product.alibabaUrl ? 'Check Price & MOQ on Alibaba ↗' : 'Visit Alibaba Store ↗'}
           </a>
           {family && (
             <a

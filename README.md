@@ -1,42 +1,16 @@
-# Speed PWC Parts — Official Website (`cool-3d-v3`)
+# Speed PWC · B 版
 
-Static B2B catalog and brand showcase for **Yuhuan Speed Technology Co., Ltd.** — precision personal watercraft (PWC) replacement hardware for Sea-Doo, Yamaha, and Kawasaki.
+独立站点分支 `redesign-v2`。本地目录 D:\speed-pwc-web-v2。A 版仍使用原仓库 main。B 版带有 noindex 标记，不绑定正式域名。
 
-## Key Features
-- **3-Act Interactive Homepage**:
-  - **Act 1**: Full-width retouched `#33` race-craft hero with spacious headroom, trademark-matched `Speed PWC` display title with internal Apple Liquid Glass prismatic refraction (zero outer glow), and animated scroll prompt.
-  - **Act 2**: Depth-layered anatomy map (`Parts > Rider > Speed > Ocean`) with 7 floating part pods, collision-free leader lines, hover orange expansion (`Specs · Select Size →`), and direct links to each family configurator.
-  - **Act 3**: Brightened sunset POV video backdrop with 13 smoothly orbiting WebP racing thumbnails (`480×318` optimized).
-  - **Responsive reading flow**: At 960px and below, the hero and anatomy follow normal page scrolling over a shared full-screen background. Seven part links form a readable two-column layout (one column in narrow containers) with visible spec counts, followed by factory information and the full-catalog CTA. Desktop retains the pinned anatomy map and leader lines. Phone contact actions share one bottom row with panels positioned above them.
-- **Interactive Products Dial & 16-Family Catalog**:
-  - Continuous 2-second auto-looping precision parts dial (pauses on hover/focus/drawer) with slide-out Quick Spec Drawer and 1-click OEM copy.
-  - Full-catalog search (including legacy OEM code mapping `1761 / 1923 → 271002072`), brand/system filters, and interactive size/OEM configurators across **191 static pages**.
-- **Light-First Dual Theme & Liquid Glass UI**:
-  - Defaults to Light Mode with instant Dark Mode toggle persisted in `localStorage` (`speed-theme`).
-  - Apple Liquid Glass floating navbar with spring-sliding active capsule (`Home / Products / About / Support`), auto-hide on scroll down, and translucent brand-orange Liquid Glass buttons with diagonal specular sweep and unclipped outer glow.
-- **100% Self-Hosted Typography (Zero Google Fonts)**:
-  - Display headings: `Librestile Extended Bold / Oblique` (SIL OFL v1.1, `public/fonts/librestile/`).
-  - Body, navigation, UI labels & specs: `Poppins` 400–700 (SIL OFL, `public/fonts/poppins/`).
-  - Homepage descriptions use 16–18px text, with a shared 16/24/32px spacing rhythm and 20–24px compact-screen gutters. The showroom prioritizes its heading and description before supporting proof.
+## 开发与验收
 
-## Commands
+使用 Node.js 24，运行 `npm ci` 和 `npm run dev`。执行 `npm run verify` 依次检查数据、静态构建、路由和资源、浏览器交互。默认使用本地 Chrome，可通过 BROWSER_CHANNEL 指定 Edge（msedge）。SHOTS 可设为已有的截图目录。测试只核对询价草稿，不发送消息。
 
-Run inside `d:\文档\speed\speed-test\cool-3d-v3`:
+Cloudflare Pages 使用独立项目 speed-pwc-web-v2，生产分支选 redesign-v2，根目录为仓库根目录，构建命令 npm run build，输出目录 dist。可用 SITE_URL 指定站点地址。勿将 A 版域名切换到此项目。
 
-| Command | Purpose |
-| :--- | :--- |
-| `npm run dev` | Start local Astro dev server (`http://localhost:4323`) |
-| `npm run build` | Build production static site into `dist/` (191 routes + sitemap + robots.txt) |
-| `npm run preview` | Preview built `dist/` locally (`http://localhost:4321`) |
-| `npm run test:logic` | Run Gate 1 data & search logic unit tests |
-| `npm run audit:dist` | Run Gate 3 static audit across all 191 HTML routes (SEO, single H1, JSON-LD, links, assets, 0 Google Fonts) |
-| `npm run qa:interact` | Run Gate 4 real-browser Chrome multi-viewport interaction & geometry QA (`1440 / 1280 / 768 / 390`) |
-| `npm run verify` | Run all 4 P5 quality gates sequentially (`test:logic` → `build` → `audit:dist` → `qa:interact`) |
-| `npm run lighthouse` | Run Lighthouse Mobile Performance / Accessibility / Best Practices / SEO audit on key routes |
+## 维护
 
-## Static Deployment (Cloudflare Pages / Vercel / Netlify)
-- **Root directory**: `speed-test/cool-3d-v3` (or deploy `dist/` directly)
-- **Build command**: `npm run build`
-- **Build output directory**: `dist`
-- **Optional environment variable**: `SITE_URL` (defaults to `https://speed-pwc-parts.pages.dev` in `astro.config.mjs`)
-- **`_redirects`**: Already included in `public/_redirects` for legacy SKU URL redirects on Cloudflare Pages / Netlify.
+- 首页、产品目录和系列页读取 src/lib/product-families.ts。产品记录在 src/data/products.generated.json，已确认的尺寸在 src/data/family-specs.ts。
+- 目录支持 q、brand、system、category 和 view。系列页支持 oem、id 和 brand。旧号 1761、1923 指向 271002072。
+- 联系方式由 src/config/site.ts 提供。询价草稿仅在浏览器编辑，邮件与 WhatsApp 由访客确认发送。
+- 当前下载保留 public/downloads/speed-product-catalog.pdf。新版图册和分类调整待业务确认。
