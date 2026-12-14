@@ -4,8 +4,6 @@ export const site = {
   tagline: 'Precision Jet Ski & PWC Parts Manufacturer',
   domain: import.meta.env.SITE_URL || 'https://speed-pwc-web-v2.pages.dev',
   alibabaStoreUrl: 'https://yhspeed.en.alibaba.com/',
-  catalogUrl: '/catalog/',
-  catalogDownloadUrl: '/downloads/speed-product-catalog.pdf',
   email: 'shlqjx168@163.com',
   emails: ['shlqjx168@163.com', '2959492835@qq.com'],
   whatsappNumbers: [

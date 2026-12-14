@@ -13,4 +13,4 @@ Cloudflare Pages 使用独立项目 speed-pwc-web-v2，生产分支选 redesign-
 - 首页、产品目录和系列页读取 src/lib/product-families.ts。产品记录在 src/data/products.generated.json，已确认的尺寸在 src/data/family-specs.ts。
 - 目录支持 q、brand、system、category 和 view。系列页支持 oem、id 和 brand。旧号 1761、1923 指向 271002072。
 - 联系方式由 src/config/site.ts 提供。询价草稿仅在浏览器编辑，邮件与 WhatsApp 由访客确认发送。
-- 当前下载保留 public/downloads/speed-product-catalog.pdf。新版图册和分类调整待业务确认。
+- 产品内容已按 2026-11-28 新版 53 页图册更新：20 个分类、同款多 OEM 合并、12 个图册新品、81 张 300 dpi 单件抠图（`public/assets/catalog/`）。图册 PDF 不再托管，下载入口已移除；阿里店铺独有、图册未收录的产品不上架。

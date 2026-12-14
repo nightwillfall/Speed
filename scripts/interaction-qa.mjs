@@ -98,7 +98,7 @@ try {
     await p.selectOption('select[aria-label=Brand]', 'Yamaha');
     assert.match(await p.locator('.result a').first().getAttribute('href'), /6ET-17800-10$/);
     await p.click('.hits button');
-    assert.equal(await p.locator('.families-grid .cat').count(), 16);
+    assert.equal(await p.locator('.families-grid .cat').count(), 20);
     await p.click('.modes button:last-child');
     await p.click('[data-open-drawer]');
     await p.waitForSelector('[data-spec-drawer].is-open');
@@ -107,7 +107,6 @@ try {
       'about',
       'support',
       'contact',
-      'catalog',
       'brands/yamaha',
       'products/family/gear-unit-assy',
     ]) {

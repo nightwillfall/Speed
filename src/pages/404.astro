@@ -3,29 +3,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
 
 const routes = [
-  { href: '/products/', label: 'Products & Precision Dial', note: 'All 16 hardware families, size and OEM selector' },
+  { href: '/products/', label: 'Products & Precision Dial', note: 'Every hardware family, size and OEM selector' },
   { href: '/products/family/drive-shaft/', label: 'Drive Shaft Configurator', note: 'Length, spline teeth and rotary ring position' },
-  { href: '/catalog/', label: 'PDF Product Catalog', note: '46 pages, downloadable' },
   { href: '/support/', label: 'OEM Support', note: 'Verify a code before you order' },
 ];
 ---
 
 <BaseLayout
   title={`Page Not Found | ${site.brandName} PWC Parts`}
-  description="This page does not exist. Jump back to the Speed PWC parts dial, the family grid, or the downloadable catalog."
+  description="This page does not exist. Jump back to the Speed PWC parts dial or the hardware family grid."
 >
   <section class="nf-hero">
     <div class="container">
       <p class="kicker">● ERROR 404 · NO PART AT THIS ADDRESS</p>
       <p class="nf-code mono" aria-hidden="true">404</p>
-      <h1>THIS PAGE ISN'T IN THE CATALOG.</h1>
+      <h1>THIS PAGE ISN'T IN THE PARTS LIST.</h1>
       <p class="section-lead">
         The link may be retired, mistyped, or from an older listing. Every current Speed part is reachable from the
         products dial or the family grid.
       </p>
       <div class="nf-actions">
         <a class="btn btn-primary" href="/products/">Open the Products Dial →</a>
-        <a class="btn btn-glass" href={site.catalogDownloadUrl} download>Download Catalog (PDF)</a>
+        <a class="btn btn-glass" href="/products/?view=grid">Browse All Categories</a>
       </div>
     </div>
   </section>

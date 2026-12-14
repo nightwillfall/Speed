@@ -60,7 +60,7 @@
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002072-b0ce97f2.webp",
+      "/assets/catalog/shaft-2072.webp",
       "/assets/alibaba/main-29f84a94.webp",
       "/assets/alibaba/main-fd2cbac8.webp",
       "/assets/alibaba/main-10d7102c.webp",
@@ -105,13 +105,14 @@
     "reference": "271002059",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "271002059"
+      "271002059",
+      "271001934"
     ],
     "name": "Drive Shaft",
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002059-67ed33d7.webp",
+      "/assets/catalog/shaft-2059.webp",
       "/assets/alibaba/main-d5d8188a.webp"
     ],
     "publicationStatus": "published",
@@ -128,15 +129,20 @@
     "featured": false,
     "newArrival": false,
     "catalogReferences": [
-      "271002059"
+      "271002059",
+      "271001934"
     ],
     "catalogPages": [
       2
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "271001934"
+    ],
+    "referenceSuffix": " (271001934)"
   },
   {
     "id": "p-005",
@@ -147,13 +153,14 @@
     "reference": "271001719",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "271001719"
+      "271001719",
+      "271001550"
     ],
     "name": "Drive Shaft",
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271001719-d2d3a36e.webp",
+      "/assets/catalog/shaft-1719.webp",
       "/assets/alibaba/main-4ef31a38.webp"
     ],
     "publicationStatus": "published",
@@ -177,9 +184,13 @@
       2
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "271001550"
+    ],
+    "referenceSuffix": " (271001550)"
   },
   {
     "id": "p-006",
@@ -190,13 +201,14 @@
     "reference": "271002105",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "271002105"
+      "271002105",
+      "271002205"
     ],
     "name": "Drive Shaft",
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002105-271002205-da29c383.webp",
+      "/assets/catalog/shaft-2105.webp",
       "/assets/alibaba/main-745a2b91.webp"
     ],
     "publicationStatus": "published",
@@ -220,9 +232,13 @@
       3
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "271002205"
+    ],
+    "referenceSuffix": " (271002205)"
   },
   {
     "id": "p-007",
@@ -257,7 +273,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-drive-shaft-271002105"
   },
   {
     "id": "p-008",
@@ -274,7 +291,7 @@
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002004-4d501cc9.webp",
+      "/assets/catalog/shaft-2004.webp",
       "/assets/alibaba/main-5099aff3.webp"
     ],
     "publicationStatus": "published",
@@ -297,8 +314,8 @@
       3
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -316,7 +333,7 @@
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002220-2bb2b72b.webp",
+      "/assets/catalog/shaft-2220.webp",
       "/assets/alibaba/main-b861ab2e.webp"
     ],
     "publicationStatus": "published",
@@ -339,8 +356,8 @@
       3
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -358,7 +375,7 @@
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002103-01524862.webp",
+      "/assets/catalog/shaft-2103.webp",
       "/assets/alibaba/main-508ef441.webp"
     ],
     "publicationStatus": "published",
@@ -381,8 +398,8 @@
       4
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -400,7 +417,7 @@
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002274-9d246e7d.webp",
+      "/assets/catalog/shaft-2274.webp",
       "/assets/alibaba/main-776d9ea7.webp"
     ],
     "publicationStatus": "published",
@@ -423,8 +440,8 @@
       4
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -442,7 +459,7 @@
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002217-94202054.webp",
+      "/assets/catalog/shaft-2217.webp",
       "/assets/alibaba/main-1389db2f.webp"
     ],
     "publicationStatus": "published",
@@ -465,8 +482,8 @@
       4
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -484,7 +501,7 @@
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271001974-a4ad2d1a.webp",
+      "/assets/catalog/shaft-1974.webp",
       "/assets/alibaba/main-6c110ff7.webp"
     ],
     "publicationStatus": "published",
@@ -507,8 +524,8 @@
       5
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -526,7 +543,7 @@
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002098-c393be96.webp",
+      "/assets/catalog/shaft-2098.webp",
       "/assets/alibaba/main-28862162.webp"
     ],
     "publicationStatus": "published",
@@ -549,8 +566,8 @@
       5
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -568,7 +585,7 @@
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002214-605c74fc.webp",
+      "/assets/catalog/shaft-2214.webp",
       "/assets/alibaba/main-c9c7740b.webp"
     ],
     "publicationStatus": "published",
@@ -591,8 +608,8 @@
       5
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -625,8 +642,8 @@
       6
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -644,7 +661,7 @@
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002097-8b4c7efc.webp",
+      "/assets/catalog/shaft-2097.webp",
       "/assets/alibaba/main-71f5972f.webp"
     ],
     "publicationStatus": "published",
@@ -667,8 +684,8 @@
       6
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -686,7 +703,7 @@
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002212-453a96af.webp"
+      "/assets/catalog/shaft-2212.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -701,8 +718,8 @@
       6
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -714,7 +731,8 @@
     "reference": "271001724",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "271001724"
+      "271001724",
+      "271001534"
     ],
     "name": "Drive Shaft",
     "sourceName": "传动轴",
@@ -729,15 +747,20 @@
     },
     "status": "partial",
     "catalogReferences": [
-      "271001724"
+      "271001724",
+      "271001534"
     ],
     "catalogPages": [
       7
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "271001534"
+    ],
+    "referenceSuffix": " (271001534)"
   },
   {
     "id": "p-020",
@@ -748,13 +771,14 @@
     "reference": "271001601",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "271001601"
+      "271001601",
+      "271001432"
     ],
     "name": "Drive Shaft",
     "sourceName": "传动轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271001601-eb0093ac.webp"
+      "/assets/catalog/shaft-1601.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -763,15 +787,20 @@
     },
     "status": "confirmed",
     "catalogReferences": [
-      "271001601"
+      "271001601",
+      "271001432"
     ],
     "catalogPages": [
       7
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "271001432"
+    ],
+    "referenceSuffix": " (271001432)"
   },
   {
     "id": "p-021",
@@ -788,7 +817,7 @@
     "sourceName": "碳素环套件",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/295501204-9ded4362.webp",
+      "/assets/catalog/carbon-1204.webp",
       "/assets/alibaba/main-45880878.webp"
     ],
     "publicationStatus": "published",
@@ -811,8 +840,8 @@
       11
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -838,11 +867,11 @@
     "status": "partial",
     "catalogReferences": [],
     "catalogPages": [
-      37
+      41
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -860,8 +889,7 @@
     "sourceName": "碳素环套件总成",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/295501206-77bfae3d.webp",
-      "/assets/products/295501206-6048b9dd.webp",
+      "/assets/catalog/carbon-1206.webp",
       "/assets/alibaba/main-e87bfe0a.webp"
     ],
     "publicationStatus": "published",
@@ -884,8 +912,8 @@
       11
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -897,13 +925,14 @@
     "reference": "277001741",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "277001741"
+      "277001741",
+      "277002318"
     ],
     "name": "Wear Ring",
     "sourceName": "耐磨环",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/277001741-277002318-49250a56.webp",
+      "/assets/catalog/ring-1741.webp",
       "/assets/alibaba/main-2f6d1288.webp"
     ],
     "publicationStatus": "published",
@@ -927,9 +956,13 @@
       8
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "277002318"
+    ],
+    "referenceSuffix": " (277002318)"
   },
   {
     "id": "p-025",
@@ -964,7 +997,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-wear-ring-277001741"
   },
   {
     "id": "p-026",
@@ -981,7 +1015,7 @@
     "sourceName": "耐磨环",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/277001874-c7ec5770.webp",
+      "/assets/catalog/ring-1874.webp",
       "/assets/alibaba/main-16a6121a.webp"
     ],
     "publicationStatus": "published",
@@ -1004,8 +1038,8 @@
       8
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1017,13 +1051,14 @@
     "reference": "267000638",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "267000638"
+      "267000638",
+      "267000917"
     ],
     "name": "Wear Ring",
     "sourceName": "耐磨圈",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/267000638-267000917-fb05b40d.webp",
+      "/assets/catalog/ring-0638.webp",
       "/assets/alibaba/main-7b8d5017.webp"
     ],
     "publicationStatus": "published",
@@ -1047,9 +1082,13 @@
       9
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "267000917"
+    ],
+    "referenceSuffix": " (267000917)"
   },
   {
     "id": "p-028",
@@ -1084,7 +1123,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-wear-ring-267000638"
   },
   {
     "id": "p-029",
@@ -1101,6 +1141,7 @@
     "sourceName": "耐磨圈",
     "englishNameConfidence": "partial",
     "images": [
+      "/assets/catalog/ring-0419.webp",
       "/assets/alibaba/main-9bf17aaa.webp"
     ],
     "publicationStatus": "published",
@@ -1123,8 +1164,8 @@
       9
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1142,6 +1183,7 @@
     "sourceName": "耐磨圈",
     "englishNameConfidence": "partial",
     "images": [
+      "/assets/catalog/ring-0372.webp",
       "/assets/alibaba/main-18de470f.webp"
     ],
     "publicationStatus": "published",
@@ -1164,8 +1206,8 @@
       9
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1183,6 +1225,7 @@
     "sourceName": "耐磨圈",
     "englishNameConfidence": "partial",
     "images": [
+      "/assets/catalog/ring-0897.webp",
       "/assets/alibaba/main-c881573a.webp"
     ],
     "publicationStatus": "published",
@@ -1205,8 +1248,8 @@
       9
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1218,13 +1261,15 @@
     "reference": "267000617",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "267000617"
+      "267000617",
+      "267000813",
+      "267000925"
     ],
     "name": "Wear Ring",
     "sourceName": "耐磨圈",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/267000617-cf239183.webp",
+      "/assets/catalog/ring-0617.webp",
       "/assets/alibaba/main-72dbf475.webp"
     ],
     "publicationStatus": "published",
@@ -1249,9 +1294,14 @@
       10
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "267000813",
+      "267000925"
+    ],
+    "referenceSuffix": " (267000813, 267000925)"
   },
   {
     "id": "p-033",
@@ -1287,7 +1337,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-wear-ring-267000617"
   },
   {
     "id": "p-034",
@@ -1323,10 +1374,43 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-wear-ring-267000617"
   },
   {
     "id": "p-035",
+    "slug": "seadoo-plastic-retainer-clip-710008294",
+    "sourceCategory": "塑料类OEM",
+    "category": "Plastic Parts",
+    "brand": "Sea-Doo",
+    "reference": "710008294",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "710008294"
+    ],
+    "name": "Plastic Retainer Clip",
+    "sourceName": "塑料卡扣",
+    "englishNameConfidence": "partial",
+    "images": [
+      "/assets/catalog/plastic-clip.webp",
+      "/assets/alibaba/main-ff9d0be3.webp"
+    ],
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "local-workbook",
+      "sourceFile": "商品信息明细.xlsx"
+    },
+    "status": "partial",
+    "catalogPages": [
+      19
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "p-035-legacy",
     "slug": "seadoo-plastic-retainer-clip-7101008294",
     "sourceCategory": "塑料类OEM",
     "category": "Plastic Parts",
@@ -1343,9 +1427,10 @@
     "publicationStatus": "published",
     "provenance": {
       "source": "local-workbook",
-      "sourceFile": "商品信息明细.xlsx"
+      "sourceFile": "产品信息明细.xlsx"
     },
-    "status": "partial"
+    "status": "partial",
+    "redirectTo": "seadoo-plastic-retainer-clip-710008294"
   },
   {
     "id": "p-036",
@@ -1362,7 +1447,7 @@
     "sourceName": "塑料螺钉",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/293730071-210a28eb.webp",
+      "/assets/catalog/plastic-screw.webp",
       "/assets/alibaba/main-a50413fa.webp"
     ],
     "publicationStatus": "published",
@@ -1382,11 +1467,11 @@
       "293730071"
     ],
     "catalogPages": [
-      14
+      19
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1404,6 +1489,7 @@
     "sourceName": "后视镜罩",
     "englishNameConfidence": "partial",
     "images": [
+      "/assets/catalog/mirror-lh.webp",
       "/assets/alibaba/main-52989055.webp"
     ],
     "publicationStatus": "published",
@@ -1423,11 +1509,11 @@
       "269502427"
     ],
     "catalogPages": [
-      21
+      26
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     },
     "catalogImageNote": "Catalog photograph shows the LH/RH pair. Confirm the required side."
   },
@@ -1458,11 +1544,11 @@
       "269502428"
     ],
     "catalogPages": [
-      21
+      26
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     },
     "catalogImageNote": "Catalog photograph shows the LH/RH pair. Confirm the required side."
   },
@@ -1489,11 +1575,11 @@
     "status": "partial",
     "catalogReferences": [],
     "catalogPages": [
-      22
+      27
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1519,11 +1605,11 @@
     "status": "partial",
     "catalogReferences": [],
     "catalogPages": [
-      23
+      27
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1541,7 +1627,7 @@
     "sourceName": "IBR波纹管",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/268000186-19c7c972.webp"
+      "/assets/catalog/ibr-bellows.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -1553,34 +1639,12 @@
       "268000186"
     ],
     "catalogPages": [
-      24
+      28
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
-  },
-  {
-    "id": "p-042",
-    "slug": "seadoo-bellows-271002194",
-    "sourceCategory": "塑料类OEM",
-    "category": "Plastic Parts",
-    "brand": "Sea-Doo",
-    "reference": "271002194",
-    "referenceType": "numeric",
-    "referenceNumbers": [
-      "271002194"
-    ],
-    "name": "Bellows",
-    "sourceName": "波纹管",
-    "englishNameConfidence": "partial",
-    "images": [],
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "local-workbook",
-      "sourceFile": "商品信息明细.xlsx"
-    },
-    "status": "partial"
   },
   {
     "id": "p-043",
@@ -1597,7 +1661,7 @@
     "sourceName": "箱盖锁扣",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/264000133-3163b6a8.webp",
+      "/assets/catalog/glove-latch.webp",
       "/assets/alibaba/main-76506965.webp"
     ],
     "publicationStatus": "published",
@@ -1617,11 +1681,11 @@
       "264000133"
     ],
     "catalogPages": [
-      25
+      29
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1633,13 +1697,17 @@
     "reference": "264000019",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "264000019"
+      "264000019",
+      "264000091",
+      "264000164"
     ],
     "name": "Hood Latch",
     "sourceName": "箱盖锁扣",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/alibaba/main-bd5d3a64.webp"
+      "/assets/catalog/black-latch.webp",
+      "/assets/alibaba/main-bd5d3a64.webp",
+      "/assets/alibaba/main-15fbb80e.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -1660,12 +1728,17 @@
       "264000164"
     ],
     "catalogPages": [
-      25
+      29
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "264000091",
+      "264000164"
+    ],
+    "referenceSuffix": " (264000091, 264000164)"
   },
   {
     "id": "p-045",
@@ -1701,7 +1774,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-hood-latch-264000019"
   },
   {
     "id": "p-046",
@@ -1737,7 +1811,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-hood-latch-264000019"
   },
   {
     "id": "p-047",
@@ -1752,7 +1827,8 @@
     "sourceName": "新IBR倒挡轨道",
     "englishNameConfidence": "confirmed",
     "images": [
-      "/assets/catalog/ibr-new.webp"
+      "/assets/catalog/ibr-new.webp",
+      "/assets/alibaba/main-37dbe664.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -1762,11 +1838,11 @@
     "status": "unknown",
     "catalogReferences": [],
     "catalogPages": [
-      26
+      30
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1792,11 +1868,11 @@
     "status": "unknown",
     "catalogReferences": [],
     "catalogPages": [
-      26
+      30
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1814,6 +1890,7 @@
     "sourceName": "弹簧锁",
     "englishNameConfidence": "partial",
     "images": [
+      "/assets/catalog/spring-latch.webp",
       "/assets/alibaba/main-3d503a79.webp"
     ],
     "publicationStatus": "published",
@@ -1833,11 +1910,11 @@
       "269003083"
     ],
     "catalogPages": [
-      29
+      33
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1855,6 +1932,7 @@
     "sourceName": "扬声器格栅",
     "englishNameConfidence": "partial",
     "images": [
+      "/assets/catalog/speaker.webp",
       "/assets/alibaba/main-93aec1d8.webp"
     ],
     "publicationStatus": "published",
@@ -1874,11 +1952,11 @@
       "278003466"
     ],
     "catalogPages": [
-      33
+      37
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1892,10 +1970,11 @@
     "referenceNumbers": [
       "291004481"
     ],
-    "name": "Service Cover",
+    "name": "Access Cap Ass'y",
     "sourceName": "检修盖",
     "englishNameConfidence": "partial",
     "images": [
+      "/assets/catalog/service-cap.webp",
       "/assets/alibaba/main-f08f5d04.webp"
     ],
     "publicationStatus": "published",
@@ -1915,11 +1994,11 @@
       "291004481"
     ],
     "catalogPages": [
-      34
+      38
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1935,7 +2014,9 @@
     "sourceName": "手柄握把",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/catalog/handle-grips.webp"
+      "/assets/catalog/handle-grips.webp",
+      "/assets/alibaba/main-51cc2c89.webp",
+      "/assets/alibaba/main-fd4aae36.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -1945,11 +2026,11 @@
     "status": "partial",
     "catalogReferences": [],
     "catalogPages": [
-      35
+      39
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -1961,13 +2042,17 @@
     "reference": "67X-44517-10-00",
     "referenceType": "text",
     "referenceNumbers": [
-      "67X-44517-10-00"
+      "67X-44517-10-00",
+      "67X-44517-10-5B",
+      "67X-44517-10-8P",
+      "67X-44517-10-94"
     ],
     "name": "Engine Mount",
     "sourceName": "机脚",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/67x-44517-10-00-bb0402ca.webp"
+      "/assets/catalog/engine-mount.webp",
+      "/assets/alibaba/main-07159704.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -1982,12 +2067,18 @@
       "67X-44517-10-94"
     ],
     "catalogPages": [
-      44
+      48
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "67X-44517-10-5B",
+      "67X-44517-10-8P",
+      "67X-44517-10-94"
+    ],
+    "referenceSuffix": " (67X-44517-10-5B, 67X-44517-10-8P, 67X-44517-10-94)"
   },
   {
     "id": "p-054",
@@ -2024,7 +2115,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "yamaha-engine-mount-67x-44517-10-00"
   },
   {
     "id": "p-055",
@@ -2061,7 +2153,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "yamaha-engine-mount-67x-44517-10-00"
   },
   {
     "id": "p-056",
@@ -2098,7 +2191,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "yamaha-engine-mount-67x-44517-10-00"
   },
   {
     "id": "p-057",
@@ -2115,7 +2209,7 @@
     "sourceName": "输出套筒",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/420947573-d9c2d85f.webp",
+      "/assets/catalog/output-sleeve.webp",
       "/assets/alibaba/main-7940bbbe.webp"
     ],
     "publicationStatus": "published",
@@ -2138,8 +2232,8 @@
       12
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -2157,7 +2251,7 @@
     "sourceName": "叶轮轴",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/267000388-5a94a5dd.webp",
+      "/assets/catalog/impeller-shaft.webp",
       "/assets/alibaba/main-fa305a25.webp"
     ],
     "publicationStatus": "published",
@@ -2177,11 +2271,11 @@
       "267000388"
     ],
     "catalogPages": [
-      17
+      22
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -2190,10 +2284,10 @@
     "sourceCategory": "输出类OEM",
     "category": "Jet Pump & Propulsion",
     "brand": "Sea-Doo",
-    "reference": "267000095",
+    "reference": "267000085",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "267000095"
+      "267000085"
     ],
     "name": "Impeller Guard",
     "sourceName": "叶轮保护罩",
@@ -2204,7 +2298,8 @@
       "source": "local-workbook",
       "sourceFile": "商品信息明细.xlsx"
     },
-    "status": "partial"
+    "status": "partial",
+    "redirectTo": "seadoo-impeller-guard-267000458"
   },
   {
     "id": "p-060",
@@ -2215,12 +2310,16 @@
     "reference": "267000458",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "267000458"
+      "267000458",
+      "267000085",
+      "267000929",
+      "271002228"
     ],
     "name": "Impeller Guard",
     "sourceName": "叶轮保护罩",
     "englishNameConfidence": "partial",
     "images": [
+      "/assets/catalog/impeller-guard.webp",
       "/assets/alibaba/main-1a191821.webp"
     ],
     "publicationStatus": "published",
@@ -2243,12 +2342,18 @@
       "271002228"
     ],
     "catalogPages": [
-      18
+      23
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "267000085",
+      "267000929",
+      "271002228"
+    ],
+    "referenceSuffix": " (267000085, 267000929, 271002228)"
   },
   {
     "id": "p-061",
@@ -2285,7 +2390,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-impeller-guard-267000458"
   },
   {
     "id": "p-062",
@@ -2293,10 +2399,10 @@
     "sourceCategory": "输出类OEM",
     "category": "Jet Pump & Propulsion",
     "brand": "Sea-Doo",
-    "reference": "267002228",
+    "reference": "271002228",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "267002228"
+      "271002228"
     ],
     "name": "Impeller Guard",
     "sourceName": "叶轮保护罩",
@@ -2307,7 +2413,8 @@
       "source": "local-workbook",
       "sourceFile": "商品信息明细.xlsx"
     },
-    "status": "partial"
+    "status": "partial",
+    "redirectTo": "seadoo-impeller-guard-267000458"
   },
   {
     "id": "p-063",
@@ -2342,7 +2449,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-impeller-protective-sleeve-271002225"
   },
   {
     "id": "p-064",
@@ -2353,12 +2461,14 @@
     "reference": "271002225",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "271002225"
+      "271002225",
+      "267000206"
     ],
     "name": "Impeller Protective Sleeve",
     "sourceName": "叶轮保护套",
     "englishNameConfidence": "partial",
     "images": [
+      "/assets/catalog/impeller-sleeve.webp",
       "/assets/alibaba/main-f9eb1e61.webp"
     ],
     "publicationStatus": "published",
@@ -2379,12 +2489,16 @@
       "271002225"
     ],
     "catalogPages": [
-      18
+      23
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "267000206"
+    ],
+    "referenceSuffix": " (267000206)"
   },
   {
     "id": "p-065",
@@ -2419,7 +2533,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-spark-impeller-protective-sleeve-267000829"
   },
   {
     "id": "p-066",
@@ -2430,12 +2545,14 @@
     "reference": "267000829",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "267000829"
+      "267000829",
+      "267000776"
     ],
     "name": "Spark Impeller Protective Sleeve",
     "sourceName": "火花叶轮保护套",
     "englishNameConfidence": "partial",
     "images": [
+      "/assets/catalog/spark-sleeve.webp",
       "/assets/alibaba/main-01b536d4.webp"
     ],
     "publicationStatus": "published",
@@ -2456,12 +2573,16 @@
       "267000829"
     ],
     "catalogPages": [
-      19
+      24
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "267000776"
+    ],
+    "referenceSuffix": " (267000776)"
   },
   {
     "id": "p-067",
@@ -2496,7 +2617,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-protective-sleeve-271001922"
   },
   {
     "id": "p-068",
@@ -2507,7 +2629,8 @@
     "reference": "271001922",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "271001922"
+      "271001922",
+      "271001762"
     ],
     "name": "Protective Sleeve",
     "sourceName": "保护套",
@@ -2526,12 +2649,16 @@
       "271001922"
     ],
     "catalogPages": [
-      20
+      25
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "271001762"
+    ],
+    "referenceSuffix": " (271001762)"
   },
   {
     "id": "p-069",
@@ -2546,7 +2673,9 @@
     "sourceName": "喷泵套件维修包",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/catalog/pump-repair.webp"
+      "/assets/catalog/pump-repair.webp",
+      "/assets/alibaba/main-c7678ca2.webp",
+      "/assets/alibaba/main-61a1c301.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -2556,11 +2685,11 @@
     "status": "partial",
     "catalogReferences": [],
     "catalogPages": [
-      36
+      40
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -2571,7 +2700,10 @@
     "brand": "Yamaha",
     "reference": "6S5-R1321-04-00",
     "referenceType": "text",
-    "referenceNumbers": [],
+    "referenceNumbers": [
+      "6S5-R1321-04-00",
+      "6S5-R1321-03-00"
+    ],
     "name": "Impeller",
     "sourceName": "叶轮",
     "englishNameConfidence": "partial",
@@ -2589,78 +2721,16 @@
       "6S5-R1321-03-00"
     ],
     "catalogPages": [
-      42
+      46
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
-  },
-  {
-    "id": "p-071",
-    "slug": "seadoo-propeller-267001050",
-    "sourceCategory": "输出类OEM",
-    "category": "Jet Pump & Propulsion",
-    "brand": "Sea-Doo",
-    "reference": "267001050",
-    "referenceType": "numeric",
-    "referenceNumbers": [
-      "267001050"
-    ],
-    "name": "Propeller",
-    "sourceName": "螺旋桨",
-    "englishNameConfidence": "partial",
-    "images": [],
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "local-workbook",
-      "sourceFile": "商品信息明细.xlsx"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     },
-    "status": "partial"
-  },
-  {
-    "id": "p-072",
-    "slug": "seadoo-propeller-267001044",
-    "sourceCategory": "输出类OEM",
-    "category": "Jet Pump & Propulsion",
-    "brand": "Sea-Doo",
-    "reference": "267001044",
-    "referenceType": "numeric",
-    "referenceNumbers": [
-      "267001044"
+    "legacyReferences": [
+      "6S5-R1321-03-00"
     ],
-    "name": "Propeller",
-    "sourceName": "螺旋桨",
-    "englishNameConfidence": "partial",
-    "images": [],
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "local-workbook",
-      "sourceFile": "商品信息明细.xlsx"
-    },
-    "status": "partial"
-  },
-  {
-    "id": "p-073",
-    "slug": "seadoo-propeller-267001108",
-    "sourceCategory": "输出类OEM",
-    "category": "Jet Pump & Propulsion",
-    "brand": "Sea-Doo",
-    "reference": "267001108",
-    "referenceType": "numeric",
-    "referenceNumbers": [
-      "267001108"
-    ],
-    "name": "Propeller",
-    "sourceName": "螺旋桨",
-    "englishNameConfidence": "partial",
-    "images": [],
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "local-workbook",
-      "sourceFile": "商品信息明细.xlsx"
-    },
-    "status": "partial"
+    "referenceSuffix": " (6S5-R1321-03-00)"
   },
   {
     "id": "p-074",
@@ -2671,14 +2741,17 @@
     "reference": "6ET-17800-10",
     "referenceType": "text",
     "referenceNumbers": [
-      "6ET-17800-10"
+      "6ET-17800-10",
+      "6ET-17800-10-00"
     ],
     "name": "Gear Unit Assembly",
     "sourceName": "齿轮装置总成",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/6et-17800-10-1f27cd8e.webp",
-      "/assets/alibaba/main-0553f8f6.webp"
+      "/assets/catalog/gear-assembly.webp",
+      "/assets/alibaba/main-0553f8f6.webp",
+      "/assets/alibaba/main-a1ee3bd4.webp",
+      "/assets/alibaba/main-da962423.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -2694,15 +2767,20 @@
     "featured": false,
     "newArrival": false,
     "catalogReferences": [
-      "6ET-17800-10"
+      "6ET-17800-10",
+      "6ET-17800-10-00"
     ],
     "catalogPages": [
-      39
+      43
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "legacyReferences": [
+      "6ET-17800-10-00"
+    ],
+    "referenceSuffix": " (6ET-17800-10-00)"
   },
   {
     "id": "p-075",
@@ -2734,8 +2812,8 @@
       12
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -2751,7 +2829,8 @@
     "sourceName": "汽油泵过滤棉(外)",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/catalog/filter-outer.webp"
+      "/assets/catalog/filter-outer.webp",
+      "/assets/alibaba/main-4b7ddd25.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -2761,11 +2840,11 @@
     "status": "partial",
     "catalogReferences": [],
     "catalogPages": [
-      27
+      31
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -2781,7 +2860,8 @@
     "sourceName": "汽油泵过滤棉(内)",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/catalog/filter-inner.webp"
+      "/assets/catalog/filter-inner.webp",
+      "/assets/alibaba/main-4f4ea759.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -2791,11 +2871,11 @@
     "status": "partial",
     "catalogReferences": [],
     "catalogPages": [
-      27
+      31
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -2813,7 +2893,7 @@
     "sourceName": "进水垫片",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/271002029-1247c309.webp"
+      "/assets/catalog/inlet-gasket.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -2825,11 +2905,11 @@
       "271002029"
     ],
     "catalogPages": [
-      28
+      32
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -2845,7 +2925,8 @@
     "sourceName": "汽油位置传感器",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/catalog/fuel-sensor.webp"
+      "/assets/catalog/fuel-sensor.webp",
+      "/assets/alibaba/main-52b01aa5.webp"
     ],
     "publicationStatus": "published",
     "provenance": {
@@ -2855,11 +2936,11 @@
     "status": "partial",
     "catalogReferences": [],
     "catalogPages": [
-      30
+      34
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -2889,11 +2970,11 @@
       "269003085"
     ],
     "catalogPages": [
-      30
+      34
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -2911,6 +2992,7 @@
     "sourceName": "机油滤清器",
     "englishNameConfidence": "partial",
     "images": [
+      "/assets/catalog/oil-6123.webp",
       "/assets/alibaba/main-85cb7f36.webp"
     ],
     "publicationStatus": "published",
@@ -2930,11 +3012,11 @@
       "420956123"
     ],
     "catalogPages": [
-      31
+      35
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -2964,11 +3046,11 @@
       "420956744"
     ],
     "catalogPages": [
-      32
+      36
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -2994,11 +3076,11 @@
     "status": "partial",
     "catalogReferences": [],
     "catalogPages": [
-      38
+      42
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -3016,7 +3098,7 @@
     "sourceName": "纸密封垫",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/6s5-13563-00-c3420675.webp",
+      "/assets/catalog/paper-gasket.webp",
       "/assets/alibaba/main-9526f5f6.webp"
     ],
     "publicationStatus": "published",
@@ -3036,11 +3118,11 @@
       "6S5-13563-00"
     ],
     "catalogPages": [
-      40
+      44
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -3066,11 +3148,11 @@
     "status": "partial",
     "catalogReferences": [],
     "catalogPages": [
-      43
+      47
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -3088,7 +3170,7 @@
     "sourceName": "进气歧管垫",
     "englishNameConfidence": "partial",
     "images": [
-      "/assets/products/6bh-13645-00-00-b9749535.webp",
+      "/assets/catalog/manifold-gasket.webp",
       "/assets/alibaba/main-1e82369e.webp"
     ],
     "publicationStatus": "published",
@@ -3108,11 +3190,11 @@
       "6BH-13645-00-00"
     ],
     "catalogPages": [
-      45
+      49
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -3141,160 +3223,8 @@
       "alibabaProductId": "1601938293786",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601935656009",
-    "slug": "kawasaki-kawasaki-jet-ski-gasket-head-component-oem-part-number-11004-0742-11004-074-11004-0742-11004-074",
-    "sourceCategory": "Alibaba export",
-    "category": "Gaskets & Sealing",
-    "brand": "Kawasaki",
-    "reference": "11004-0742 | 11004-074",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "11004-0742",
-      "11004-074"
-    ],
-    "name": "Kawasaki Jet Ski GASKET-HEAD Component (OEM Part Number 11004-0742, 11004-074)",
-    "sourceName": "Kawasaki Jet Ski GASKET-HEAD Component (OEM Part Number 11004-0742, 11004-074)",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-630e910e.webp"
-    ],
-    "alibabaProductId": "1601935656009",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Kawasaki-Jet-Ski-GASKET-HEAD-Component_1601935656009.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601935656009",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601935592423",
-    "slug": "kawasaki-kawasaki-jet-ski-gas-gasket-head-cover-components-oem-11060-1905-11061-0090-11060-1905-11061-0090",
-    "sourceCategory": "Alibaba export",
-    "category": "Gaskets & Sealing",
-    "brand": "Kawasaki",
-    "reference": "11060-1905 | 11061-0090",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "11060-1905",
-      "11061-0090"
-    ],
-    "name": "Kawasaki Jet Ski GAS GASKET, HEAD COVER Components (OEM 11060-1905 11061-0090)",
-    "sourceName": "Kawasaki Jet Ski GAS GASKET, HEAD COVER Components (OEM 11060-1905 11061-0090)",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-6553eea8.webp"
-    ],
-    "alibabaProductId": "1601935592423",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Kawasaki-Jet-Ski-GAS-GASKET-HEAD_1601935592423.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601935592423",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601935535666",
-    "slug": "kawasaki-kawasaki-jet-ski-exhaust-manifold-gasket-oem-11061-3742-11061-3742",
-    "sourceCategory": "Alibaba export",
-    "category": "Gaskets & Sealing",
-    "brand": "Kawasaki",
-    "reference": "11061-3742",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "11061-3742"
-    ],
-    "name": "Kawasaki Jet Ski Exhaust Manifold Gasket (OEM 11061-3742)",
-    "sourceName": "Kawasaki Jet Ski Exhaust Manifold Gasket (OEM 11061-3742)",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-a89e3088.webp"
-    ],
-    "alibabaProductId": "1601935535666",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Kawasaki-Jet-Ski-Exhaust-Manifold-Gasket_1601935535666.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601935535666",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601935647077",
-    "slug": "kawasaki-kawasaki-jet-ski-gasket-pipe-exhaust-parts-oem-11061-3762-11061-3762",
-    "sourceCategory": "Alibaba export",
-    "category": "Gaskets & Sealing",
-    "brand": "Kawasaki",
-    "reference": "11061-3762",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "11061-3762"
-    ],
-    "name": "Kawasaki Jet Ski GASKET,PIPE EXHAUST Parts (OEM 11061-3762)",
-    "sourceName": "Kawasaki Jet Ski GASKET,PIPE EXHAUST Parts (OEM 11061-3762)",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-18d79472.webp"
-    ],
-    "alibabaProductId": "1601935647077",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Kawasaki-Jet-Ski-GASKET-PIPE-EXHAUST_1601935647077.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601935647077",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601935538615",
-    "slug": "kawasaki-kawasaki-jet-ski-oil-filter-assembly-oem-16097-0003-16097-0007-16097-0003-16097-0007",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Kawasaki",
-    "reference": "16097-0003 | 16097-0007",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "16097-0003",
-      "16097-0007"
-    ],
-    "name": "Kawasaki Jet Ski Oil Filter Assembly (OEM 16097-0003 16097-0007)",
-    "sourceName": "Kawasaki Jet Ski Oil Filter Assembly (OEM 16097-0003 16097-0007)",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-6776e021.webp"
-    ],
-    "alibabaProductId": "1601935538615",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Kawasaki-Jet-Ski-Oil-Filter-Assembly_1601935538615.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601935538615",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "seadoo-jet-pump-repair-kit-component-69"
   },
   {
     "id": "ali-1601903223516",
@@ -3312,6 +3242,7 @@
     "sourceName": "NGK DCPR9E Spark Plug Is Suitable for BRP Sea Doo (OEM: 420297947 /296000421)",
     "englishNameConfidence": "confirmed",
     "images": [
+      "/assets/catalog/spark-dcpr9e.webp",
       "/assets/alibaba/main-88198495.webp"
     ],
     "alibabaProductId": "1601903223516",
@@ -3332,11 +3263,11 @@
       "DCPR9E"
     ],
     "catalogPages": [
-      16
+      21
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -3356,6 +3287,7 @@
     "sourceName": "NGK CR9EB Spark Plug Is Suitable for BRP Sea Doo Spark 90 (OEM:420297925/415129403/415130795)",
     "englishNameConfidence": "confirmed",
     "images": [
+      "/assets/catalog/spark-cr9eb.webp",
       "/assets/alibaba/main-358f8a9c.webp"
     ],
     "alibabaProductId": "1601896100291",
@@ -3377,11 +3309,11 @@
       "CR9EB"
     ],
     "catalogPages": [
-      15
+      20
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -3401,6 +3333,7 @@
     "sourceName": "NGK DCPR8E Spark Plug Is Suitable for BRP Sea Doo (OEM: 420297630/715900642/715901051)",
     "englishNameConfidence": "confirmed",
     "images": [
+      "/assets/catalog/spark-dcpr8e.webp",
       "/assets/alibaba/main-f43fa2d2.webp"
     ],
     "alibabaProductId": "1601899096702",
@@ -3422,11 +3355,11 @@
       "DCPR8E"
     ],
     "catalogPages": [
-      15
+      20
     ],
     "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
     }
   },
   {
@@ -3442,6 +3375,7 @@
     "sourceName": "Jet Ski, Tangled Object, Pliers Tool",
     "englishNameConfidence": "confirmed",
     "images": [
+      "/assets/catalog/tangled-object-pliers.webp",
       "/assets/alibaba/main-55fa39bf.webp"
     ],
     "alibabaProductId": "1601896140275",
@@ -3455,65 +3389,14 @@
       "alibabaProductId": "1601896140275",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601796289735",
-    "slug": "sea-doo-rxt300-brp-sea-doo-rxt-90-new-1601796289735",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Sea-Doo",
-    "reference": "1601796289735",
-    "referenceType": "numeric",
-    "referenceNumbers": [],
-    "name": "RXT300  BRP Sea-Doo RXT  90% New",
-    "sourceName": "RXT300  BRP Sea-Doo RXT  90% New",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-6839949e.webp"
+    "status": "confirmed",
+    "catalogPages": [
+      53
     ],
-    "alibabaProductId": "1601796289735",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/RXT300-BRP-Sea-Doo-RXT-90_1601796289735.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601796289735",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601780311846",
-    "slug": "yamaha-starter-for-yamaha-waverunner-fx1800-gx1800-vx1800-18895-6s5-81800-00-00-6s5-81800-00-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Starters & Electrical",
-    "brand": "Yamaha",
-    "reference": "6S5-81800-00-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6S5-81800-00-00"
-    ],
-    "name": "Starter for Yamaha Waverunner FX1800 GX1800 VX1800 18895 6S5-81800-00-00",
-    "sourceName": "Starter for Yamaha Waverunner FX1800 GX1800 VX1800 18895 6S5-81800-00-00",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-e8da42a0.webp"
-    ],
-    "alibabaProductId": "1601780311846",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Starter-for-Yamaha-Waverunner-FX1800-GX1800_1601780311846.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601780311846",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    }
   },
   {
     "id": "ali-1601773772134",
@@ -3541,37 +3424,8 @@
       "alibabaProductId": "1601773772134",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601773762184",
-    "slug": "sea-doo-handle-grip-for-seadoo-277001958-277001958",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Sea-Doo",
-    "reference": "277001958",
-    "referenceType": "numeric",
-    "referenceNumbers": [
-      "277001958"
-    ],
-    "name": "Handle Grip for SeaDoo 277001958",
-    "sourceName": "Handle Grip for SeaDoo 277001958",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-e2e88ada.webp"
-    ],
-    "alibabaProductId": "1601773762184",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Handle-Grip-for-SeaDoo-277001958_1601773762184.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601773762184",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "seadoo-handlebar-grip-component-52"
   },
   {
     "id": "ali-1601773630921",
@@ -3599,7 +3453,8 @@
       "alibabaProductId": "1601773630921",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "seadoo-handlebar-grip-component-52"
   },
   {
     "id": "ali-1601773657572",
@@ -3629,7 +3484,8 @@
       "alibabaProductId": "1601773657572",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "seadoo-oil-filter-420956744"
   },
   {
     "id": "ali-1601746831026",
@@ -3673,7 +3529,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-hood-latch-264000019"
   },
   {
     "id": "ali-1601773698238",
@@ -3701,7 +3558,8 @@
       "alibabaProductId": "1601773698238",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "seadoo-fuel-pump-filter-inner-component-77"
   },
   {
     "id": "ali-1601773664423",
@@ -3729,7 +3587,8 @@
       "alibabaProductId": "1601773664423",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "seadoo-fuel-pump-filter-outer-component-76"
   },
   {
     "id": "ali-1601773613709",
@@ -3757,7 +3616,8 @@
       "alibabaProductId": "1601773613709",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "seadoo-fuel-level-sensor-component-79"
   },
   {
     "id": "ali-1601773622445",
@@ -3785,7 +3645,8 @@
       "alibabaProductId": "1601773622445",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "seadoo-pwc-replacement-component-ibr"
   },
   {
     "id": "ali-1601269993602",
@@ -3827,7 +3688,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-drive-shaft-271002059"
   },
   {
     "id": "ali-1600990826549",
@@ -3868,482 +3730,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
-  },
-  {
-    "id": "ali-1601664854373",
-    "slug": "yamaha-yamaha-6s5-11416-10-00-crankshaft-plane-bearing-1-6s5-11416-10-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Yamaha",
-    "reference": "6S5-11416-10-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6S5-11416-10-00"
-    ],
-    "name": "Yamaha 6S5-11416-10-00 - CrankShaft Plane Bearing 1",
-    "sourceName": "Yamaha 6S5-11416-10-00 - CrankShaft Plane Bearing 1",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-81bb5de7.webp"
-    ],
-    "alibabaProductId": "1601664854373",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-6S5-11416-10-00-CrankShaft_1601664854373.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601664854373",
-      "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601664522645",
-    "slug": "yamaha-yamaha-valve-stem-seal-1-8l-51y-12119-00-00-1601664522645",
-    "sourceCategory": "Alibaba export",
-    "category": "Gaskets & Sealing",
-    "brand": "Yamaha",
-    "reference": "1601664522645",
-    "referenceType": "numeric",
-    "referenceNumbers": [],
-    "name": "Yamaha Valve Stem Seal 1.8L 51Y-12119-00-00",
-    "sourceName": "Yamaha Valve Stem Seal 1.8L 51Y-12119-00-00",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-c1a472f5.webp"
-    ],
-    "alibabaProductId": "1601664522645",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-Valve-Stem-Seal-1-8L_1601664522645.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601664522645",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601664495752",
-    "slug": "yamaha-yamaha-1800-exhaust-valve-08-22-010-024-6s5-12121-00-00-6s5-12121-00-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Yamaha",
-    "reference": "6S5-12121-00-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6S5-12121-00-00"
-    ],
-    "name": "Yamaha 1800 Exhaust Valve '08-'22, 010-024, 6S5-12121-00-00",
-    "sourceName": "Yamaha 1800 Exhaust Valve '08-'22, 010-024, 6S5-12121-00-00",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-68a708f4.webp"
-    ],
-    "alibabaProductId": "1601664495752",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-1800-Exhaust-Valve-08-22_1601664495752.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601664495752",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601664536440",
-    "slug": "yamaha-yamaha-1800-1900-intake-valve-race-series-08-24-010-016r-6s5-12111-01-00-6s5-12111-01-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Yamaha",
-    "reference": "6S5-12111-01-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6S5-12111-01-00"
-    ],
-    "name": "Yamaha 1800/1900 Intake Valve RACE SERIES '08-'24 010-016R, 6S5-12111-01-00",
-    "sourceName": "Yamaha 1800/1900 Intake Valve RACE SERIES '08-'24 010-016R, 6S5-12111-01-00",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-3d039bfe.webp"
-    ],
-    "alibabaProductId": "1601664536440",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-1800-1900-Intake-Valve-RACE_1601664536440.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601664536440",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601664589199",
-    "slug": "yamaha-yamaha-1-8l-svho-fx-fzs-fzr-gp-ar-sx195-exhaust-manifold-gasket-6et-14613-00-00-6et-14613-00-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Gaskets & Sealing",
-    "brand": "Yamaha",
-    "reference": "6ET-14613-00-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6ET-14613-00-00"
-    ],
-    "name": "Yamaha 1.8L SVHO FX-FZS-FZR-GP-AR-SX195 Exhaust Manifold Gasket 6ET-14613-00-00",
-    "sourceName": "Yamaha 1.8L SVHO FX-FZS-FZR-GP-AR-SX195 Exhaust Manifold Gasket 6ET-14613-00-00",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-4b479d26.webp"
-    ],
-    "alibabaProductId": "1601664589199",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-1-8L-SVHO-FX-FZS_1601664589199.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601664589199",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601664484783",
-    "slug": "yamaha-yamaha-piston-ring-set-std-6s5-11603-01-00-oem-new-6s5-11603-01-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Yamaha",
-    "reference": "6S5-11603-01-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6S5-11603-01-00"
-    ],
-    "name": "Yamaha PISTON RING SET (STD) 6S5-11603-01-00 OEM NEW",
-    "sourceName": "Yamaha PISTON RING SET (STD) 6S5-11603-01-00 OEM NEW",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-039aa6e6.webp"
-    ],
-    "alibabaProductId": "1601664484783",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-PISTON-RING-SET-STD-6S5_1601664484783.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601664484783",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601664517375",
-    "slug": "yamaha-6bh-11181-00-00-head-gasket-fit-for-yamaha-1800-2009-2022-6jc-11181-00-00-6bh-11181-00-00-2009-2022",
-    "sourceCategory": "Alibaba export",
-    "category": "Gaskets & Sealing",
-    "brand": "Yamaha",
-    "reference": "6BH-11181-00-00 | 2009-2022",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6BH-11181-00-00",
-      "2009-2022"
-    ],
-    "name": "6BH-11181-00-00 Head Gasket Fit for Yamaha 1800 2009-2022 6JC-11181-00-00",
-    "sourceName": "6BH-11181-00-00 Head Gasket Fit for Yamaha 1800 2009-2022 6JC-11181-00-00",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-175afaf9.webp"
-    ],
-    "alibabaProductId": "1601664517375",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/6BH-11181-00-00-Head-Gasket_1601664517375.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601664517375",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601664594010",
-    "slug": "yamaha-yamaha-connecting-rod-bolt-6s5-11654-10-00-6s5-11654-10-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Yamaha",
-    "reference": "6S5-11654-10-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6S5-11654-10-00"
-    ],
-    "name": "Yamaha Connecting Rod Bolt 6S5-11654-10-00",
-    "sourceName": "Yamaha Connecting Rod Bolt 6S5-11654-10-00",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-978b4ed6.webp"
-    ],
-    "alibabaProductId": "1601664594010",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-Connecting-Rod-Bolt-6S5-11654_1601664594010.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601664594010",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601664529265",
-    "slug": "yamaha-rod-bearing-for-yamaha-1-8l-6s5-11656-60-00-6s5-11656-60-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Yamaha",
-    "reference": "6S5-11656-60-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6S5-11656-60-00"
-    ],
-    "name": "Rod Bearing for Yamaha 1.8L 6S5-11656-60-00",
-    "sourceName": "Rod Bearing for Yamaha 1.8L 6S5-11656-60-00",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-9bb1a9ff.webp"
-    ],
-    "alibabaProductId": "1601664529265",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Rod-Bearing-for-Yamaha-1-8L_1601664529265.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601664529265",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601664471569",
-    "slug": "yamaha-yamaha-1-8l-fx-fzr-vxs-vxs-fzr-fzs-vxs-vxr-jetboat-main-bearing-black-crankshaft-1601664471569",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Yamaha",
-    "reference": "1601664471569",
-    "referenceType": "numeric",
-    "referenceNumbers": [],
-    "name": "Yamaha 1.8L FX-FZR-VXS-VXS-FZR-FZS-VXS-VXR-Jetboat Main Bearing BLACK Crankshaft",
-    "sourceName": "Yamaha 1.8L FX-FZR-VXS-VXS-FZR-FZS-VXS-VXR-Jetboat Main Bearing BLACK Crankshaft",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-005b943b.webp"
-    ],
-    "alibabaProductId": "1601664471569",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-1-8L-FX-FZR-VXS_1601664471569.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601664471569",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601658089988",
-    "slug": "sea-doo-sea-doo-pump-fuel-ass-y-275500996-oem-275500996",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Sea-Doo",
-    "reference": "275500996",
-    "referenceType": "numeric",
-    "referenceNumbers": [
-      "275500996"
-    ],
-    "name": "Sea-Doo Pump Fuel Ass Y 275500996 OEM",
-    "sourceName": "Sea-Doo Pump Fuel Ass Y 275500996 OEM",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-f3e1d46a.webp"
-    ],
-    "alibabaProductId": "1601658089988",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Sea-Doo-Pump-Fuel-Ass-Y_1601658089988.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601658089988",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601658202490",
-    "slug": "sea-doo-sea-doo-oem-electric-starter-420888995-420888995",
-    "sourceCategory": "Alibaba export",
-    "category": "Starters & Electrical",
-    "brand": "Sea-Doo",
-    "reference": "420888995",
-    "referenceType": "numeric",
-    "referenceNumbers": [
-      "420888995"
-    ],
-    "name": "SEA-DOO OEM ELECTRIC STARTER | 420888995",
-    "sourceName": "SEA-DOO OEM ELECTRIC STARTER | 420888995",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-8fa3cdda.webp"
-    ],
-    "alibabaProductId": "1601658202490",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/SEA-DOO-OEM-ELECTRIC-STARTER-420888995_1601658202490.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601658202490",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601658165662",
-    "slug": "sea-doo-brp-420664046-can-am-camshaft-position-sensor-assembly-maverick-turbo-r-rr-max-420664046",
-    "sourceCategory": "Alibaba export",
-    "category": "Starters & Electrical",
-    "brand": "Sea-Doo",
-    "reference": "420664046",
-    "referenceType": "numeric",
-    "referenceNumbers": [
-      "420664046"
-    ],
-    "name": "BRP 420664046 Can-Am Camshaft Position Sensor Assembly Maverick Turbo R RR Max",
-    "sourceName": "BRP 420664046 Can-Am Camshaft Position Sensor Assembly Maverick Turbo R RR Max",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-d7f83996.webp"
-    ],
-    "alibabaProductId": "1601658165662",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/BRP-420664046-Can-Am-Camshaft-Position_1601658165662.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601658165662",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601657914644",
-    "slug": "sea-doo-sea-doo-new-oem-ignition-coil-kit-296000307-296000307",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Sea-Doo",
-    "reference": "296000307",
-    "referenceType": "numeric",
-    "referenceNumbers": [
-      "296000307"
-    ],
-    "name": "Sea-Doo New OEM Ignition Coil Kit, 296000307",
-    "sourceName": "Sea-Doo New OEM Ignition Coil Kit, 296000307",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-c1812317.webp"
-    ],
-    "alibabaProductId": "1601657914644",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Sea-Doo-New-OEM-Ignition-Coil_1601657914644.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601657914644",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601657963302",
-    "slug": "pwc-can-am-m6x30-5-torx-clutch-head-cover-bolt-stainless-420440561-420440561",
-    "sourceCategory": "Alibaba export",
-    "category": "Controls & Accessories",
-    "brand": "PWC",
-    "reference": "420440561",
-    "referenceType": "numeric",
-    "referenceNumbers": [
-      "420440561"
-    ],
-    "name": "Can Am M6X30.5 Torx Clutch Head Cover Bolt Stainless #420440561",
-    "sourceName": "Can Am M6X30.5 Torx Clutch Head Cover Bolt Stainless #420440561",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-2ecd9464.webp"
-    ],
-    "alibabaProductId": "1601657963302",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Can-Am-M6X30-5-Torx-Clutch_1601657963302.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601657963302",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601610557198",
-    "slug": "sea-doo-used-brp-rxt-300-sea-doo-inboard-motor-boat-1601610557198",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Sea-Doo",
-    "reference": "1601610557198",
-    "referenceType": "numeric",
-    "referenceNumbers": [],
-    "name": "Used BRP RXT 300 Sea-Doo Inboard Motor Boat",
-    "sourceName": "Used BRP RXT 300 Sea-Doo Inboard Motor Boat",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-09795360.webp"
-    ],
-    "alibabaProductId": "1601610557198",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Used-BRP-RXT-300-Sea-Doo_1601610557198.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601610557198",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
+    "redirectTo": "seadoo-drive-shaft-271002059"
   },
   {
     "id": "ali-1601594566945",
@@ -4373,38 +3761,8 @@
       "alibabaProductId": "1601594566945",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601608215919",
-    "slug": "sea-doo-wsm-impeller-shaft-nut-for-sea-doo-900-1503-1630-2009-2022-250100104-014-915-2009-2022-250100104",
-    "sourceCategory": "Alibaba export",
-    "category": "Jet Pump & Propulsion",
-    "brand": "Sea-Doo",
-    "reference": "2009-2022 | 250100104",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "2009-2022",
-      "250100104"
-    ],
-    "name": "WSM Impeller Shaft Nut for Sea-Doo 900 / 1503 / 1630 2009-2022 250100104 014-915",
-    "sourceName": "WSM Impeller Shaft Nut for Sea-Doo 900 / 1503 / 1630 2009-2022 250100104 014-915",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-6dcefd18.webp"
-    ],
-    "alibabaProductId": "1601608215919",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/WSM-Impeller-Shaft-Nut-for-Sea_1601608215919.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601608215919",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "yamaha-engine-mount-67x-44517-10-00"
   },
   {
     "id": "ali-1601006754385",
@@ -4444,155 +3802,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
-  },
-  {
-    "id": "ali-1601597979708",
-    "slug": "sea-doo-second-hand-rxt300-seadoo-jet-ski-high-speed-water-racing-boat-for-leisure-and-entertainment-1601597979708",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Sea-Doo",
-    "reference": "1601597979708",
-    "referenceType": "numeric",
-    "referenceNumbers": [],
-    "name": "Second-hand RXT300 Seadoo Jet Ski High Speed Water Racing Boat for Leisure and Entertainment",
-    "sourceName": "Second-hand RXT300 Seadoo Jet Ski High Speed Water Racing Boat for Leisure and Entertainment",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-dcf9ef6d.webp"
-    ],
-    "alibabaProductId": "1601597979708",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Second-hand-RXT300-Seadoo-Jet-Ski_1601597979708.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601597979708",
-      "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601594749027",
-    "slug": "yamaha-waverunner-manifold-gasket-intake-oem-yamaha-6bh-14126-00-fx1800-gx1800-2008-10-6bh-14126-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Gaskets & Sealing",
-    "brand": "Yamaha",
-    "reference": "6BH-14126-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6BH-14126-00"
-    ],
-    "name": "Waverunner Manifold Gasket Intake OEM Yamaha 6BH-14126-00 FX1800 GX1800 2008-10",
-    "sourceName": "Waverunner Manifold Gasket Intake OEM Yamaha 6BH-14126-00 FX1800 GX1800 2008-10",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-311f302c.webp"
-    ],
-    "alibabaProductId": "1601594749027",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Waverunner-Manifold-Gasket-Intake-OEM-Yamaha_1601594749027.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601594749027",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601594621701",
-    "slug": "yamaha-replaces-fit-for-yamaha-007-594-19-6bh-14613-00-00-1800-exhaust-manifold-gasket-6bh-14613-00-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Gaskets & Sealing",
-    "brand": "Yamaha",
-    "reference": "6BH-14613-00-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6BH-14613-00-00"
-    ],
-    "name": "Replaces Fit for Yamaha 007-594-19 6BH-14613-00-00 1800 Exhaust Manifold Gasket",
-    "sourceName": "Replaces Fit for Yamaha 007-594-19 6BH-14613-00-00 1800 Exhaust Manifold Gasket",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-c09e2def.webp"
-    ],
-    "alibabaProductId": "1601594621701",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Replaces-Fit-for-Yamaha-007-594_1601594621701.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601594621701",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601594555698",
-    "slug": "yamaha-yamaha-6s5-14613-00-waterplay-crafts-gasket-accessory-for-enhanced-performance-6s5-14613-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Gaskets & Sealing",
-    "brand": "Yamaha",
-    "reference": "6S5-14613-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6S5-14613-00"
-    ],
-    "name": "Yamaha 6S5-14613-00 Waterplay Crafts Gasket Accessory for Enhanced Performance",
-    "sourceName": "Yamaha 6S5-14613-00 Waterplay Crafts Gasket Accessory for Enhanced Performance",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-55351ce5.webp"
-    ],
-    "alibabaProductId": "1601594555698",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-6S5-14613-00-Waterplay-Crafts_1601594555698.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601594555698",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601419808845",
-    "slug": "sea-doo-sea-doo-jet-ski-parts-2013-2014-gtr-215-gt-se-130-steel-lightweight-wiring-harness-4-stroke-engine-4-person-capacity-oem-2013-2014",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Sea-Doo",
-    "reference": "2013-2014",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "2013-2014"
-    ],
-    "name": "Sea Doo Jet Ski Parts 2013-2014 GTR 215 GT SE 130 Steel Lightweight Wiring Harness 4-Stroke Engine 4-Person Capacity OEM",
-    "sourceName": "Sea Doo Jet Ski Parts 2013-2014 GTR 215 GT SE 130 Steel Lightweight Wiring Harness 4-Stroke Engine 4-Person Capacity OEM",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-4378dfdd.webp"
-    ],
-    "alibabaProductId": "1601419808845",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Sea-Doo-Jet-Ski-Parts-2013_1601419808845.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601419808845",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
+    "redirectTo": "yamaha-gear-unit-assembly-6et-17800-10"
   },
   {
     "id": "ali-1601003709653",
@@ -4622,7 +3833,8 @@
       "alibabaProductId": "1601003709653",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "seadoo-drive-shaft-271001974"
   },
   {
     "id": "ali-1601003139379",
@@ -4662,7 +3874,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-drive-shaft-271001974"
   },
   {
     "id": "ali-1601270159640",
@@ -4703,7 +3916,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-drive-shaft-271002059"
   },
   {
     "id": "ali-1600998706484",
@@ -4733,7 +3947,8 @@
       "alibabaProductId": "1600998706484",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "yamaha-gear-unit-assembly-6et-17800-10"
   },
   {
     "id": "ali-1600999396198",
@@ -4761,7 +3976,8 @@
       "alibabaProductId": "1600999396198",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "yamaha-gear-unit-assembly-6et-17800-10"
   },
   {
     "id": "ali-1601005338687",
@@ -4805,34 +4021,6 @@
     "redirectTo": "seadoo-drive-shaft-271002072"
   },
   {
-    "id": "ali-1600990622476",
-    "slug": "sea-doo-jet-ski-parts-drive-shaft-fiberglass-speed-seadoo-brp-2020model-rxt300-wake-pro-230-gtx300-2021model-gtx-pro-130-ibr-ocean-1600990622476",
-    "sourceCategory": "Alibaba export",
-    "category": "Drive Shafts",
-    "brand": "Sea-Doo",
-    "reference": "1600990622476",
-    "referenceType": "numeric",
-    "referenceNumbers": [],
-    "name": "Jet Ski Parts DRIVE SHAFT Fiberglass SPEED SeaDoo/BRP 2020Model RXT300/WAKE PRO 230/GTX300/2021Model GTX PRO 130 IBR Ocean",
-    "sourceName": "Jet Ski Parts DRIVE SHAFT Fiberglass SPEED SeaDoo/BRP 2020Model RXT300/WAKE PRO 230/GTX300/2021Model GTX PRO 130 IBR Ocean",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-d4dc9d10.webp"
-    ],
-    "alibabaProductId": "1600990622476",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Jet-Ski-Parts-DRIVE-SHAFT-Fiberglass_1600990622476.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1600990622476",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
     "id": "ali-1601270452530",
     "slug": "yamaha-yamaha-svho-gp1800-1-8t-fx-fzr-fzs-super-chaer-clutch-one-way-bearing-27sprang-rollers-6et-17800-10-jet-ski-drive-gear-parts-6et-17800-10",
     "sourceCategory": "Alibaba export",
@@ -4870,7 +4058,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "yamaha-gear-unit-assembly-6et-17800-10"
   },
   {
     "id": "ali-1601296377652",
@@ -4910,7 +4099,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-drive-shaft-271002220"
   },
   {
     "id": "ali-1601003784920",
@@ -4951,7 +4141,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-drive-shaft-271001974"
   },
   {
     "id": "ali-1601004070656",
@@ -5073,7 +4264,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-drive-shaft-271001974"
   },
   {
     "id": "ali-1601080052102",
@@ -5113,7 +4305,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
+    },
+    "redirectTo": "seadoo-plastic-retainer-clip-710008294"
   },
   {
     "id": "ali-1600998556931",
@@ -5143,35 +4336,8 @@
       "alibabaProductId": "1600998556931",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601005311763",
-    "slug": "sea-doo-seadoo-brp-can-am-spark-900-spark-900-ho-spark-trixx-drive-shaft-jet-ski-parts-oem271002072-1601005311763",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Sea-Doo",
-    "reference": "1601005311763",
-    "referenceType": "numeric",
-    "referenceNumbers": [],
-    "name": "SeaDoo/BRP/Can-Am  Spark 900 /Spark 900 HO /Spark TRIxx  DRIVE  SHAFT Jet Ski Parts OEM271002072",
-    "sourceName": "SeaDoo/BRP/Can-Am  Spark 900 /Spark 900 HO /Spark TRIxx  DRIVE  SHAFT Jet Ski Parts OEM271002072",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-7db4b161.webp"
-    ],
-    "alibabaProductId": "1601005311763",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/SeaDoo-BRP-Can-Am-Spark-900_1601005311763.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601005311763",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
+    "status": "confirmed",
+    "redirectTo": "yamaha-gear-unit-assembly-6et-17800-10"
   },
   {
     "id": "ali-1601005494179",
@@ -5252,122 +4418,8 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
-    }
-  },
-  {
-    "id": "ali-1601440709891",
-    "slug": "sea-doo-sea-doo-jet-ski-parts-pwc-1503-carbons-rings-set-for-sea-doo4-tec-gtx-rxp-rxt-rxpx-rxtx-300-300hp-1601440709891",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Sea-Doo",
-    "reference": "1601440709891",
-    "referenceType": "numeric",
-    "referenceNumbers": [],
-    "name": "Sea Doo Jet Ski Parts PWC 1503 Carbons Rings Set for Sea-Doo4-TEC GTX RXP RXT RXPX RXTX 300 300hp",
-    "sourceName": "Sea Doo Jet Ski Parts PWC 1503 Carbons Rings Set for Sea-Doo4-TEC GTX RXP RXT RXPX RXTX 300 300hp",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-946e7ea1.webp"
-    ],
-    "alibabaProductId": "1601440709891",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Sea-Doo-Jet-Ski-Parts-PWC_1601440709891.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601440709891",
-      "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601443940150",
-    "slug": "sea-doo-sea-doo-jet-ski-parts-replaces-fit-for-sea-doo-420-832-648-4-tec-gtx-gti-gts-se-ltd-155-drive-new-shaft-bellow-boot-bearing-1601443940150",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Sea-Doo",
-    "reference": "1601443940150",
-    "referenceType": "numeric",
-    "referenceNumbers": [],
-    "name": "Sea Doo Jet Ski Parts  Replaces Fit for Sea-Doo 420-832-648 4-Tec GTX GTI GTS SE LTD 155 Drive New Shaft Bellow Boot & Bearing",
-    "sourceName": "Sea Doo Jet Ski Parts  Replaces Fit for Sea-Doo 420-832-648 4-Tec GTX GTI GTS SE LTD 155 Drive New Shaft Bellow Boot & Bearing",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-8ec78f8b.webp"
-    ],
-    "alibabaProductId": "1601443940150",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Sea-Doo-Jet-Ski-Parts-Replaces_1601443940150.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601443940150",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601565209224",
-    "slug": "yamaha-yamaha-jet-ski-parts-jetman-stainless-steel-wear-ring-fit-for-yamaha-waverunner-155mm-6cr-r1312-00-00-1601565209224",
-    "sourceCategory": "Alibaba export",
-    "category": "Wear Ring",
-    "brand": "Yamaha",
-    "reference": "1601565209224",
-    "referenceType": "numeric",
-    "referenceNumbers": [],
-    "name": "Yamaha Jet Ski Parts Jetman Stainless Steel Wear Ring Fit for Yamaha Waverunner 155mm/ 6CR-R1312-00-00",
-    "sourceName": "Yamaha Jet Ski Parts Jetman Stainless Steel Wear Ring Fit for Yamaha Waverunner 155mm/ 6CR-R1312-00-00",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-a4be858f.webp"
-    ],
-    "alibabaProductId": "1601565209224",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-Jet-Ski-Parts-Jetman-Stainless_1601565209224.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601565209224",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
-  },
-  {
-    "id": "ali-1601565197351",
-    "slug": "yamaha-jet-ski-parts-clutch-idler-gear-for-yamaha-6s5-w1783-20-00-6s5-17585-10-00-6s5-17800-20-00-6s5-w1783-20-00-6s5-17585-10-00-6s5-17800-20-00",
-    "sourceCategory": "Alibaba export",
-    "category": "Other PWC Parts",
-    "brand": "Yamaha",
-    "reference": "6S5-W1783-20-00 | 6S5-17585-10-00 | 6S5-17800-20-00",
-    "referenceType": "text",
-    "referenceNumbers": [
-      "6S5-17585-10-00",
-      "6S5-17800-20-00"
-    ],
-    "name": "Jet Ski Parts Clutch Idler Gear for Yamaha 6S5-W1783-20-00 6S5-17585-10-00 6S5-17800-20-00",
-    "sourceName": "Jet Ski Parts Clutch Idler Gear for Yamaha 6S5-W1783-20-00 6S5-17585-10-00 6S5-17800-20-00",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-ef220ca2.webp"
-    ],
-    "alibabaProductId": "1601565197351",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Jet-Ski-Parts-Clutch-Idler-Gear_1601565197351.html",
-    "featured": false,
-    "newArrival": false,
-    "publicationStatus": "published",
-    "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601565197351",
-      "lastSyncedAt": "2026-09-02"
-    },
-    "status": "confirmed"
+    "redirectTo": "seadoo-output-sleeve-420947573"
   },
   {
     "id": "ali-1601565255056",
@@ -5408,7 +4460,817 @@
     "catalogSource": {
       "file": "斯彼德产品图册.pdf",
       "reviewedAt": "2026-09-09"
+    },
+    "redirectTo": "yamaha-impeller-6s5-r1321-04-00"
+  },
+  {
+    "id": "ali-1601440701906",
+    "slug": "sea-doo-seadoo-parts-personal-watercraft-jet-pump-rebuilding-full-kit-for-seadoo-sea-d00-130-155-185-215-255-260-300-rx-1601440701906",
+    "sourceCategory": "Alibaba export",
+    "category": "Jet Pump & Propulsion",
+    "brand": "Sea-Doo",
+    "reference": "1601440701906",
+    "referenceType": "numeric",
+    "referenceNumbers": [],
+    "name": "SeaDoo Parts Personal Watercraft Jet Pump Rebuilding Full Kit for SeaDoo SEA-D00 130 155 185 215 255 260 300 RX",
+    "sourceName": "SeaDoo Parts Personal Watercraft Jet Pump Rebuilding Full Kit for SeaDoo SEA-D00 130 155 185 215 255 260 300 RX",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-c7678ca2.webp"
+    ],
+    "alibabaProductId": "1601440701906",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/SeaDoo-Parts-Personal-Watercraft-Jet-Pump_1601440701906.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601440701906",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed",
+    "redirectTo": "seadoo-jet-pump-repair-kit-component-69"
+  },
+  {
+    "id": "ali-1600990466376",
+    "slug": "sea-doo-drive-shaft-jet-ski-parts-271001974-for-sea-doo-brp-2018-2019-gtx300-rxt300-wake-pro230-gtx230-271001974",
+    "sourceCategory": "Alibaba export",
+    "category": "Drive Shafts",
+    "brand": "Sea-Doo",
+    "reference": "271001974",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "271001974"
+    ],
+    "name": "Drive Shaft Jet Ski Parts  271001974  for SEA DOO/BRP  2018 -2019 GTX300/RXT300/WAKE PRO230/GTX230",
+    "sourceName": "Drive Shaft Jet Ski Parts  271001974  for SEA DOO/BRP  2018 -2019 GTX300/RXT300/WAKE PRO230/GTX230",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-86637e20.webp"
+    ],
+    "alibabaProductId": "1600990466376",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Drive-Shaft-Jet-Ski-Parts-271001974_1600990466376.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1600990466376",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed",
+    "catalogReferences": [
+      "271001974"
+    ],
+    "catalogPages": [
+      5
+    ],
+    "catalogSource": {
+      "file": "斯彼德产品图册.pdf",
+      "reviewedAt": "2026-09-09"
+    },
+    "redirectTo": "seadoo-drive-shaft-271001974"
+  },
+  {
+    "id": "ali-1601079986162",
+    "slug": "sea-doo-plastic-screw-dard-is-suitable-for-sea-doo-jet-ski-parts-293730071-293730071",
+    "sourceCategory": "Alibaba export",
+    "category": "Plastic Parts",
+    "brand": "Sea-Doo",
+    "reference": "293730071",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "293730071"
+    ],
+    "name": "Plastic Screw Dard Is Suitable for Sea Doo Jet Ski Parts  293730071",
+    "sourceName": "Plastic Screw Dard Is Suitable for Sea Doo Jet Ski Parts  293730071",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-f258a1f7.webp"
+    ],
+    "alibabaProductId": "1601079986162",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Plastic-Screw-Dard-Is-Suitable-for_1601079986162.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601079986162",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed",
+    "catalogReferences": [
+      "293730071"
+    ],
+    "catalogPages": [
+      14
+    ],
+    "catalogSource": {
+      "file": "斯彼德产品图册.pdf",
+      "reviewedAt": "2026-09-09"
+    },
+    "redirectTo": "seadoo-plastic-screw-293730071"
+  },
+  {
+    "id": "ali-1601006639829",
+    "slug": "yamaha-parts-yamaha-jet-ski-gear-unit-assy-27rollers-one-way-clutch-for-surfing-6et-17800-10-yamaha-gp1800-fzr-fzs-shvo-fx-sho-6et-17800-10",
+    "sourceCategory": "Alibaba export",
+    "category": "Gear Unit Assy",
+    "brand": "Yamaha",
+    "reference": "6ET-17800-10",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6ET-17800-10"
+    ],
+    "name": "Parts YAMAHA Jet Ski  GEAR UNIT ASSY  27rollers  One Way Clutch  for Surfing  6ET-17800-10  YAMAHA GP1800/FZR/FZS/SHVO/FX-SHO",
+    "sourceName": "Parts YAMAHA Jet Ski  GEAR UNIT ASSY  27rollers  One Way Clutch  for Surfing  6ET-17800-10  YAMAHA GP1800/FZR/FZS/SHVO/FX-SHO",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-e4346f36.webp"
+    ],
+    "alibabaProductId": "1601006639829",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Parts-YAMAHA-Jet-Ski-GEAR-UNIT_1601006639829.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601006639829",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed",
+    "catalogReferences": [
+      "6ET-17800-10"
+    ],
+    "catalogPages": [
+      39
+    ],
+    "catalogSource": {
+      "file": "斯彼德产品图册.pdf",
+      "reviewedAt": "2026-09-09"
+    },
+    "redirectTo": "yamaha-gear-unit-assembly-6et-17800-10"
+  },
+  {
+    "id": "pdf-throttle-body",
+    "slug": "yamaha-throttle-body-assembly-6et-13750-01",
+    "reference": "6ET-13750-01",
+    "referenceNumbers": [
+      "6ET-13750-01",
+      "6S5-13750-11",
+      "6S5-13750-13"
+    ],
+    "referenceType": "text",
+    "name": "Throttle Body Assembly",
+    "sourceName": "Throttle Body Assembly",
+    "brand": "Yamaha",
+    "sourceCategory": "PDF catalog",
+    "category": "Controls & Accessories",
+    "images": [
+      "/assets/catalog/throttle-body.webp"
+    ],
+    "englishNameConfidence": "confirmed",
+    "publicationStatus": "published",
+    "status": "confirmed",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "斯彼德产品图册.pdf",
+      "lastSyncedAt": "2026-09-09"
+    },
+    "catalogReferences": [
+      "6ET-13750-01",
+      "6S5-13750-11",
+      "6S5-13750-13"
+    ],
+    "catalogPages": [
+      45
+    ],
+    "catalogSource": {
+      "file": "斯彼德产品图册.pdf",
+      "reviewedAt": "2026-09-09"
     }
+  },
+  {
+    "id": "pdf-impeller-housing",
+    "slug": "seadoo-impeller-housing-267000540",
+    "sourceCategory": "图册新增",
+    "category": "Jet Pump & Propulsion",
+    "brand": "Sea-Doo",
+    "reference": "267000540",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "267000540",
+      "267000852",
+      "271002018"
+    ],
+    "name": "Impeller Housing",
+    "sourceName": "Impeller Housing",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/impeller-housing.webp"
+    ],
+    "pdfPage": 13,
+    "catalogReferences": [
+      "267000540",
+      "267000852",
+      "271002018"
+    ],
+    "catalogPages": [
+      13
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "pdf-rotary-ring-271002215",
+    "slug": "seadoo-rotary-ring-271002215",
+    "sourceCategory": "图册新增",
+    "category": "Gaskets & Sealing",
+    "brand": "Sea-Doo",
+    "reference": "271002215",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "271002215"
+    ],
+    "name": "Rotary Ring",
+    "sourceName": "Rotary Ring",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/rotary-ring-271002215.webp"
+    ],
+    "pdfPage": 14,
+    "catalogReferences": [
+      "271002215"
+    ],
+    "catalogPages": [
+      14
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "pdf-rotary-ring-271002219",
+    "slug": "seadoo-rotary-ring-271002219",
+    "sourceCategory": "图册新增",
+    "category": "Gaskets & Sealing",
+    "brand": "Sea-Doo",
+    "reference": "271002219",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "271002219"
+    ],
+    "name": "Rotary Ring",
+    "sourceName": "Rotary Ring",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/rotary-ring-271002219.webp"
+    ],
+    "pdfPage": 14,
+    "catalogReferences": [
+      "271002219"
+    ],
+    "catalogPages": [
+      14
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "pdf-c-clip-271001577",
+    "slug": "seadoo-c-clip-271001577",
+    "sourceCategory": "图册新增",
+    "category": "Gaskets & Sealing",
+    "brand": "Sea-Doo",
+    "reference": "271001577",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "271001577",
+      "271001433"
+    ],
+    "name": "C-Clip",
+    "sourceName": "C-Clip",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/c-clip-271001577.webp"
+    ],
+    "pdfPage": 15,
+    "catalogReferences": [
+      "271001577",
+      "271001433"
+    ],
+    "catalogPages": [
+      15
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "pdf-c-clip-271002163",
+    "slug": "seadoo-c-clip-271002163",
+    "sourceCategory": "图册新增",
+    "category": "Gaskets & Sealing",
+    "brand": "Sea-Doo",
+    "reference": "271002163",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "271002163"
+    ],
+    "name": "C-Clip",
+    "sourceName": "C-Clip",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/c-clip-271002163.webp"
+    ],
+    "pdfPage": 15,
+    "catalogReferences": [
+      "271002163"
+    ],
+    "catalogPages": [
+      15
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "pdf-o-ring-293300220",
+    "slug": "seadoo-o-ring-293300220",
+    "sourceCategory": "图册新增",
+    "category": "Gaskets & Sealing",
+    "brand": "Sea-Doo",
+    "reference": "293300220",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "293300220"
+    ],
+    "name": "O-Ring",
+    "sourceName": "O-Ring",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/o-ring-293300220.webp"
+    ],
+    "pdfPage": 16,
+    "catalogReferences": [
+      "293300220"
+    ],
+    "catalogPages": [
+      16
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "pdf-o-ring-293300226",
+    "slug": "seadoo-o-ring-293300226",
+    "sourceCategory": "图册新增",
+    "category": "Gaskets & Sealing",
+    "brand": "Sea-Doo",
+    "reference": "293300226",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "293300226"
+    ],
+    "name": "O-Ring",
+    "sourceName": "O-Ring",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/o-ring-293300226.webp"
+    ],
+    "pdfPage": 16,
+    "catalogReferences": [
+      "293300226"
+    ],
+    "catalogPages": [
+      16
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "pdf-carbon-ring-271002109",
+    "slug": "seadoo-carbon-ring-271002109",
+    "sourceCategory": "图册新增",
+    "category": "Gaskets & Sealing",
+    "brand": "Sea-Doo",
+    "reference": "271002109",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "271002109"
+    ],
+    "name": "Carbon Ring",
+    "sourceName": "Carbon Ring",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/carbon-ring-271002109.webp"
+    ],
+    "pdfPage": 17,
+    "catalogReferences": [
+      "271002109"
+    ],
+    "catalogPages": [
+      17
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "pdf-lateral-bumper-291005510",
+    "slug": "seadoo-lateral-bumper-291005510",
+    "sourceCategory": "图册新增",
+    "category": "Plastic Parts",
+    "brand": "Sea-Doo",
+    "reference": "291005510",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "291005510"
+    ],
+    "name": "Lateral Bumper",
+    "sourceName": "Lateral Bumper",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/lateral-bumper-291005510.webp"
+    ],
+    "pdfPage": 18,
+    "catalogReferences": [
+      "291005510"
+    ],
+    "catalogPages": [
+      18
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "pdf-housing-bearing-6s5-45332",
+    "slug": "yamaha-housing-bearing-6s5-45332-00",
+    "sourceCategory": "图册新增",
+    "category": "Other PWC Parts",
+    "brand": "Yamaha",
+    "reference": "6S5-45332-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-45332-00",
+      "6S5-45332-94",
+      "6S5-G5332-00"
+    ],
+    "name": "Housing Bearing",
+    "sourceName": "Housing Bearing",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/housing-bearing-6s5-45332.webp"
+    ],
+    "pdfPage": 50,
+    "catalogReferences": [
+      "6S5-45332-00",
+      "6S5-45332-94",
+      "6S5-G5332-00"
+    ],
+    "catalogPages": [
+      50
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "pdf-air-cleaner-6s5-e4451",
+    "slug": "yamaha-air-cleaner-6s5-e4451-00-00",
+    "sourceCategory": "图册新增",
+    "category": "Other PWC Parts",
+    "brand": "Yamaha",
+    "reference": "6S5-E4451-00-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-E4451-00-00",
+      "6S5-E4451-01-00",
+      "6AP-E4451-00-00"
+    ],
+    "name": "Air Cleaner",
+    "sourceName": "Air Cleaner",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/air-cleaner-6s5-e4451.webp"
+    ],
+    "pdfPage": 51,
+    "catalogReferences": [
+      "6S5-E4451-00-00",
+      "6S5-E4451-01-00",
+      "6AP-E4451-00-00"
+    ],
+    "catalogPages": [
+      51
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "pdf-fuel-pump-comp-6s5-13907",
+    "slug": "yamaha-fuel-pump-comp-6s5-13907-02-00",
+    "sourceCategory": "图册新增",
+    "category": "Other PWC Parts",
+    "brand": "Yamaha",
+    "reference": "6S5-13907-02-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-13907-02-00",
+      "6S5-13907-05-00"
+    ],
+    "name": "Fuel Pump Comp",
+    "sourceName": "Fuel Pump Comp",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/catalog/fuel-pump-comp-6s5-13907.webp"
+    ],
+    "pdfPage": 52,
+    "catalogReferences": [
+      "6S5-13907-02-00",
+      "6S5-13907-05-00"
+    ],
+    "catalogPages": [
+      52
+    ],
+    "catalogSource": {
+      "file": "20261128斯彼德-SPEED2.0.pdf",
+      "reviewedAt": "2026-12-13"
+    },
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "pdf-catalog",
+      "sourceFile": "20261128斯彼德-SPEED2.0.pdf",
+      "lastSyncedAt": "2026-12-13"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1600990622476",
+    "slug": "sea-doo-jet-ski-parts-drive-shaft-fiberglass-speed-seadoo-brp-2020model-rxt300-wake-pro-230-gtx300-2021model-gtx-pro-130-ibr-ocean-1600990622476",
+    "sourceCategory": "Alibaba export",
+    "category": "Drive Shafts",
+    "brand": "Sea-Doo",
+    "reference": "1600990622476",
+    "referenceType": "numeric",
+    "referenceNumbers": [],
+    "name": "Jet Ski Parts DRIVE SHAFT Fiberglass SPEED SeaDoo/BRP 2020Model RXT300/WAKE PRO 230/GTX300/2021Model GTX PRO 130 IBR Ocean",
+    "sourceName": "Jet Ski Parts DRIVE SHAFT Fiberglass SPEED SeaDoo/BRP 2020Model RXT300/WAKE PRO 230/GTX300/2021Model GTX PRO 130 IBR Ocean",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-d4dc9d10.webp"
+    ],
+    "alibabaProductId": "1600990622476",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Jet-Ski-Parts-DRIVE-SHAFT-Fiberglass_1600990622476.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1600990622476",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601005311763",
+    "slug": "sea-doo-seadoo-brp-can-am-spark-900-spark-900-ho-spark-trixx-drive-shaft-jet-ski-parts-oem271002072-1601005311763",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Sea-Doo",
+    "reference": "1601005311763",
+    "referenceType": "numeric",
+    "referenceNumbers": [],
+    "name": "SeaDoo/BRP/Can-Am  Spark 900 /Spark 900 HO /Spark TRIxx  DRIVE  SHAFT Jet Ski Parts OEM271002072",
+    "sourceName": "SeaDoo/BRP/Can-Am  Spark 900 /Spark 900 HO /Spark TRIxx  DRIVE  SHAFT Jet Ski Parts OEM271002072",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-7db4b161.webp"
+    ],
+    "alibabaProductId": "1601005311763",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/SeaDoo-BRP-Can-Am-Spark-900_1601005311763.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601005311763",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601419808845",
+    "slug": "sea-doo-sea-doo-jet-ski-parts-2013-2014-gtr-215-gt-se-130-steel-lightweight-wiring-harness-4-stroke-engine-4-person-capacity-oem-2013-2014",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Sea-Doo",
+    "reference": "2013-2014",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "2013-2014"
+    ],
+    "name": "Sea Doo Jet Ski Parts 2013-2014 GTR 215 GT SE 130 Steel Lightweight Wiring Harness 4-Stroke Engine 4-Person Capacity OEM",
+    "sourceName": "Sea Doo Jet Ski Parts 2013-2014 GTR 215 GT SE 130 Steel Lightweight Wiring Harness 4-Stroke Engine 4-Person Capacity OEM",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-4378dfdd.webp"
+    ],
+    "alibabaProductId": "1601419808845",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Sea-Doo-Jet-Ski-Parts-2013_1601419808845.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601419808845",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601440709891",
+    "slug": "sea-doo-sea-doo-jet-ski-parts-pwc-1503-carbons-rings-set-for-sea-doo4-tec-gtx-rxp-rxt-rxpx-rxtx-300-300hp-1601440709891",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Sea-Doo",
+    "reference": "1601440709891",
+    "referenceType": "numeric",
+    "referenceNumbers": [],
+    "name": "Sea Doo Jet Ski Parts PWC 1503 Carbons Rings Set for Sea-Doo4-TEC GTX RXP RXT RXPX RXTX 300 300hp",
+    "sourceName": "Sea Doo Jet Ski Parts PWC 1503 Carbons Rings Set for Sea-Doo4-TEC GTX RXP RXT RXPX RXTX 300 300hp",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-946e7ea1.webp"
+    ],
+    "alibabaProductId": "1601440709891",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Sea-Doo-Jet-Ski-Parts-PWC_1601440709891.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601440709891",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601440839315",
+    "slug": "sea-doo-x-speed-high-qualitylmpeller-161mm-sxx-cd-13-18-sea-doo-jet-ski-parts-wake-pro-rxp-x-300-gtx-limmited-300-1601440839315",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Sea-Doo",
+    "reference": "1601440839315",
+    "referenceType": "numeric",
+    "referenceNumbers": [],
+    "name": "X-speed High Qualitylmpeller 161mm SXX-CD-13/18 Sea Doo Jet Ski Parts  WAKE PRO RXP-X-300/GTX LIMMITED 300",
+    "sourceName": "X-speed High Qualitylmpeller 161mm SXX-CD-13/18 Sea Doo Jet Ski Parts  WAKE PRO RXP-X-300/GTX LIMMITED 300",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-2ec51cdb.webp"
+    ],
+    "alibabaProductId": "1601440839315",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/X-speed-High-Qualitylmpeller-161mm-SXX_1601440839315.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601440839315",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601443940150",
+    "slug": "sea-doo-sea-doo-jet-ski-parts-replaces-fit-for-sea-doo-420-832-648-4-tec-gtx-gti-gts-se-ltd-155-drive-new-shaft-bellow-boot-bearing-1601443940150",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Sea-Doo",
+    "reference": "1601443940150",
+    "referenceType": "numeric",
+    "referenceNumbers": [],
+    "name": "Sea Doo Jet Ski Parts  Replaces Fit for Sea-Doo 420-832-648 4-Tec GTX GTI GTS SE LTD 155 Drive New Shaft Bellow Boot & Bearing",
+    "sourceName": "Sea Doo Jet Ski Parts  Replaces Fit for Sea-Doo 420-832-648 4-Tec GTX GTI GTS SE LTD 155 Drive New Shaft Bellow Boot & Bearing",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-8ec78f8b.webp"
+    ],
+    "alibabaProductId": "1601443940150",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Sea-Doo-Jet-Ski-Parts-Replaces_1601443940150.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601443940150",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
   },
   {
     "id": "ali-1601565102891",
@@ -5467,6 +5329,65 @@
     "status": "confirmed"
   },
   {
+    "id": "ali-1601565197351",
+    "slug": "yamaha-jet-ski-parts-clutch-idler-gear-for-yamaha-6s5-w1783-20-00-6s5-17585-10-00-6s5-17800-20-00-6s5-w1783-20-00-6s5-17585-10-00-6s5-17800-20-00",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Yamaha",
+    "reference": "6S5-W1783-20-00 | 6S5-17585-10-00 | 6S5-17800-20-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-17585-10-00",
+      "6S5-17800-20-00"
+    ],
+    "name": "Jet Ski Parts Clutch Idler Gear for Yamaha 6S5-W1783-20-00 6S5-17585-10-00 6S5-17800-20-00",
+    "sourceName": "Jet Ski Parts Clutch Idler Gear for Yamaha 6S5-W1783-20-00 6S5-17585-10-00 6S5-17800-20-00",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-ef220ca2.webp"
+    ],
+    "alibabaProductId": "1601565197351",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Jet-Ski-Parts-Clutch-Idler-Gear_1601565197351.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601565197351",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601565209224",
+    "slug": "yamaha-yamaha-jet-ski-parts-jetman-stainless-steel-wear-ring-fit-for-yamaha-waverunner-155mm-6cr-r1312-00-00-1601565209224",
+    "sourceCategory": "Alibaba export",
+    "category": "Wear Ring",
+    "brand": "Yamaha",
+    "reference": "1601565209224",
+    "referenceType": "numeric",
+    "referenceNumbers": [],
+    "name": "Yamaha Jet Ski Parts Jetman Stainless Steel Wear Ring Fit for Yamaha Waverunner 155mm/ 6CR-R1312-00-00",
+    "sourceName": "Yamaha Jet Ski Parts Jetman Stainless Steel Wear Ring Fit for Yamaha Waverunner 155mm/ 6CR-R1312-00-00",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-a4be858f.webp"
+    ],
+    "alibabaProductId": "1601565209224",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-Jet-Ski-Parts-Jetman-Stainless_1601565209224.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601565209224",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
     "id": "ali-1601589611285",
     "slug": "yamaha-yamaha-jet-ski-parts-for-yamaha-1-8-drive-shaft-clamping-sleeve-pure-original-factory-1601589611285",
     "sourceCategory": "Alibaba export",
@@ -5495,218 +5416,956 @@
     "status": "confirmed"
   },
   {
-    "id": "ali-1601440701906",
-    "slug": "sea-doo-seadoo-parts-personal-watercraft-jet-pump-rebuilding-full-kit-for-seadoo-sea-d00-130-155-185-215-255-260-300-rx-1601440701906",
+    "id": "ali-1601594555698",
+    "slug": "yamaha-yamaha-6s5-14613-00-waterplay-crafts-gasket-accessory-for-enhanced-performance-6s5-14613-00",
     "sourceCategory": "Alibaba export",
-    "category": "Jet Pump & Propulsion",
-    "brand": "Sea-Doo",
-    "reference": "1601440701906",
-    "referenceType": "numeric",
-    "referenceNumbers": [],
-    "name": "SeaDoo Parts Personal Watercraft Jet Pump Rebuilding Full Kit for SeaDoo SEA-D00 130 155 185 215 255 260 300 RX",
-    "sourceName": "SeaDoo Parts Personal Watercraft Jet Pump Rebuilding Full Kit for SeaDoo SEA-D00 130 155 185 215 255 260 300 RX",
+    "category": "Gaskets & Sealing",
+    "brand": "Yamaha",
+    "reference": "6S5-14613-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-14613-00"
+    ],
+    "name": "Yamaha 6S5-14613-00 Waterplay Crafts Gasket Accessory for Enhanced Performance",
+    "sourceName": "Yamaha 6S5-14613-00 Waterplay Crafts Gasket Accessory for Enhanced Performance",
     "englishNameConfidence": "confirmed",
     "images": [
-      "/assets/alibaba/main-c7678ca2.webp"
+      "/assets/alibaba/main-55351ce5.webp"
     ],
-    "alibabaProductId": "1601440701906",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/SeaDoo-Parts-Personal-Watercraft-Jet-Pump_1601440701906.html",
+    "alibabaProductId": "1601594555698",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-6S5-14613-00-Waterplay-Crafts_1601594555698.html",
     "featured": false,
     "newArrival": false,
     "publicationStatus": "published",
     "provenance": {
       "source": "alibaba-export",
       "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601440701906",
+      "alibabaProductId": "1601594555698",
       "lastSyncedAt": "2026-09-02"
     },
     "status": "confirmed"
   },
   {
-    "id": "ali-1601440839315",
-    "slug": "sea-doo-x-speed-high-qualitylmpeller-161mm-sxx-cd-13-18-sea-doo-jet-ski-parts-wake-pro-rxp-x-300-gtx-limmited-300-1601440839315",
+    "id": "ali-1601594621701",
+    "slug": "yamaha-replaces-fit-for-yamaha-007-594-19-6bh-14613-00-00-1800-exhaust-manifold-gasket-6bh-14613-00-00",
+    "sourceCategory": "Alibaba export",
+    "category": "Gaskets & Sealing",
+    "brand": "Yamaha",
+    "reference": "6BH-14613-00-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6BH-14613-00-00"
+    ],
+    "name": "Replaces Fit for Yamaha 007-594-19 6BH-14613-00-00 1800 Exhaust Manifold Gasket",
+    "sourceName": "Replaces Fit for Yamaha 007-594-19 6BH-14613-00-00 1800 Exhaust Manifold Gasket",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-c09e2def.webp"
+    ],
+    "alibabaProductId": "1601594621701",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Replaces-Fit-for-Yamaha-007-594_1601594621701.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601594621701",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601594749027",
+    "slug": "yamaha-waverunner-manifold-gasket-intake-oem-yamaha-6bh-14126-00-fx1800-gx1800-2008-10-6bh-14126-00",
+    "sourceCategory": "Alibaba export",
+    "category": "Gaskets & Sealing",
+    "brand": "Yamaha",
+    "reference": "6BH-14126-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6BH-14126-00"
+    ],
+    "name": "Waverunner Manifold Gasket Intake OEM Yamaha 6BH-14126-00 FX1800 GX1800 2008-10",
+    "sourceName": "Waverunner Manifold Gasket Intake OEM Yamaha 6BH-14126-00 FX1800 GX1800 2008-10",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-311f302c.webp"
+    ],
+    "alibabaProductId": "1601594749027",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Waverunner-Manifold-Gasket-Intake-OEM-Yamaha_1601594749027.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601594749027",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601597979708",
+    "slug": "sea-doo-second-hand-rxt300-seadoo-jet-ski-high-speed-water-racing-boat-for-leisure-and-entertainment-1601597979708",
     "sourceCategory": "Alibaba export",
     "category": "Other PWC Parts",
     "brand": "Sea-Doo",
-    "reference": "1601440839315",
+    "reference": "1601597979708",
     "referenceType": "numeric",
     "referenceNumbers": [],
-    "name": "X-speed High Qualitylmpeller 161mm SXX-CD-13/18 Sea Doo Jet Ski Parts  WAKE PRO RXP-X-300/GTX LIMMITED 300",
-    "sourceName": "X-speed High Qualitylmpeller 161mm SXX-CD-13/18 Sea Doo Jet Ski Parts  WAKE PRO RXP-X-300/GTX LIMMITED 300",
+    "name": "Second-hand RXT300 Seadoo Jet Ski High Speed Water Racing Boat for Leisure and Entertainment",
+    "sourceName": "Second-hand RXT300 Seadoo Jet Ski High Speed Water Racing Boat for Leisure and Entertainment",
     "englishNameConfidence": "confirmed",
     "images": [
-      "/assets/alibaba/main-2ec51cdb.webp"
+      "/assets/alibaba/main-dcf9ef6d.webp"
     ],
-    "alibabaProductId": "1601440839315",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/X-speed-High-Qualitylmpeller-161mm-SXX_1601440839315.html",
+    "alibabaProductId": "1601597979708",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Second-hand-RXT300-Seadoo-Jet-Ski_1601597979708.html",
     "featured": false,
     "newArrival": false,
     "publicationStatus": "published",
     "provenance": {
       "source": "alibaba-export",
       "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601440839315",
+      "alibabaProductId": "1601597979708",
       "lastSyncedAt": "2026-09-02"
     },
     "status": "confirmed"
   },
   {
-    "id": "ali-1600990466376",
-    "slug": "sea-doo-drive-shaft-jet-ski-parts-271001974-for-sea-doo-brp-2018-2019-gtx300-rxt300-wake-pro230-gtx230-271001974",
+    "id": "ali-1601608215919",
+    "slug": "sea-doo-wsm-impeller-shaft-nut-for-sea-doo-900-1503-1630-2009-2022-250100104-014-915-2009-2022-250100104",
     "sourceCategory": "Alibaba export",
-    "category": "Drive Shafts",
+    "category": "Jet Pump & Propulsion",
     "brand": "Sea-Doo",
-    "reference": "271001974",
-    "referenceType": "numeric",
+    "reference": "2009-2022 | 250100104",
+    "referenceType": "text",
     "referenceNumbers": [
-      "271001974"
+      "2009-2022",
+      "250100104"
     ],
-    "name": "Drive Shaft Jet Ski Parts  271001974  for SEA DOO/BRP  2018 -2019 GTX300/RXT300/WAKE PRO230/GTX230",
-    "sourceName": "Drive Shaft Jet Ski Parts  271001974  for SEA DOO/BRP  2018 -2019 GTX300/RXT300/WAKE PRO230/GTX230",
+    "name": "WSM Impeller Shaft Nut for Sea-Doo 900 / 1503 / 1630 2009-2022 250100104 014-915",
+    "sourceName": "WSM Impeller Shaft Nut for Sea-Doo 900 / 1503 / 1630 2009-2022 250100104 014-915",
     "englishNameConfidence": "confirmed",
     "images": [
-      "/assets/alibaba/main-86637e20.webp"
+      "/assets/alibaba/main-6dcefd18.webp"
     ],
-    "alibabaProductId": "1600990466376",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Drive-Shaft-Jet-Ski-Parts-271001974_1600990466376.html",
+    "alibabaProductId": "1601608215919",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/WSM-Impeller-Shaft-Nut-for-Sea_1601608215919.html",
     "featured": false,
     "newArrival": false,
     "publicationStatus": "published",
     "provenance": {
       "source": "alibaba-export",
       "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1600990466376",
+      "alibabaProductId": "1601608215919",
       "lastSyncedAt": "2026-09-02"
     },
-    "status": "confirmed",
-    "catalogReferences": [
-      "271001974"
-    ],
-    "catalogPages": [
-      5
-    ],
-    "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+    "status": "confirmed"
   },
   {
-    "id": "ali-1601079986162",
-    "slug": "sea-doo-plastic-screw-dard-is-suitable-for-sea-doo-jet-ski-parts-293730071-293730071",
+    "id": "ali-1601610557198",
+    "slug": "sea-doo-used-brp-rxt-300-sea-doo-inboard-motor-boat-1601610557198",
     "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Sea-Doo",
+    "reference": "1601610557198",
+    "referenceType": "numeric",
+    "referenceNumbers": [],
+    "name": "Used BRP RXT 300 Sea-Doo Inboard Motor Boat",
+    "sourceName": "Used BRP RXT 300 Sea-Doo Inboard Motor Boat",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-09795360.webp"
+    ],
+    "alibabaProductId": "1601610557198",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Used-BRP-RXT-300-Sea-Doo_1601610557198.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601610557198",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601657914644",
+    "slug": "sea-doo-sea-doo-new-oem-ignition-coil-kit-296000307-296000307",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Sea-Doo",
+    "reference": "296000307",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "296000307"
+    ],
+    "name": "Sea-Doo New OEM Ignition Coil Kit, 296000307",
+    "sourceName": "Sea-Doo New OEM Ignition Coil Kit, 296000307",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-c1812317.webp"
+    ],
+    "alibabaProductId": "1601657914644",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Sea-Doo-New-OEM-Ignition-Coil_1601657914644.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601657914644",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601657963302",
+    "slug": "pwc-can-am-m6x30-5-torx-clutch-head-cover-bolt-stainless-420440561-420440561",
+    "sourceCategory": "Alibaba export",
+    "category": "Controls & Accessories",
+    "brand": "PWC",
+    "reference": "420440561",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "420440561"
+    ],
+    "name": "Can Am M6X30.5 Torx Clutch Head Cover Bolt Stainless #420440561",
+    "sourceName": "Can Am M6X30.5 Torx Clutch Head Cover Bolt Stainless #420440561",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-2ecd9464.webp"
+    ],
+    "alibabaProductId": "1601657963302",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Can-Am-M6X30-5-Torx-Clutch_1601657963302.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601657963302",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601658089988",
+    "slug": "sea-doo-sea-doo-pump-fuel-ass-y-275500996-oem-275500996",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Sea-Doo",
+    "reference": "275500996",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "275500996"
+    ],
+    "name": "Sea-Doo Pump Fuel Ass Y 275500996 OEM",
+    "sourceName": "Sea-Doo Pump Fuel Ass Y 275500996 OEM",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-f3e1d46a.webp"
+    ],
+    "alibabaProductId": "1601658089988",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Sea-Doo-Pump-Fuel-Ass-Y_1601658089988.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601658089988",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601658165662",
+    "slug": "sea-doo-brp-420664046-can-am-camshaft-position-sensor-assembly-maverick-turbo-r-rr-max-420664046",
+    "sourceCategory": "Alibaba export",
+    "category": "Starters & Electrical",
+    "brand": "Sea-Doo",
+    "reference": "420664046",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "420664046"
+    ],
+    "name": "BRP 420664046 Can-Am Camshaft Position Sensor Assembly Maverick Turbo R RR Max",
+    "sourceName": "BRP 420664046 Can-Am Camshaft Position Sensor Assembly Maverick Turbo R RR Max",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-d7f83996.webp"
+    ],
+    "alibabaProductId": "1601658165662",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/BRP-420664046-Can-Am-Camshaft-Position_1601658165662.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601658165662",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601658202490",
+    "slug": "sea-doo-sea-doo-oem-electric-starter-420888995-420888995",
+    "sourceCategory": "Alibaba export",
+    "category": "Starters & Electrical",
+    "brand": "Sea-Doo",
+    "reference": "420888995",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "420888995"
+    ],
+    "name": "SEA-DOO OEM ELECTRIC STARTER | 420888995",
+    "sourceName": "SEA-DOO OEM ELECTRIC STARTER | 420888995",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-8fa3cdda.webp"
+    ],
+    "alibabaProductId": "1601658202490",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/SEA-DOO-OEM-ELECTRIC-STARTER-420888995_1601658202490.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601658202490",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601664471569",
+    "slug": "yamaha-yamaha-1-8l-fx-fzr-vxs-vxs-fzr-fzs-vxs-vxr-jetboat-main-bearing-black-crankshaft-1601664471569",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Yamaha",
+    "reference": "1601664471569",
+    "referenceType": "numeric",
+    "referenceNumbers": [],
+    "name": "Yamaha 1.8L FX-FZR-VXS-VXS-FZR-FZS-VXS-VXR-Jetboat Main Bearing BLACK Crankshaft",
+    "sourceName": "Yamaha 1.8L FX-FZR-VXS-VXS-FZR-FZS-VXS-VXR-Jetboat Main Bearing BLACK Crankshaft",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-005b943b.webp"
+    ],
+    "alibabaProductId": "1601664471569",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-1-8L-FX-FZR-VXS_1601664471569.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601664471569",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601664484783",
+    "slug": "yamaha-yamaha-piston-ring-set-std-6s5-11603-01-00-oem-new-6s5-11603-01-00",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Yamaha",
+    "reference": "6S5-11603-01-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-11603-01-00"
+    ],
+    "name": "Yamaha PISTON RING SET (STD) 6S5-11603-01-00 OEM NEW",
+    "sourceName": "Yamaha PISTON RING SET (STD) 6S5-11603-01-00 OEM NEW",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-039aa6e6.webp"
+    ],
+    "alibabaProductId": "1601664484783",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-PISTON-RING-SET-STD-6S5_1601664484783.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601664484783",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601664495752",
+    "slug": "yamaha-yamaha-1800-exhaust-valve-08-22-010-024-6s5-12121-00-00-6s5-12121-00-00",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Yamaha",
+    "reference": "6S5-12121-00-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-12121-00-00"
+    ],
+    "name": "Yamaha 1800 Exhaust Valve '08-'22, 010-024, 6S5-12121-00-00",
+    "sourceName": "Yamaha 1800 Exhaust Valve '08-'22, 010-024, 6S5-12121-00-00",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-68a708f4.webp"
+    ],
+    "alibabaProductId": "1601664495752",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-1800-Exhaust-Valve-08-22_1601664495752.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601664495752",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601664517375",
+    "slug": "yamaha-6bh-11181-00-00-head-gasket-fit-for-yamaha-1800-2009-2022-6jc-11181-00-00-6bh-11181-00-00-2009-2022",
+    "sourceCategory": "Alibaba export",
+    "category": "Gaskets & Sealing",
+    "brand": "Yamaha",
+    "reference": "6BH-11181-00-00 | 2009-2022",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6BH-11181-00-00",
+      "2009-2022"
+    ],
+    "name": "6BH-11181-00-00 Head Gasket Fit for Yamaha 1800 2009-2022 6JC-11181-00-00",
+    "sourceName": "6BH-11181-00-00 Head Gasket Fit for Yamaha 1800 2009-2022 6JC-11181-00-00",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-175afaf9.webp"
+    ],
+    "alibabaProductId": "1601664517375",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/6BH-11181-00-00-Head-Gasket_1601664517375.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601664517375",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601664522645",
+    "slug": "yamaha-yamaha-valve-stem-seal-1-8l-51y-12119-00-00-1601664522645",
+    "sourceCategory": "Alibaba export",
+    "category": "Gaskets & Sealing",
+    "brand": "Yamaha",
+    "reference": "1601664522645",
+    "referenceType": "numeric",
+    "referenceNumbers": [],
+    "name": "Yamaha Valve Stem Seal 1.8L 51Y-12119-00-00",
+    "sourceName": "Yamaha Valve Stem Seal 1.8L 51Y-12119-00-00",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-c1a472f5.webp"
+    ],
+    "alibabaProductId": "1601664522645",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-Valve-Stem-Seal-1-8L_1601664522645.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601664522645",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601664529265",
+    "slug": "yamaha-rod-bearing-for-yamaha-1-8l-6s5-11656-60-00-6s5-11656-60-00",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Yamaha",
+    "reference": "6S5-11656-60-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-11656-60-00"
+    ],
+    "name": "Rod Bearing for Yamaha 1.8L 6S5-11656-60-00",
+    "sourceName": "Rod Bearing for Yamaha 1.8L 6S5-11656-60-00",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-9bb1a9ff.webp"
+    ],
+    "alibabaProductId": "1601664529265",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Rod-Bearing-for-Yamaha-1-8L_1601664529265.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601664529265",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601664536440",
+    "slug": "yamaha-yamaha-1800-1900-intake-valve-race-series-08-24-010-016r-6s5-12111-01-00-6s5-12111-01-00",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Yamaha",
+    "reference": "6S5-12111-01-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-12111-01-00"
+    ],
+    "name": "Yamaha 1800/1900 Intake Valve RACE SERIES '08-'24 010-016R, 6S5-12111-01-00",
+    "sourceName": "Yamaha 1800/1900 Intake Valve RACE SERIES '08-'24 010-016R, 6S5-12111-01-00",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-3d039bfe.webp"
+    ],
+    "alibabaProductId": "1601664536440",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-1800-1900-Intake-Valve-RACE_1601664536440.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601664536440",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601664589199",
+    "slug": "yamaha-yamaha-1-8l-svho-fx-fzs-fzr-gp-ar-sx195-exhaust-manifold-gasket-6et-14613-00-00-6et-14613-00-00",
+    "sourceCategory": "Alibaba export",
+    "category": "Gaskets & Sealing",
+    "brand": "Yamaha",
+    "reference": "6ET-14613-00-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6ET-14613-00-00"
+    ],
+    "name": "Yamaha 1.8L SVHO FX-FZS-FZR-GP-AR-SX195 Exhaust Manifold Gasket 6ET-14613-00-00",
+    "sourceName": "Yamaha 1.8L SVHO FX-FZS-FZR-GP-AR-SX195 Exhaust Manifold Gasket 6ET-14613-00-00",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-4b479d26.webp"
+    ],
+    "alibabaProductId": "1601664589199",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-1-8L-SVHO-FX-FZS_1601664589199.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601664589199",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601664594010",
+    "slug": "yamaha-yamaha-connecting-rod-bolt-6s5-11654-10-00-6s5-11654-10-00",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Yamaha",
+    "reference": "6S5-11654-10-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-11654-10-00"
+    ],
+    "name": "Yamaha Connecting Rod Bolt 6S5-11654-10-00",
+    "sourceName": "Yamaha Connecting Rod Bolt 6S5-11654-10-00",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-978b4ed6.webp"
+    ],
+    "alibabaProductId": "1601664594010",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-Connecting-Rod-Bolt-6S5-11654_1601664594010.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601664594010",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601664854373",
+    "slug": "yamaha-yamaha-6s5-11416-10-00-crankshaft-plane-bearing-1-6s5-11416-10-00",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Yamaha",
+    "reference": "6S5-11416-10-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-11416-10-00"
+    ],
+    "name": "Yamaha 6S5-11416-10-00 - CrankShaft Plane Bearing 1",
+    "sourceName": "Yamaha 6S5-11416-10-00 - CrankShaft Plane Bearing 1",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-81bb5de7.webp"
+    ],
+    "alibabaProductId": "1601664854373",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Yamaha-6S5-11416-10-00-CrankShaft_1601664854373.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601664854373",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601773762184",
+    "slug": "sea-doo-handle-grip-for-seadoo-277001958-277001958",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Sea-Doo",
+    "reference": "277001958",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "277001958"
+    ],
+    "name": "Handle Grip for SeaDoo 277001958",
+    "sourceName": "Handle Grip for SeaDoo 277001958",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-e2e88ada.webp"
+    ],
+    "alibabaProductId": "1601773762184",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Handle-Grip-for-SeaDoo-277001958_1601773762184.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601773762184",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601780311846",
+    "slug": "yamaha-starter-for-yamaha-waverunner-fx1800-gx1800-vx1800-18895-6s5-81800-00-00-6s5-81800-00-00",
+    "sourceCategory": "Alibaba export",
+    "category": "Starters & Electrical",
+    "brand": "Yamaha",
+    "reference": "6S5-81800-00-00",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "6S5-81800-00-00"
+    ],
+    "name": "Starter for Yamaha Waverunner FX1800 GX1800 VX1800 18895 6S5-81800-00-00",
+    "sourceName": "Starter for Yamaha Waverunner FX1800 GX1800 VX1800 18895 6S5-81800-00-00",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-e8da42a0.webp"
+    ],
+    "alibabaProductId": "1601780311846",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Starter-for-Yamaha-Waverunner-FX1800-GX1800_1601780311846.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601780311846",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601796289735",
+    "slug": "sea-doo-rxt300-brp-sea-doo-rxt-90-new-1601796289735",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Sea-Doo",
+    "reference": "1601796289735",
+    "referenceType": "numeric",
+    "referenceNumbers": [],
+    "name": "RXT300  BRP Sea-Doo RXT  90% New",
+    "sourceName": "RXT300  BRP Sea-Doo RXT  90% New",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-6839949e.webp"
+    ],
+    "alibabaProductId": "1601796289735",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/RXT300-BRP-Sea-Doo-RXT-90_1601796289735.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601796289735",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601935535666",
+    "slug": "kawasaki-kawasaki-jet-ski-exhaust-manifold-gasket-oem-11061-3742-11061-3742",
+    "sourceCategory": "Alibaba export",
+    "category": "Gaskets & Sealing",
+    "brand": "Kawasaki",
+    "reference": "11061-3742",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "11061-3742"
+    ],
+    "name": "Kawasaki Jet Ski Exhaust Manifold Gasket (OEM 11061-3742)",
+    "sourceName": "Kawasaki Jet Ski Exhaust Manifold Gasket (OEM 11061-3742)",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-a89e3088.webp"
+    ],
+    "alibabaProductId": "1601935535666",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Kawasaki-Jet-Ski-Exhaust-Manifold-Gasket_1601935535666.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601935535666",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601935538615",
+    "slug": "kawasaki-kawasaki-jet-ski-oil-filter-assembly-oem-16097-0003-16097-0007-16097-0003-16097-0007",
+    "sourceCategory": "Alibaba export",
+    "category": "Other PWC Parts",
+    "brand": "Kawasaki",
+    "reference": "16097-0003 | 16097-0007",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "16097-0003",
+      "16097-0007"
+    ],
+    "name": "Kawasaki Jet Ski Oil Filter Assembly (OEM 16097-0003 16097-0007)",
+    "sourceName": "Kawasaki Jet Ski Oil Filter Assembly (OEM 16097-0003 16097-0007)",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-6776e021.webp"
+    ],
+    "alibabaProductId": "1601935538615",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Kawasaki-Jet-Ski-Oil-Filter-Assembly_1601935538615.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601935538615",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601935592423",
+    "slug": "kawasaki-kawasaki-jet-ski-gas-gasket-head-cover-components-oem-11060-1905-11061-0090-11060-1905-11061-0090",
+    "sourceCategory": "Alibaba export",
+    "category": "Gaskets & Sealing",
+    "brand": "Kawasaki",
+    "reference": "11060-1905 | 11061-0090",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "11060-1905",
+      "11061-0090"
+    ],
+    "name": "Kawasaki Jet Ski GAS GASKET, HEAD COVER Components (OEM 11060-1905 11061-0090)",
+    "sourceName": "Kawasaki Jet Ski GAS GASKET, HEAD COVER Components (OEM 11060-1905 11061-0090)",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-6553eea8.webp"
+    ],
+    "alibabaProductId": "1601935592423",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Kawasaki-Jet-Ski-GAS-GASKET-HEAD_1601935592423.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601935592423",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601935647077",
+    "slug": "kawasaki-kawasaki-jet-ski-gasket-pipe-exhaust-parts-oem-11061-3762-11061-3762",
+    "sourceCategory": "Alibaba export",
+    "category": "Gaskets & Sealing",
+    "brand": "Kawasaki",
+    "reference": "11061-3762",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "11061-3762"
+    ],
+    "name": "Kawasaki Jet Ski GASKET,PIPE EXHAUST Parts (OEM 11061-3762)",
+    "sourceName": "Kawasaki Jet Ski GASKET,PIPE EXHAUST Parts (OEM 11061-3762)",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-18d79472.webp"
+    ],
+    "alibabaProductId": "1601935647077",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Kawasaki-Jet-Ski-GASKET-PIPE-EXHAUST_1601935647077.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601935647077",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "ali-1601935656009",
+    "slug": "kawasaki-kawasaki-jet-ski-gasket-head-component-oem-part-number-11004-0742-11004-074-11004-0742-11004-074",
+    "sourceCategory": "Alibaba export",
+    "category": "Gaskets & Sealing",
+    "brand": "Kawasaki",
+    "reference": "11004-0742 | 11004-074",
+    "referenceType": "text",
+    "referenceNumbers": [
+      "11004-0742",
+      "11004-074"
+    ],
+    "name": "Kawasaki Jet Ski GASKET-HEAD Component (OEM Part Number 11004-0742, 11004-074)",
+    "sourceName": "Kawasaki Jet Ski GASKET-HEAD Component (OEM Part Number 11004-0742, 11004-074)",
+    "englishNameConfidence": "confirmed",
+    "images": [
+      "/assets/alibaba/main-630e910e.webp"
+    ],
+    "alibabaProductId": "1601935656009",
+    "alibabaUrl": "https://www.alibaba.com/product-detail/Kawasaki-Jet-Ski-GASKET-HEAD-Component_1601935656009.html",
+    "featured": false,
+    "newArrival": false,
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "alibaba-export",
+      "sourceFile": "alibaba-products.json",
+      "alibabaProductId": "1601935656009",
+      "lastSyncedAt": "2026-09-02"
+    },
+    "status": "confirmed"
+  },
+  {
+    "id": "p-042",
+    "slug": "seadoo-bellows-271002194",
+    "sourceCategory": "塑料类OEM",
     "category": "Plastic Parts",
     "brand": "Sea-Doo",
-    "reference": "293730071",
+    "reference": "271002194",
     "referenceType": "numeric",
     "referenceNumbers": [
-      "293730071"
+      "271002194"
     ],
-    "name": "Plastic Screw Dard Is Suitable for Sea Doo Jet Ski Parts  293730071",
-    "sourceName": "Plastic Screw Dard Is Suitable for Sea Doo Jet Ski Parts  293730071",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-f258a1f7.webp"
-    ],
-    "alibabaProductId": "1601079986162",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Plastic-Screw-Dard-Is-Suitable-for_1601079986162.html",
-    "featured": false,
-    "newArrival": false,
+    "name": "Bellows",
+    "sourceName": "波纹管",
+    "englishNameConfidence": "partial",
+    "images": [],
     "publicationStatus": "published",
     "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601079986162",
-      "lastSyncedAt": "2026-09-02"
+      "source": "local-workbook",
+      "sourceFile": "商品信息明细.xlsx"
     },
-    "status": "confirmed",
-    "catalogReferences": [
-      "293730071"
-    ],
-    "catalogPages": [
-      14
-    ],
-    "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+    "status": "partial"
   },
   {
-    "id": "ali-1601006639829",
-    "slug": "yamaha-parts-yamaha-jet-ski-gear-unit-assy-27rollers-one-way-clutch-for-surfing-6et-17800-10-yamaha-gp1800-fzr-fzs-shvo-fx-sho-6et-17800-10",
-    "sourceCategory": "Alibaba export",
-    "category": "Gear Unit Assy",
-    "brand": "Yamaha",
-    "reference": "6ET-17800-10",
-    "referenceType": "text",
+    "id": "p-071",
+    "slug": "seadoo-propeller-267001050",
+    "sourceCategory": "输出类OEM",
+    "category": "Jet Pump & Propulsion",
+    "brand": "Sea-Doo",
+    "reference": "267001050",
+    "referenceType": "numeric",
     "referenceNumbers": [
-      "6ET-17800-10"
+      "267001050"
     ],
-    "name": "Parts YAMAHA Jet Ski  GEAR UNIT ASSY  27rollers  One Way Clutch  for Surfing  6ET-17800-10  YAMAHA GP1800/FZR/FZS/SHVO/FX-SHO",
-    "sourceName": "Parts YAMAHA Jet Ski  GEAR UNIT ASSY  27rollers  One Way Clutch  for Surfing  6ET-17800-10  YAMAHA GP1800/FZR/FZS/SHVO/FX-SHO",
-    "englishNameConfidence": "confirmed",
-    "images": [
-      "/assets/alibaba/main-e4346f36.webp"
-    ],
-    "alibabaProductId": "1601006639829",
-    "alibabaUrl": "https://www.alibaba.com/product-detail/Parts-YAMAHA-Jet-Ski-GEAR-UNIT_1601006639829.html",
-    "featured": false,
-    "newArrival": false,
+    "name": "Propeller",
+    "sourceName": "螺旋桨",
+    "englishNameConfidence": "partial",
+    "images": [],
     "publicationStatus": "published",
     "provenance": {
-      "source": "alibaba-export",
-      "sourceFile": "alibaba-products.json",
-      "alibabaProductId": "1601006639829",
-      "lastSyncedAt": "2026-09-02"
+      "source": "local-workbook",
+      "sourceFile": "商品信息明细.xlsx"
     },
-    "status": "confirmed",
-    "catalogReferences": [
-      "6ET-17800-10"
-    ],
-    "catalogPages": [
-      39
-    ],
-    "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+    "status": "partial"
   },
   {
-    "id": "pdf-throttle-body",
-    "slug": "yamaha-throttle-body-assembly-6et-13750-01",
-    "reference": "6ET-13750-01",
+    "id": "p-072",
+    "slug": "seadoo-propeller-267001044",
+    "sourceCategory": "输出类OEM",
+    "category": "Jet Pump & Propulsion",
+    "brand": "Sea-Doo",
+    "reference": "267001044",
+    "referenceType": "numeric",
     "referenceNumbers": [
-      "6ET-13750-01",
-      "6S5-13750-11",
-      "6S5-13750-13"
+      "267001044"
     ],
-    "referenceType": "text",
-    "name": "Throttle Body Assembly",
-    "sourceName": "Throttle Body Assembly",
-    "brand": "Yamaha",
-    "sourceCategory": "PDF catalog",
-    "category": "Controls & Accessories",
-    "images": [
-      "/assets/catalog/throttle-body.webp"
-    ],
-    "englishNameConfidence": "confirmed",
+    "name": "Propeller",
+    "sourceName": "螺旋桨",
+    "englishNameConfidence": "partial",
+    "images": [],
     "publicationStatus": "published",
-    "status": "confirmed",
     "provenance": {
-      "source": "pdf-catalog",
-      "sourceFile": "斯彼德产品图册.pdf",
-      "lastSyncedAt": "2026-09-09"
+      "source": "local-workbook",
+      "sourceFile": "商品信息明细.xlsx"
     },
-    "catalogReferences": [
-      "6ET-13750-01",
-      "6S5-13750-11",
-      "6S5-13750-13"
+    "status": "partial"
+  },
+  {
+    "id": "p-073",
+    "slug": "seadoo-propeller-267001108",
+    "sourceCategory": "输出类OEM",
+    "category": "Jet Pump & Propulsion",
+    "brand": "Sea-Doo",
+    "reference": "267001108",
+    "referenceType": "numeric",
+    "referenceNumbers": [
+      "267001108"
     ],
-    "catalogPages": [
-      41
-    ],
-    "catalogSource": {
-      "file": "斯彼德产品图册.pdf",
-      "reviewedAt": "2026-09-09"
-    }
+    "name": "Propeller",
+    "sourceName": "螺旋桨",
+    "englishNameConfidence": "partial",
+    "images": [],
+    "publicationStatus": "published",
+    "provenance": {
+      "source": "local-workbook",
+      "sourceFile": "商品信息明细.xlsx"
+    },
+    "status": "partial"
   }
 ]
