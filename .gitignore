@@ -5,3 +5,6 @@ dist/
 .env.*
 .DS_Store
 Thumbs.db
+
+# 图册 PDF 大文件（64MB，站点不托管，不上传仓库）
+/*.pdf

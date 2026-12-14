@@ -1,4 +1,6 @@
-// Visually reviewed against all 46 PDF pages on 2026-09-09.
+// 视觉核对记录：旧版 46 页图册（2026-09-09）。当前站点已换用 2026-11-28 的 53 页新版图册，
+// 产品图为 2026-12-14 依据新版逐零件重抠（见 docs/cutout-manifest-2026-12-14.json）。
+// 本文件仅作旧版核对记录与裁切框来源保留，页面不直接引用。
 // Boxes use the 1007 x 1400 review coordinate system: x, y, width, height.
 // A box includes the complete product (and its labels when adjacent).
 export const catalog = {

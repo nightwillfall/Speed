@@ -73,7 +73,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     dialTelemetry: '457MM · 18T/18T · SEA-DOO',
     dialOrder: 1,
     orbitKey: 'drive-shaft',
-    preferredCover: '/assets/products/271002072-b0ce97f2.webp',
+    preferredCover: '/assets/catalog/shaft-2072.webp',
   },
   {
     slug: 'wear-ring',
@@ -86,7 +86,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     dialTelemetry: '155MM · COMPOSITE',
     dialOrder: 2,
     orbitKey: 'wear-ring',
-    preferredCover: '/assets/products/277001741-277002318-49250a56.webp',
+    preferredCover: '/assets/catalog/ring-1741.webp',
   },
   {
     slug: 'impeller',
@@ -162,7 +162,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     dialTelemetry: '295501204 / 295501206',
     dialOrder: 4,
     orbitKey: 'carbon-ring-seals',
-    preferredCover: '/assets/products/295501206-6048b9dd.webp',
+    preferredCover: '/assets/catalog/carbon-1206.webp',
   },
   {
     slug: 'gear-unit-assy',
@@ -175,7 +175,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     dialTelemetry: '6ET-17800-10 · 27 ROLLER',
     dialOrder: 5,
     orbitKey: 'gear-unit-assy',
-    preferredCover: '/assets/products/6et-17800-10-1f27cd8e.webp',
+    preferredCover: '/assets/catalog/gear-assembly.webp',
   },
   {
     slug: 'ignition-electrical',
@@ -213,7 +213,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     heroMetric: 'Sea-Doo · Yamaha',
     dialTelemetry: 'HEAD · INTAKE · EXHAUST',
     dialOrder: 8,
-    preferredCover: '/assets/products/6bh-13645-00-00-b9749535.webp',
+    preferredCover: '/assets/catalog/manifold-gasket.webp',
   },
   {
     slug: 'engine-mounts',
