@@ -5,7 +5,6 @@ export const catalog = {
   sourceFile: '斯彼德产品图册.pdf',
   sha256: '286a56aefa39d28df4f20b8b725d4963cca1fd31725ef27ecf3db039eb6f96b1',
   reviewedAt: '2026-09-09', pageCount: 46,
-  url: '/downloads/speed-product-catalog.pdf',
 };
 const entry = (page, key, refs, name, box, extra = {}) => ({
   page, key, refs: refs ? refs.split('/') : [], name, box, brand: 'Sea-Doo', ...extra,

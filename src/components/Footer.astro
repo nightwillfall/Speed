@@ -1,4 +1,5 @@
 ---
+import WhatsAppQr from './WhatsAppQr.astro';
 import { companyProfile, site, trademarkDisclaimer } from '../config/site';
 ---
 <footer class="site-footer">
@@ -6,10 +7,10 @@ import { companyProfile, site, trademarkDisclaimer } from '../config/site';
     <div class="footer-brand">
       <a class="footer-wordmark" href="/" aria-label={`${site.brandName} Home`}>
         <img
-          src="/assets/brand/speed-trademark.webp"
+          src="/assets/brand/speed-trademark-full.svg"
           alt="SPEED"
-          width="176"
-          height="38"
+          width="193"
+          height="51"
           loading="lazy"
           decoding="async"
         />
@@ -28,7 +29,7 @@ import { companyProfile, site, trademarkDisclaimer } from '../config/site';
       <div class="footer-qr-strip">
         {site.whatsappNumbers.map((wa) => (
           <a class="footer-qr-card" href={`https://wa.me/${wa.raw}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp QR ${wa.display}`}>
-            <img src={wa.qr} alt={`WhatsApp QR ${wa.label} (${wa.display})`} width="104" height="104" loading="lazy" decoding="async" />
+            <WhatsAppQr contact={wa} size={112} />
             <span class="mono">{wa.display}</span>
           </a>
         ))}
@@ -45,7 +46,6 @@ import { companyProfile, site, trademarkDisclaimer } from '../config/site';
 
     <div class="footer-col">
       <h2>Resources</h2>
-      <a href={site.catalogDownloadUrl} download>Download 46-Page PDF Catalog (17.9 MB)</a>
       <a href="/brands/sea-doo/">Sea-Doo Compatible Parts</a>
       <a href="/brands/yamaha/">Yamaha Compatible Parts</a>
       <a href="/brands/kawasaki/">Kawasaki Compatible Parts</a>
@@ -70,13 +70,13 @@ import { companyProfile, site, trademarkDisclaimer } from '../config/site';
     background: var(--surface-1);
     color: var(--ink-secondary);
     border-top: 1px solid var(--line-subtle);
-    padding: 72px 0 36px;
+    padding: clamp(44px, 4.2vw, 64px) 0 32px;
   }
 
   .footer-top {
     display: grid;
     grid-template-columns: 1.6fr 1fr 1fr 1fr;
-    gap: 36px;
+    gap: clamp(24px, 2.5vw, 36px);
   }
 
   .footer-wordmark {
@@ -86,7 +86,8 @@ import { companyProfile, site, trademarkDisclaimer } from '../config/site';
   }
 
   .footer-wordmark img {
-    height: 38px;
+    height: 49px;
+    margin-block: -5.5px;
     width: auto;
     object-fit: contain;
   }
@@ -146,15 +147,6 @@ import { companyProfile, site, trademarkDisclaimer } from '../config/site';
     transform: translateY(-2px);
   }
 
-  .footer-qr-card img {
-    width: 96px;
-    height: 96px;
-    object-fit: cover;
-    border-radius: 8px;
-    background: #ffffff;
-    display: block;
-  }
-
   .footer-qr-card span {
     font-size: 0.76rem;
     font-weight: 600;
@@ -163,9 +155,9 @@ import { companyProfile, site, trademarkDisclaimer } from '../config/site';
 
   .footer-col h2 {
     font-family: var(--font-mono);
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--orange-text);
     margin: 0 0 16px;
@@ -173,9 +165,9 @@ import { companyProfile, site, trademarkDisclaimer } from '../config/site';
 
   .footer-col a {
     display: block;
-    font-size: 0.98rem;
+    font-size: 0.9375rem;
     color: var(--ink-secondary);
-    margin-bottom: 11px;
+    margin-bottom: 10px;
     transition: color 150ms ease;
   }
 
@@ -192,7 +184,7 @@ import { companyProfile, site, trademarkDisclaimer } from '../config/site';
   }
 
   .footer-bottom {
-    margin-top: 52px;
+    margin-top: 40px;
     padding-top: 24px;
     border-top: 1px solid var(--line-subtle);
     display: flex;

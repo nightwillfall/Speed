@@ -67,8 +67,9 @@ const FAMILY_DEFS: FamilyDef[] = [
     name: 'Drive Shaft',
     subtitle: 'CNC Precision Driveline',
     system: 'Drivetrain',
-    summary: 'Full Sea-Doo drive shaft lineup spanning 451 mm to 642 mm with verified spline teeth and rotary ring positions, plus Yamaha clamping sleeve.',
-    heroMetric: '451–642 mm · 18T / 22T / 28T',
+    summary:
+      'Full Sea-Doo drive shaft lineup from 451 mm to 642 mm with verified spline teeth and rotary-ring positions, every OEM revision grouped on one card.',
+    heroMetric: '17 shafts · 451–642 mm',
     dialTelemetry: '457MM · 18T/18T · SEA-DOO',
     dialOrder: 1,
     orbitKey: 'drive-shaft',
@@ -79,35 +80,88 @@ const FAMILY_DEFS: FamilyDef[] = [
     name: 'Wear Ring',
     subtitle: 'Jet Pump Clearance Sleeves',
     system: 'Propulsion',
-    summary: 'Composite, ribbed, and Yamaha 155 mm stainless steel wear rings engineered for tight impeller clearance and consistent thrust.',
-    heroMetric: 'Composite & 155 mm Stainless',
-    dialTelemetry: '155MM · COMPOSITE / SS',
+    summary:
+      'White, slotted, ribbed and colour-coded composite wear rings for Sea-Doo jet pumps, each grouped with its interchangeable OEM numbers.',
+    heroMetric: '7 rings · Composite',
+    dialTelemetry: '155MM · COMPOSITE',
     dialOrder: 2,
     orbitKey: 'wear-ring',
     preferredCover: '/assets/products/277001741-277002318-49250a56.webp',
   },
   {
-    slug: 'impeller-propeller',
-    name: 'Impeller & Pump Rebuild',
-    subtitle: 'Hydro Propulsion Core',
+    slug: 'impeller',
+    name: 'Impeller',
+    subtitle: 'Stainless Hydro Propulsion',
     system: 'Propulsion',
-    summary: 'Stainless impellers, impeller shafts, and complete jet pump rebuilding kits for Sea-Doo and Yamaha WaveRunner applications.',
-    heroMetric: '161 mm & OEM Pump Kits',
-    dialTelemetry: '161MM · IMPELLER CORE',
+    summary:
+      'Stainless impellers sold as their own product line, kept separate from the shaft so buyers order exactly the half of the pump they need.',
+    heroMetric: 'Yamaha 1.8L · 6S5-R1321',
+    dialTelemetry: '6S5-R1321 · IMPELLER',
     dialOrder: 3,
-    orbitKey: 'impeller-propeller',
+    orbitKey: 'impeller',
     preferredCover: '/assets/catalog/yamaha-impeller.webp',
   },
   {
-    slug: 'carbon-ring-kit',
-    name: 'Carbon Ring Kit',
+    slug: 'impeller-shaft',
+    name: 'Impeller Shaft',
+    subtitle: 'Pump Drive Core',
+    system: 'Propulsion',
+    summary:
+      'Sea-Doo impeller shaft 267000388 with its bearing journal and threaded nose, held as its own line instead of being mixed into impellers.',
+    heroMetric: '267000388 · 125.5 mm',
+    dialTelemetry: '267000388 · SHAFT CORE',
+  },
+  {
+    slug: 'impeller-housing',
+    name: 'Impeller Housing',
+    subtitle: 'Pump Volute & Wear Surface',
+    system: 'Propulsion',
+    summary:
+      'Sea-Doo impeller housing carried under three interchangeable OEM numbers — the wear surface the whole jet pump package is built around.',
+    heroMetric: '267000540 / 852 / 271002018',
+    dialTelemetry: 'IMPELLER HOUSING',
+  },
+  {
+    slug: 'jet-pump-kit',
+    name: 'Jet Pump Repair Kit',
+    subtitle: 'Full Pump Rebuild',
+    system: 'Propulsion',
+    summary:
+      'Complete 130–300 jet pump rebuild kit with shaft, bearings and seals for a one-box pump refresh.',
+    heroMetric: '130–300 Full Kit',
+    dialTelemetry: 'JET PUMP REBUILD',
+  },
+  {
+    slug: 'impeller-guards-sleeves',
+    name: 'Guards & Protective Sleeves',
+    subtitle: 'Driveline & Pump Protection',
+    system: 'Propulsion',
+    summary:
+      'Impeller boot guards, dust covers and Spark protective sleeves, each bundled with every OEM number that identifies it.',
+    heroMetric: '4 guards · 8 OEMs',
+    dialTelemetry: '420947573 · GUARDS',
+  },
+  {
+    slug: 'output-sleeve',
+    name: 'Output Sleeve',
+    subtitle: 'Transmission Output Coupling',
+    system: 'Drivetrain',
+    summary:
+      'Sea-Doo output sleeve 420947573, the 18T / 69 mm coupling that transfers drive from the gearbox to the jet pump.',
+    heroMetric: '18T · 69 mm',
+    dialTelemetry: '420947573 · OUTPUT',
+  },
+  {
+    slug: 'carbon-ring-seals',
+    name: 'Carbon Ring & Driveline Seals',
     subtitle: 'Driveline Water Sealing',
     system: 'Sealing',
-    summary: 'Carbon seal rings, bellows boots, stainless support rings, and complete 4-TEC repair assemblies built to stop hull water ingress.',
-    heroMetric: '4-TEC Seal Assemblies',
+    summary:
+      'Carbon seal rings, rotary rings, C-clips, O-rings and complete 4-TEC repair assemblies built to stop hull water ingress.',
+    heroMetric: '10 seals · 4-TEC',
     dialTelemetry: '295501204 / 295501206',
     dialOrder: 4,
-    orbitKey: 'carbon-ring-kit',
+    orbitKey: 'carbon-ring-seals',
     preferredCover: '/assets/products/295501206-6048b9dd.webp',
   },
   {
@@ -115,23 +169,25 @@ const FAMILY_DEFS: FamilyDef[] = [
     name: 'Gear Unit Assembly',
     subtitle: '27-Roller One-Way Clutch',
     system: 'Drivetrain',
-    summary: 'Yamaha supercharger & starter drive gear assemblies (6ET-17800-10) and clutch idler gear sets for GP1800 / FX-SHO / FZR / FZS.',
-    heroMetric: '27-Roller · Yamaha 1.8L',
+    summary:
+      'Yamaha 1.8L gear unit assembly (6ET-17800-10 family) with every digit revision of the OEM number on a single card.',
+    heroMetric: '27-Roller · 6ET-17800-10',
     dialTelemetry: '6ET-17800-10 · 27 ROLLER',
     dialOrder: 5,
     orbitKey: 'gear-unit-assy',
     preferredCover: '/assets/products/6et-17800-10-1f27cd8e.webp',
   },
   {
-    slug: 'spark-plugs-ignition',
+    slug: 'ignition-electrical',
     name: 'Spark Plugs & Ignition',
-    subtitle: 'Electrical & Starting',
+    subtitle: 'NGK Plugs & Starting',
     system: 'Engine & Electrical',
-    summary: 'NGK CR9EB / DCPR8E / DCPR9E spark plugs, OEM-spec electric starters, ignition coil kits, camshaft sensors, and harnesses.',
-    heroMetric: 'NGK · Starters · Sensors',
+    summary:
+      'NGK CR9EB / DCPR8E / DCPR9E plug sets, each mapped to every OEM number that cross-references it.',
+    heroMetric: 'NGK · 3 plug families',
     dialTelemetry: 'CR9EB · DCPR8E · DCPR9E',
     dialOrder: 6,
-    orbitKey: 'spark-plugs-ignition',
+    orbitKey: 'ignition-electrical',
     preferredCover: '/assets/catalog/spark-dcpr9e.webp',
   },
   {
@@ -139,7 +195,8 @@ const FAMILY_DEFS: FamilyDef[] = [
     name: 'IBR Reverse System',
     subtitle: 'Intelligent Brake & Reverse',
     system: 'Body & Controls',
-    summary: 'IBR actuator bridge gears, sliders, bellows boots, and both new & legacy reverse tracks for Sea-Doo brake and reverse modules.',
+    summary:
+      'IBR actuator bridge gears, sliders, bellows boots and both new and legacy reverse tracks for Sea-Doo brake and reverse modules.',
     heroMetric: 'Gears · Tracks · Bellows',
     dialTelemetry: 'IBR ACTUATOR · TRACKS',
     dialOrder: 7,
@@ -151,88 +208,82 @@ const FAMILY_DEFS: FamilyDef[] = [
     name: 'Engine Gaskets & Seals',
     subtitle: 'Head, Intake & Exhaust',
     system: 'Sealing',
-    summary: 'Multi-platform head gaskets, intake & exhaust manifold gaskets, water inlet seals, and valve stem seals for Sea-Doo, Yamaha, and Kawasaki.',
-    heroMetric: 'Sea-Doo · Yamaha · Kawasaki',
+    summary:
+      'Sea-Doo and Yamaha head, intake-manifold, exhaust-manifold and water-inlet gaskets carried in the current catalog.',
+    heroMetric: 'Sea-Doo · Yamaha',
     dialTelemetry: 'HEAD · INTAKE · EXHAUST',
     dialOrder: 8,
     preferredCover: '/assets/products/6bh-13645-00-00-b9749535.webp',
-  },
-  {
-    slug: 'impeller-guards-sleeves',
-    name: 'Guards & Protective Sleeves',
-    subtitle: 'Driveline & Pump Protection',
-    system: 'Propulsion',
-    summary: 'Impeller guards, Spark & standard impeller protective sleeves, output sleeves, and PVC drive shaft fixators.',
-    heroMetric: 'Guards · Output Sleeves',
-    dialTelemetry: '420947573 · GUARDS',
-    preferredCover: '/assets/products/420947573-d9c2d85f.webp',
-  },
-  {
-    slug: 'oil-fuel-filters',
-    name: 'Oil & Fuel Filtration',
-    subtitle: 'Clean Lubrication & Fuel',
-    system: 'Engine & Electrical',
-    summary: 'OEM-grade oil filters for Sea-Doo & Kawasaki, inner/outer fuel pump filter meshes, fuel pump assemblies, and fuel level sensors.',
-    heroMetric: 'Oil Filters · Fuel Pumps',
-    dialTelemetry: '420956123 · 420956744',
-    preferredCover: '/assets/catalog/oil-6123.webp',
-  },
-  {
-    slug: 'hood-latch-hardware',
-    name: 'Hood Latches & Locks',
-    subtitle: 'Deck & Glovebox Hardware',
-    system: 'Body & Controls',
-    summary: 'Front hood latches, glovebox latches, and stainless spring lock assemblies for Sea-Doo hulls.',
-    heroMetric: '4 Latch OEMs · Spring Lock',
-    dialTelemetry: '264000133 · LATCHES',
-    preferredCover: '/assets/products/264000133-3163b6a8.webp',
   },
   {
     slug: 'engine-mounts',
     name: 'Engine Mounts',
     subtitle: 'Vibration Isolation',
     system: 'Drivetrain',
-    summary: 'Heavy-duty rubber & steel engine mount blocks across Yamaha 67X-44517-10 series revisions.',
-    heroMetric: '67X-44517-10 Series',
+    summary:
+      'Yamaha 67X-44517-10 engine mount with its four catalog revisions (-00 / -5B / -8P / -94) grouped on one card.',
+    heroMetric: '67X-44517-10 series',
     dialTelemetry: '67X-44517-10 · YAMAHA',
-    preferredCover: '/assets/products/67x-44517-10-00-bb0402ca.webp',
   },
   {
     slug: 'engine-internals',
-    name: 'Yamaha 1.8L Engine Internals',
+    name: 'Engine Bearings & Internals',
     subtitle: 'Valvetrain & Bottom End',
     system: 'Engine & Electrical',
-    summary: 'Crankshaft main & rod bearings, race-series intake & exhaust valves, STD piston ring sets, and connecting rod bolts for Yamaha 1.8L.',
-    heroMetric: 'Bearings · Valves · Rings',
+    summary:
+      'Yamaha 1.8L housing bearing and the internal hardware carried in the current catalog.',
+    heroMetric: '6S5-45332 Housing Bearing',
     dialTelemetry: '6S5 SERIES · 1.8L',
   },
   {
-    slug: 'mirror-body-trim',
-    name: 'Body Trim & Fasteners',
-    subtitle: 'Exterior & Deck Fittings',
+    slug: 'filtration',
+    name: 'Oil & Fuel Filtration',
+    subtitle: 'Clean Lubrication & Fuel',
+    system: 'Engine & Electrical',
+    summary:
+      'Sea-Doo oil filters plus inner and outer fuel-pump filter meshes and the Yamaha panel air cleaner.',
+    heroMetric: 'Oil · Fuel · Air',
+    dialTelemetry: '420956123 · 420956744',
+  },
+  {
+    slug: 'fuel-system',
+    name: 'Fuel System',
+    subtitle: 'Pump, Level & Delivery',
+    system: 'Engine & Electrical',
+    summary:
+      'Sea-Doo fuel level sensor and Yamaha 6S5-13907 fuel pump components, split out of filtration so fuel hardware is easy to find.',
+    heroMetric: 'Level Sensor · 6S5-13907',
+    dialTelemetry: 'FUEL LEVEL · 6S5-13907',
+  },
+  {
+    slug: 'body-hardware',
+    name: 'Body Trim & Hardware',
+    subtitle: 'Deck, Latch & Fasteners',
     system: 'Body & Controls',
-    summary: 'LH/RH rear view mirror covers, speaker grilles, service covers, plastic retainer clips, screws, stud connectors, and zinc anodes.',
-    heroMetric: 'Mirrors · Covers · Clips',
-    dialTelemetry: '269502427 · DECK TRIM',
+    summary:
+      'Hood and glove-box latches, mirror covers, speaker grilles, access caps, retainer clips, screws, studs, zinc anodes and the long lateral bumper.',
+    heroMetric: 'Latches · Trim · Fasteners',
+    dialTelemetry: '264000133 · LATCHES',
     preferredCover: '/assets/catalog/mirror-lh.webp',
   },
   {
     slug: 'controls-grips',
-    name: 'Handlebar Grips & Throttle',
+    name: 'Handlebar Grips & Controls',
     subtitle: 'Rider Interface',
     system: 'Body & Controls',
-    summary: 'Ergonomic Sea-Doo handlebar grip sets and Yamaha 1.8L throttle body assemblies (6ET-13750-01).',
+    summary: 'Sea-Doo handlebar grip set and Yamaha 1.8L throttle body assembly.',
     heroMetric: 'Grips · Throttle Body',
     dialTelemetry: '6ET-13750-01 · GRIPS',
     preferredCover: '/assets/catalog/throttle-body.webp',
   },
   {
-    slug: 'service-tools',
+    slug: 'tools',
     name: 'Service & Removal Tools',
     subtitle: 'Workshop Specialty Tools',
     system: 'Tools',
-    summary: 'Dedicated Yamaha impeller removal and drive shaft removal workshop tools for fast maintenance.',
-    heroMetric: 'Impeller & Shaft Tools',
+    summary:
+      'Yamaha impeller and drive shaft removal tools plus the Sea-Doo tangled-object pliers for on-water recoveries.',
+    heroMetric: 'Impeller · Shaft · Pliers',
     dialTelemetry: 'YAMAHA WORKSHOP TOOLS',
     preferredCover: '/assets/catalog/impeller-tool.webp',
   },
@@ -242,26 +293,33 @@ function classifyFamilySlug(product: Product): string {
   const n = `${product.name} ${product.sourceName || ''}`.toLowerCase();
   const cat = product.category;
 
+  // 工具优先：'Impeller Removal Tool' / 'Drive Shaft Removal Tool' 不能被后面的叶轮、传动轴规则截走
+  if (/removal\s*tool|disassembly|installation\s*and\s*removal|拆装工具|pliers|缠物钳/.test(n)) return 'tools';
+  // 叶轮壳体、叶轮轴必须早于“叶轮”判断，避免叶轮和叶轮轴混在一起
+  if (/impeller\s*housing|叶轮壳体/.test(n)) return 'impeller-housing';
+  if (/impeller\s*shaft|叶轮轴/.test(n)) return 'impeller-shaft';
+  if (/jet\s*pump\s*repair|pump\s*rebuild|泵体维修/.test(n)) return 'jet-pump-kit';
+  if (/output\s*sleeve|输出套筒/.test(n)) return 'output-sleeve';
+  if (/impeller\s*guard|protective\s*sleeve|dust\s*cover|保护罩|保护套/.test(n)) return 'impeller-guards-sleeves';
   if (/drive\s*shaft|传动轴/.test(n)) return 'drive-shaft';
+  if (/impeller|lmpeller|propeller|叶轮/.test(n)) return 'impeller';
   if (/wear\s*ring|耐磨环|耐磨圈/.test(n) || cat === 'Wear Ring') return 'wear-ring';
-  if (/carbon\s*ring|carbons\s*rings|碳素环|bellow\s*boot\s*&\s*bearing/.test(n)) return 'carbon-ring-kit';
-  if (/gear\s*unit|clutch\s*idler\s*gear|齿轮装置/.test(n) || cat === 'Gear Unit Assy') return 'gear-unit-assy';
-  if (/removal\s*tool|拆装工具/.test(n)) return 'service-tools';
-  if (/\bibr\b|reverse\s*(gear\s*)?track|bellows|波纹管/.test(n)) return 'ibr-system';
-  if (/impeller\s*guard|protective\s*sleeve|output\s*sleeve|fixator|保护罩|保护套|输出套筒/.test(n))
-    return 'impeller-guards-sleeves';
-  if (/impeller|lmpeller|propeller|jet\s*pump\s*repair|jet\s*pump\s*rebuilding|叶轮|喷泵/.test(n))
-    return 'impeller-propeller';
+  if (/carbons?\s*rings?|rotary\s*ring|c-?clip|o-?ring|bellow\s*boot|碳环|碳素环|旋转环|卡簧|型圈/.test(n))
+    return 'carbon-ring-seals';
+  if (/gear\s*unit|clutch\s*idler|齿轮装置/.test(n) || cat === 'Gear Unit Assy') return 'gear-unit-assy';
+  if (/\bibr\b|reverse\s*track|bellows|波纹管|倒挡/.test(n)) return 'ibr-system';
   if (/gasket|valve\s*stem\s*seal|密封垫|垫片/.test(n) || cat === 'Gaskets & Sealing') return 'gaskets-seals';
-  if (/oil\s*filter|fuel\s*pump|gasoline|filter\s*cotton|滤清器|过滤棉|汽油/.test(n)) return 'oil-fuel-filters';
-  if (/spark\s*plug|starter|ignition\s*coil|camshaft|wiring\s*harness|火花塞/.test(n)) return 'spark-plugs-ignition';
-  if (/hood\s*latch|spring\s*lock|锁扣|弹簧锁/.test(n)) return 'hood-latch-hardware';
+  if (/oil\s*filter|fuel\s*pump\s*filter|air\s*cleaner|filter\s*cotton|滤清器|过滤棉|空滤/.test(n))
+    return 'filtration';
+  if (/fuel\s*pump|fuel\s*level|fuel\s*ass|gasoline|燃油泵|油位/.test(n)) return 'fuel-system';
+  if (/spark\s*plug|starter|ignition\s*coil|camshaft|wiring\s*harness|火花塞/.test(n))
+    return 'ignition-electrical';
   if (/engine\s*mount|mount\s*rubber|机脚/.test(n)) return 'engine-mounts';
-  if (/crankshaft|exhaust\s*valve|intake\s*valve|piston\s*ring|connecting\s*rod|rod\s*bearing|main\s*bearing/.test(n))
-    return 'engine-internals';
+  if (/bearing|valve|piston\s*ring|connecting\s*rod|crankshaft|轴瓦/.test(n)) return 'engine-internals';
   if (/handle\s*grip|handlebar\s*grip|throttle\s*body|握把|节气门/.test(n)) return 'controls-grips';
-  return 'mirror-body-trim';
+  return 'body-hardware';
 }
+
 
 function cleanVariantLabel(product: Product, familySlug: string): string {
   const oem = hasOEM(product) ? product.reference : '';

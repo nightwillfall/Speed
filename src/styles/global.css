@@ -273,7 +273,7 @@ a {
 }
 
 .container {
-  width: min(1260px, calc(100% - 40px));
+  width: min(1260px, calc(100% - clamp(40px, 30vw - 230px, 180px)));
   margin-inline: auto;
 }
 
@@ -331,12 +331,12 @@ a {
   justify-content: center;
   gap: 8px;
   min-height: 46px;
-  padding: 0 22px;
+  padding: 0 clamp(12px, 1.5vw, 20px);
   border-radius: 999px;
   border: 1px solid transparent;
   font-family: inherit;
-  font-size: 0.98rem;
-  font-weight: 700;
+  font-size: clamp(0.8125rem, 1.2vw, 0.9375rem);
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   transition:
@@ -572,13 +572,13 @@ button.switch-btn.lg-glass-btn:hover {
 .section-light {
   background: var(--surface-band);
   color: var(--ink-primary);
-  padding: clamp(64px, 8vw, 104px) 0;
+  padding: clamp(40px, 4.5vw, 72px) 0;
 }
 
 .section-white {
   background: var(--surface-1);
   color: var(--ink-primary);
-  padding: clamp(64px, 8vw, 104px) 0;
+  padding: clamp(40px, 4.5vw, 72px) 0;
 }
 
 .kicker {
@@ -586,28 +586,28 @@ button.switch-btn.lg-glass-btn:hover {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: clamp(0.88rem, 1vw, 0.98rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: clamp(0.8125rem, 1vw, 0.875rem);
+  font-weight: 600;
+  letter-spacing: 0.055em;
   color: var(--orange-text);
   margin: 0 0 12px;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.7vw, 2.35rem);
+  font-size: clamp(clamp(1.125rem, 5.6vw, 1.375rem), 2.3vw, 2.125rem);
   font-weight: 700;
   font-style: oblique;
-  line-height: 1.14;
-  letter-spacing: 0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
   text-wrap: balance;
   margin: 0 0 16px;
   color: var(--ink-primary);
 }
 
 .section-lead {
-  font-size: clamp(1.06rem, 1.15vw, 1.16rem);
-  line-height: 1.62;
+  font-size: clamp(1rem, 1.18vw, 1.125rem);
+  line-height: 1.68;
   max-width: 64ch;
   text-wrap: pretty;
   margin: 0;
@@ -639,7 +639,7 @@ button.switch-btn.lg-glass-btn:hover {
 .family-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: clamp(16px, 1.45vw, 22px);
 }
 
 .family-card {
@@ -680,7 +680,7 @@ button.switch-btn.lg-glass-btn:hover {
 }
 
 .family-card-body {
-  padding: 20px 22px 22px;
+  padding: 20px 20px 24px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -702,30 +702,30 @@ button.switch-btn.lg-glass-btn:hover {
   background: var(--orange-soft-bg);
   color: var(--orange-text);
   font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 .system-tag {
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--ink-muted);
 }
 
 .family-card h3 {
-  font-size: 1.32rem;
-  font-weight: 800;
+  font-size: clamp(1.125rem, 1.38vw, 1.25rem);
+  font-weight: 600;
   margin: 0 0 8px;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.022em;
   text-wrap: balance;
   color: var(--ink-primary);
 }
 
 .family-card p {
-  font-size: 0.96rem;
+  font-size: 0.9375rem;
   color: var(--ink-muted);
   margin: 0 0 16px;
-  line-height: 1.56;
+  line-height: 1.65;
   text-wrap: pretty;
 }
 
@@ -736,8 +736,8 @@ button.switch-btn.lg-glass-btn:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--ink-secondary);
 }
 
@@ -764,7 +764,7 @@ button.switch-btn.lg-glass-btn:hover {
 
 @media (max-width: 540px) {
   .container {
-    width: min(100% - 28px, 1260px);
+    width: min(100% - clamp(32px, 10.26vw, 40px), 1260px);
   }
   .family-grid {
     grid-template-columns: 1fr;

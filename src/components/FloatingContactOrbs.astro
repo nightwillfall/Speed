@@ -1,4 +1,5 @@
 ---
+import WhatsAppQr from './WhatsAppQr.astro';
 import { site } from '../config/site';
 ---
 <aside class="contact-orbs" aria-label="Quick contact channels" data-contact-orbs>
@@ -84,8 +85,11 @@ import { site } from '../config/site';
       <div class="orb-qr-grid">
         {site.whatsappNumbers.map((wa) => (
           <a class="orb-qr-item" href={`https://wa.me/${wa.raw}`} target="_blank" rel="noopener noreferrer" aria-label={`Scan WhatsApp QR ${wa.display}`}>
-            <img src={wa.qr} alt={`WhatsApp QR ${wa.label} ${wa.display}`} width="118" height="118" loading="lazy" decoding="async" />
-            <span class="orb-qr-cap">{wa.label} · {wa.display}</span>
+            <WhatsAppQr contact={wa} size={120} />
+            <span class="orb-qr-cap">
+              <strong>{wa.label}</strong>
+              <span>{wa.display}</span>
+            </span>
           </a>
         ))}
       </div>
@@ -235,7 +239,7 @@ import { site } from '../config/site';
     flex-direction: column;
     align-items: center;
     gap: 5px;
-    padding: 6px;
+    padding: 6px 0;
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.08);
     text-decoration: none;
@@ -251,22 +255,21 @@ import { site } from '../config/site';
     background: rgba(16, 185, 129, 0.16);
   }
 
-  .orb-qr-item img {
-    width: 112px;
-    height: 112px;
-    object-fit: cover;
-    border-radius: 8px;
-    background: #ffffff;
-    display: block;
-  }
-
   .orb-qr-cap {
+    display: grid;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
     font-family: var(--font-mono, monospace);
     font-size: 0.72rem;
     font-weight: 600;
     color: #cbd5e1;
     text-align: center;
     line-height: 1.2;
+  }
+
+  .orb-qr-cap strong {
+    font-size: 0.8125rem;
+    color: var(--ink-primary);
   }
 
   :global([data-theme='light']) .orb-qr-cap {

@@ -22,10 +22,10 @@ const isActive = (href: string) =>
     <a class="brand-lockup" href="/" aria-label={`${site.brandName} Home`}>
       <img
         class="brand-trademark"
-        src="/assets/brand/speed-trademark.webp"
+        src="/assets/brand/speed-trademark-full.svg"
         alt="SPEED"
-        width="167"
-        height="36"
+        width="193"
+        height="51"
         decoding="async"
       />
       <span class="brand-tag">PWC PARTS</span>
@@ -108,7 +108,7 @@ const isActive = (href: string) =>
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: clamp(10px, 1.4vw, 20px);
     padding: 10px 16px 10px 20px;
     border-radius: 34px;
     background: transparent;
@@ -184,7 +184,8 @@ const isActive = (href: string) =>
   }
 
   .brand-trademark {
-    height: 36px;
+    height: 46.5px;
+    margin-block: -5.25px;
     width: auto;
     max-width: none;
     display: block;
@@ -195,9 +196,9 @@ const isActive = (href: string) =>
 
   .brand-tag {
     font-family: var(--font-mono);
-    font-size: 0.84rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     color: rgba(255, 255, 255, 0.82);
     border-left: 1px solid rgba(255, 255, 255, 0.26);
     padding-left: 12px;
@@ -251,10 +252,10 @@ const isActive = (href: string) =>
   .desktop-nav a {
     position: relative;
     z-index: 1;
-    padding: 8px 18px;
+    padding: 8px clamp(10px, 1.2vw, 18px);
     border-radius: 22px;
-    font-size: 0.98rem;
-    font-weight: 600;
+    font-size: 0.9375rem;
+    font-weight: 500;
     color: rgba(255, 255, 255, 0.88);
     transition: background-color 160ms ease, color 180ms ease;
   }
@@ -349,7 +350,7 @@ const isActive = (href: string) =>
   .header-cta {
     min-height: 40px;
     padding: 0 18px;
-    font-size: 0.92rem;
+    font-size: 0.875rem;
   }
 
   .mobile-nav {
@@ -451,7 +452,8 @@ const isActive = (href: string) =>
       display: block;
     }
     .brand-trademark {
-      height: 30px;
+      height: 38.75px;
+      margin-block: -4.375px;
     }
   }
 

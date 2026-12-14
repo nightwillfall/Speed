@@ -58,7 +58,7 @@ const initial = variantsPayload[0];
         </div>
         <div class="fam-head-actions">
           <a class="btn btn-outline-dark" href="/products/">← Back to Parts Dial</a>
-          <a class="btn btn-outline-dark" href={site.catalogDownloadUrl} download>PDF Catalog (46p · 17.9 MB) ↓</a>
+          <a class="btn btn-outline-dark" href="/products/#grid-view">All Parts Families</a>
         </div>
       </div>
     </div>
@@ -240,7 +240,7 @@ const initial = variantsPayload[0];
 
 <style>
   .fam-hero {
-    padding: 112px 0 40px;
+    padding: clamp(104px, 8.6vw, 128px) 0 36px;
     background: var(--surface-1);
     color: var(--ink-primary);
     border-bottom: 1px solid var(--line-subtle);
@@ -252,7 +252,7 @@ const initial = variantsPayload[0];
     gap: 8px;
     font-size: 0.9rem;
     color: var(--ink-muted);
-    margin-bottom: 18px;
+    margin-bottom: 24px;
   }
 
   .breadcrumb a:hover {
@@ -270,7 +270,7 @@ const initial = variantsPayload[0];
     font-family: var(--font-display);
     font-weight: 700;
     font-style: oblique;
-    font-size: clamp(1.7rem, 3vw, 2.75rem);
+    font-size: clamp(1.625rem, 3.15vw, 2.875rem);
     line-height: 1.12;
     margin: 0 0 12px;
     color: var(--ink-primary);
@@ -280,8 +280,8 @@ const initial = variantsPayload[0];
     margin: 0;
     max-width: 64ch;
     color: var(--ink-muted);
-    font-size: 1.08rem;
-    line-height: 1.6;
+    font-size: clamp(1rem, 1.18vw, 1.125rem);
+    line-height: 1.68;
   }
 
   .fam-head-actions {
@@ -292,7 +292,7 @@ const initial = variantsPayload[0];
   }
 
   .cfg-section {
-    padding-top: 44px;
+    padding-top: 36px;
   }
 
   .cfg-shell {
@@ -472,8 +472,8 @@ const initial = variantsPayload[0];
   }
 
   .selector-head h2 {
-    font-size: 1.42rem;
-    font-weight: 800;
+    font-size: 1.3125rem;
+    font-weight: 600;
     margin: 0 0 6px;
     color: var(--ink-primary);
   }
@@ -492,7 +492,7 @@ const initial = variantsPayload[0];
     border: 1px solid var(--line-strong);
     background: var(--surface-input);
     font: inherit;
-    font-size: 0.96rem;
+    font-size: 1rem;
     color: var(--ink-primary);
   }
 
@@ -649,7 +649,7 @@ const initial = variantsPayload[0];
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 20px;
+    gap: clamp(8px, 2.5vw, 20px);
     margin-bottom: 28px;
   }
 

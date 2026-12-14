@@ -66,9 +66,9 @@ test('products.generated.json has valid visible products, unique slugs, and vali
   const products = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src/data/products.generated.json'), 'utf8')
   );
-  assert.ok(Array.isArray(products) && products.length > 100, 'Expected >100 products');
+  assert.ok(Array.isArray(products) && products.length > 100, 'Expected >100 records (incl. 301 stubs)');
   const visible = products.filter(isVisibleProduct);
-  assert.ok(visible.length >= 130, `Expected >=130 visible products, got ${visible.length}`);
+  assert.ok(visible.length >= 120, `Expected >=120 visible products, got ${visible.length}`);
 
   const slugs = new Set();
   for (const p of visible) {
@@ -85,7 +85,52 @@ test('products.generated.json has valid visible products, unique slugs, and vali
       assert.ok(fs.existsSync(fp), `Missing product image on disk: ${p.image}`);
     }
   }
+
+  // 同一产品的多个 OEM 必须并到一张卡：任何产品的别名不得再是另一张可见卡片的主号
+  const aliasOwner = new Map();
+  for (const p of visible) {
+    for (const alias of [...(p.referenceNumbers || []), ...(p.legacyReferences || [])]) {
+      const key = normalizeSearch(alias);
+      if (key.length >= 6) aliasOwner.set(key, p.slug);
+    }
+  }
+  for (const p of visible) {
+    const key = normalizeSearch(p.reference);
+    const owner = aliasOwner.get(key);
+    if (key.length >= 6 && owner && owner !== p.slug) {
+      assert.fail(`OEM ${p.reference} is an alias of ${owner} but is also its own card (${p.slug}) — same product split across cards`);
+    }
+  }
 });
+
+test('known same-product OEM groups stay merged on a single card', () => {
+  const products = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'src/data/products.generated.json'), 'utf8')
+  );
+  const visible = products.filter(isVisibleProduct);
+  const byRef = (ref) => visible.find((p) => p.reference === ref);
+
+  const whiteRing = byRef('277001741');
+  assert.ok(whiteRing, 'White composite wear ring card missing');
+  assert.ok(
+    (whiteRing.referenceNumbers || []).includes('277002318'),
+    '277002318 must be an alias of the 277001741 white wear ring'
+  );
+
+  const mount = byRef('67X-44517-10-00');
+  assert.ok(mount, 'Yamaha engine mount card missing');
+  for (const rev of ['67X-44517-10-5B', '67X-44517-10-8P', '67X-44517-10-94']) {
+    assert.ok((mount.referenceNumbers || []).includes(rev), `${rev} must merge into the 67X-44517-10 mount card`);
+  }
+
+  // 叶轮与叶轮轴必须是两条独立产品
+  const impeller = byRef('6S5-R1321-04-00');
+  const shaft = byRef('267000388');
+  assert.ok(impeller, 'Impeller card missing');
+  assert.ok(shaft, 'Impeller shaft card missing');
+  assert.notEqual(impeller.slug, shaft.slug, 'Impeller and impeller shaft must not be the same record');
+});
+
 
 test('image-manifest.json racing/hero/video assets all exist in public/', () => {
   const manifest = JSON.parse(

@@ -164,10 +164,12 @@ const telemetryTabs = [
               <div class="frost-pills">
                 <a href="/products/family/drive-shaft/">Drive Shafts ({driveShaftCount})</a>
                 <a href="/products/family/wear-ring/">Wear Rings ({wearRingCount})</a>
-                <a href="/products/family/carbon-ring-kit/">Carbon Kits</a>
+                <a href="/products/family/carbon-ring-seals/">Carbon Kits</a>
                 <a href="/products/family/gear-unit-assy/">Gear Units</a>
                 <a href="/products/family/ibr-system/">IBR Controls</a>
-                <a href="/products/family/impeller-propeller/">Impellers</a>
+                <a href="/products/family/impeller/">Impellers</a>
+                <a href="/products/family/impeller-shaft/">Impeller Shafts</a>
+                <a href="/products/family/impeller-housing/">Impeller Housings</a>
               </div>
               <p class="bento-market-note">Export Markets: {companyProfile.markets.join(' · ')}</p>
             </div>
@@ -291,7 +293,7 @@ const telemetryTabs = [
     font-family: var(--font-display);
     font-weight: 700;
     font-style: oblique;
-    font-size: clamp(1.8rem, 3.3vw, 3.1rem);
+    font-size: clamp(clamp(1.4375rem, 6.7vw, 1.625rem), 3.1vw, 2.875rem);
     line-height: 1.12;
     margin: 0 0 18px;
   }
@@ -299,8 +301,8 @@ const telemetryTabs = [
   .about-lead {
     max-width: 60ch;
     color: #e6effa;
-    font-size: 1.14rem;
-    line-height: 1.62;
+    font-size: clamp(1rem, 1.18vw, 1.125rem);
+    line-height: 1.68;
     margin: 0 0 28px;
   }
 

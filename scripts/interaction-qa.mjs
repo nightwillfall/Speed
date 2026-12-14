@@ -176,7 +176,7 @@ async function main() {
     check('Act 3 all 13 orbiting racing thumbnails loaded', homeInit.ringCount === 13 && homeInit.loadedRing === 13, `${homeInit.loadedRing}/${homeInit.ringCount}`);
     check('Dual emails (163 + QQ) and dual WhatsApp QR codes present', homeInit.dualEmails && homeInit.dualQrsLoaded);
 
-    // Act 2 Alibaba-style 5-part circular slider & synced racing backdrop audit at 1440 & 1280
+    // Act 2 six-product circular slider & synced racing backdrop audit at 1440 & 1280
     for (const [vw, vh] of [[1440, 900], [1280, 720]]) {
       await cdp.send('Emulation.setDeviceMetricsOverride', { width: vw, height: vh, deviceScaleFactor: 1, mobile: false });
       await cdp.evalJs(`window.scrollTo({ top: document.querySelector('.stage-track').offsetHeight - window.innerHeight, behavior: 'instant' })`);
@@ -197,6 +197,8 @@ async function main() {
         const speedOpacity = Number(getComputedStyle(document.querySelector('[data-speed]')).opacity);
         return {
           slideCount: slides.length,
+          positions: slides.map(el => el.dataset.pos).filter(pos => !pos.startsWith('enter-')).sort().join(','),
+          images: slides.map(el => el.querySelector('img').getAttribute('src').split('/').pop()),
           bgCount: bgImgs.length,
           beforeIdx,
           activeSlideIdx,
@@ -208,7 +210,10 @@ async function main() {
           hiddenHeader: document.querySelector('[data-site-header]').classList.contains('is-hidden'),
         };
       })()`);
-      check(`Act 2 (${vw}x${vh}) 5-part interlocking circular slider + synced backdrop + symmetric + Speed visible`, act2Qa.slideCount === 5 && act2Qa.bgCount === 5 && act2Qa.synced && act2Qa.symmetric && act2Qa.overlapRatio >= 0.4 && act2Qa.speedVisible && !act2Qa.overflowX, JSON.stringify(act2Qa));
+      check(`Act 2 (${vw}x${vh}) six products in five visible discs + synced backdrop + symmetric + Speed visible`, act2Qa.slideCount === 6 && act2Qa.bgCount === 6 &&
+        act2Qa.positions === '-1,-2,0,1,2' && act2Qa.images.includes('slide-yellow-wear-ring.webp') &&
+        act2Qa.images.includes('slide-impeller-housing.webp') && !act2Qa.images.includes('slide-01-ibr.webp') &&
+        act2Qa.synced && act2Qa.symmetric && act2Qa.overlapRatio >= 0.4 && act2Qa.speedVisible && !act2Qa.overflowX, JSON.stringify(act2Qa));
       if (vw === 1440) {
         check('Header auto-hides on scroll down', act2Qa.hiddenHeader);
         const idxAtStart = await cdp.evalJs(`[...document.querySelectorAll('[data-orb-slide]')].findIndex((el) => el.dataset.pos === '0')`);
@@ -314,7 +319,32 @@ async function main() {
         overflowX: document.documentElement.scrollWidth > window.innerWidth,
       };
     })()`);
-    check('Drive Shaft configurator swaps OEM spec & keeps Liquid Glass', famQa.count >= 20 && famQa.swapped && famQa.copyFx && !famQa.overflowX, JSON.stringify(famQa));
+    check('Drive Shaft configurator swaps OEM spec & keeps Liquid Glass', famQa.count >= 17 && famQa.swapped && famQa.copyFx && !famQa.overflowX, JSON.stringify(famQa));
+
+    // 3b. 叶轮 / 叶轮轴 必须是两个独立分类（硬性要求）
+    const familyVariantText = `[...document.querySelectorAll('[data-var-btn]')].map((b) => b.textContent.trim()).join(' | ')`;
+    await cdp.send('Page.navigate', { url: `${baseUrl}/products/family/impeller/` });
+    await sleep(800);
+    const impellerQa = await cdp.evalJs(`({ title: (document.querySelector('h1')?.textContent || '').trim(), oems: ${familyVariantText} })`);
+    await cdp.send('Page.navigate', { url: `${baseUrl}/products/family/impeller-shaft/` });
+    await sleep(800);
+    const shaftQa = await cdp.evalJs(`({ title: (document.querySelector('h1')?.textContent || '').trim(), oems: ${familyVariantText} })`);
+    check(
+      'Impeller and Impeller Shaft are separate families with distinct products',
+      Boolean(impellerQa.title) && Boolean(shaftQa.title) && impellerQa.title !== shaftQa.title &&
+        shaftQa.oems.includes('267000388') && !impellerQa.oems.includes('267000388'),
+      `impeller="${impellerQa.title}" [${impellerQa.oems}] shaft="${shaftQa.title}" [${shaftQa.oems}]`
+    );
+
+    // 3c. 同款多 OEM 合并后的卡片不能重新分裂（277001741 / 277002318）
+    await cdp.send('Page.navigate', { url: `${baseUrl}/products/family/wear-ring/` });
+    await sleep(700);
+    const ringQa = await cdp.evalJs(`({ cards: document.querySelectorAll('[data-var-btn]').length, body: document.body.innerText })`);
+    check(
+      'Wear ring family keeps 277001741 + 277002318 on one card',
+      ringQa.body.includes('277001741') && ringQa.body.includes('277002318') && ringQa.cards >= 6,
+      JSON.stringify({ cards: ringQa.cards })
+    );
 
     // 4. Multi-Viewport Overflow Sweep (1440, 768, 390) across key routes
     for (const [vw, vh, mob] of [[768, 1024, false], [390, 844, true]]) {

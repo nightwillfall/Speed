@@ -300,7 +300,7 @@ function buildPartModel(slug: string): { group: THREE.Group; materials: THREE.Me
 
     pivot.rotation.set(0.62, 0.2, 0.32);
     g.add(pivot);
-  } else if (slug === 'impeller-propeller') {
+  } else if (slug === 'impeller') {
     // 3-Blade Swept Stainless Hydro Impeller
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.52, 24), steel);
     hub.rotation.x = Math.PI / 2;
@@ -333,7 +333,7 @@ function buildPartModel(slug: string): { group: THREE.Group; materials: THREE.Me
       holder.add(blade);
       g.add(holder);
     }
-  } else if (slug === 'carbon-ring-kit') {
+  } else if (slug === 'carbon-ring-seals') {
     // Coaxial Carbon Seal Ring + Accordion Rubber Bellows Boot + Stainless Collar
     const pivot = new THREE.Group();
     const bellowPts: THREE.Vector2[] = [];
@@ -403,7 +403,7 @@ function buildPartModel(slug: string): { group: THREE.Group; materials: THREE.Me
     const centerRing = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.026, 10, 24), orange);
     centerRing.position.z = 0.09;
     g.add(centerRing);
-  } else if (slug === 'spark-plugs-ignition') {
+  } else if (slug === 'ignition-electrical') {
     // Recognizable Ribbed Ceramic Spark Plug
     const ceramicPts = [
       new THREE.Vector2(0.06, 0.56),

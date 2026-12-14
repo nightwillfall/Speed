@@ -1,0 +1,51 @@
+---
+import type { site } from '../config/site';
+
+interface Props {
+  contact: (typeof site.whatsappNumbers)[number];
+  size: number;
+}
+
+const { contact, size } = Astro.props;
+const { src, width, x, y, side } = contact.qr;
+---
+<span class="qr-tile" class:list={{ compact: size <= 120 }} style={{ width: size + 'px' }}>
+  <span class="qr-window">
+    <img
+      src={src}
+      alt={`WhatsApp QR ${contact.label} (${contact.display})`}
+      style={{ width: width / side * 100 + '%', left: -x / side * 100 + '%', top: -y / side * 100 + '%' }}
+      loading="lazy"
+      decoding="async"
+    />
+  </span>
+</span>
+
+<style>
+  .qr-tile {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  /* Each source window includes half a module of white on each side.
+     Add the remaining 3.5 modules of the quiet zone around the 29-module code. */
+  .qr-window {
+    position: absolute;
+    inset: calc(100% * 3.5 / 37);
+    overflow: hidden;
+  }
+
+  .qr-window img {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+
+  @media (max-resolution: 1.25dppx) {
+    .compact img { image-rendering: pixelated; }
+  }
+</style>

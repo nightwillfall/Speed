@@ -4,13 +4,12 @@ export const site = {
   tagline: 'Precision Jet Ski & PWC Parts Manufacturer',
   domain: import.meta.env.SITE_URL || 'https://speed-pwc-parts.pages.dev',
   alibabaStoreUrl: 'https://yhspeed.en.alibaba.com/',
-  catalogUrl: '/catalog/',
-  catalogDownloadUrl: '/downloads/speed-product-catalog.pdf',
   email: 'shlqjx168@163.com',
   emails: ['shlqjx168@163.com', '2959492835@qq.com'],
+  // QR source width and square scan window (x, y, side) in original pixels.
   whatsappNumbers: [
-    { label: 'Sonya', display: '+86 15000364165', raw: '8615000364165', qr: '/assets/contact/wa-qr-1.webp' },
-    { label: 'Speed Tech', display: '+86 15267270123', raw: '8615267270123', qr: '/assets/contact/wa-qr-2.webp' },
+    { label: 'Sonya', display: '+86 15000364165', raw: '8615000364165', qr: { src: '/assets/contact/wa-qr-1.webp', width: 520, x: 150, y: 84, side: 219 } },
+    { label: 'Speed Tech', display: '+86 15267270123', raw: '8615267270123', qr: { src: '/assets/contact/wa-qr-2.webp', width: 459, x: 111, y: 207, side: 240 } },
   ],
   location: 'Yuhuan, Zhejiang, China',
 } as const;

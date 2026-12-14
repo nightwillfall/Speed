@@ -1,4 +1,5 @@
 ---
+import WhatsAppQr from '../components/WhatsAppQr.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
 ---
@@ -25,7 +26,7 @@ import { site } from '../config/site';
       <div class="contact-qr-grid">
         {site.whatsappNumbers.map((wa) => (
           <a class="contact-qr-card" href={`https://wa.me/${wa.raw}`} target="_blank" rel="noopener noreferrer">
-            <img src={wa.qr} alt={`WhatsApp QR ${wa.label} (${wa.display})`} width="220" height="220" loading="lazy" decoding="async" />
+            <WhatsAppQr contact={wa} size={185} />
             <span class="mono">{wa.label} · {wa.display}</span>
           </a>
         ))}
@@ -37,7 +38,7 @@ import { site } from '../config/site';
 
 <style>
   .util-page {
-    padding: 140px 0 96px;
+    padding: clamp(104px, 8.6vw, 128px) 0 clamp(48px, 5vw, 80px);
     background: var(--surface-band);
     min-height: 70vh;
     display: grid;
@@ -45,7 +46,7 @@ import { site } from '../config/site';
   }
   .util-card {
     max-width: 740px;
-    padding: 40px;
+    padding: clamp(16px, 3vw, 40px);
     border-radius: 26px;
     background: var(--surface-card);
     border: 1px solid var(--line-subtle);
@@ -55,7 +56,7 @@ import { site } from '../config/site';
     font-family: var(--font-display);
     font-weight: 700;
     font-style: oblique;
-    font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+    font-size: clamp(1.375rem, 2.4vw, 2rem);
     line-height: 1.14;
     margin: 0 0 16px;
   }
@@ -64,11 +65,11 @@ import { site } from '../config/site';
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 20px;
+    padding: clamp(10px, 3vw, 20px);
     border-radius: 14px;
     background: var(--surface-card-soft);
     border: 1px solid var(--line-subtle);
-    font-size: 0.96rem;
+    font-size: clamp(0.8125rem, 3.6vw, 0.96rem);
     margin-bottom: 24px;
   }
   .contact-list a { color: var(--orange-text); text-decoration: underline; }
@@ -94,14 +95,6 @@ import { site } from '../config/site';
   .contact-qr-card:hover {
     border-color: var(--orange);
     transform: translateY(-2px);
-  }
-  .contact-qr-card img {
-    width: 190px;
-    height: 190px;
-    object-fit: cover;
-    border-radius: 12px;
-    background: #ffffff;
-    display: block;
   }
   .contact-qr-card span {
     font-size: 0.88rem;

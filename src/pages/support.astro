@@ -50,7 +50,7 @@ import { site } from '../config/site';
 
 <style>
   .sup-hero {
-    padding: 120px 0 48px;
+    padding: clamp(104px, 8.6vw, 128px) 0 clamp(32px, 3vw, 44px);
     background: var(--surface-1);
     color: var(--ink-primary);
     border-bottom: 1px solid var(--line-subtle);
@@ -59,7 +59,7 @@ import { site } from '../config/site';
     font-family: var(--font-display);
     font-weight: 700;
     font-style: oblique;
-    font-size: clamp(1.7rem, 3vw, 2.75rem);
+    font-size: clamp(1.5rem, 2.8vw, 2.625rem);
     line-height: 1.12;
     margin: 0 0 14px;
     color: var(--ink-primary);
@@ -74,13 +74,13 @@ import { site } from '../config/site';
     color: var(--ink-primary);
     border: 1px solid var(--line-subtle);
     border-radius: 22px;
-    padding: 28px;
+    padding: clamp(16px, 2vw, 28px);
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
   .sup-step { color: var(--orange-text); font-size: 0.88rem; font-weight: 700; }
-  .sup-card h2 { margin: 0; font-size: 1.44rem; color: var(--ink-primary); }
+  .sup-card h2 { margin: 0; font-size: clamp(1.125rem, 1.45vw, 1.3125rem); color: var(--ink-primary); }
   .sup-card p { margin: 0 0 10px; color: var(--ink-muted); font-size: 1rem; line-height: 1.65; }
   .sup-card p a { color: var(--orange-text); font-weight: 700; text-decoration: underline; }
   .sup-card .btn { margin-top: auto; align-self: flex-start; }

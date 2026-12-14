@@ -31,6 +31,18 @@ const totalSpecs = families.reduce((sum, f) => sum + f.variants.filter((v) => v.
   <section class="section-light">
     <div class="container">
       <h2 class="sr-only">{brand} Compatible Product Families</h2>
+      {families.length === 0 && (
+        <div class="brand-empty">
+          <p>
+            Our current catalog does not list a {brand} part yet. Send us the OEM number from your {brand}
+            machine and our engineering desk will confirm sourcing, MOQ and lead time.
+          </p>
+          <div class="brand-empty-actions">
+            <a class="btn btn-primary" href="/products/">Browse All Parts Families</a>
+            <a class="btn btn-outline-dark" href="/support/">OEM Support</a>
+          </div>
+        </div>
+      )}
       <div class="family-grid">
         {families.map((fam) => {
           const brandSpecs = fam.variants.filter((v) => v.brand === brand).length;
@@ -60,8 +72,18 @@ const totalSpecs = families.reduce((sum, f) => sum + f.variants.filter((v) => v.
 </BaseLayout>
 
 <style>
+  .brand-empty {
+    max-width: 62ch;
+    padding: clamp(18px, 2.4vw, 28px);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-md);
+    background: var(--surface-card);
+    color: var(--ink-muted);
+  }
+  .brand-empty p { margin: 0 0 18px; line-height: 1.62; }
+  .brand-empty-actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .brand-hero {
-    padding: 120px 0 48px;
+    padding: clamp(104px, 8.6vw, 128px) 0 clamp(32px, 3vw, 44px);
     background: var(--surface-1);
     color: var(--ink-primary);
     border-bottom: 1px solid var(--line-subtle);
@@ -70,7 +92,7 @@ const totalSpecs = families.reduce((sum, f) => sum + f.variants.filter((v) => v.
     font-family: var(--font-display);
     font-weight: 700;
     font-style: oblique;
-    font-size: clamp(1.7rem, 3vw, 2.75rem);
+    font-size: clamp(1.5rem, 2.8vw, 2.625rem);
     line-height: 1.12;
     margin: 0 0 14px;
     color: var(--ink-primary);
