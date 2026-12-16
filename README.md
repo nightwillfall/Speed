@@ -8,9 +8,10 @@ Static B2B catalog and brand showcase for **Yuhuan Speed Technology Co., Ltd.** 
   - **Act 2**: Depth-layered anatomy map (`Parts > Rider > Speed > Ocean`) with 7 floating part pods, collision-free leader lines, hover orange expansion (`Specs · Select Size →`), and direct links to each family configurator.
   - **Act 3**: Brightened sunset POV video backdrop with 13 smoothly orbiting WebP racing thumbnails (`480×318` optimized).
   - **Responsive reading flow**: At 960px and below, the hero and anatomy follow normal page scrolling over a shared full-screen background. Seven part links form a readable two-column layout (one column in narrow containers) with visible spec counts, followed by factory information and the full-catalog CTA. Desktop retains the pinned anatomy map and leader lines. Phone contact actions share one bottom row with panels positioned above them.
-- **Interactive Products Dial & 16-Family Catalog**:
+- **Interactive Products Dial & 20-Family Catalog**:
   - Continuous 2-second auto-looping precision parts dial (pauses on hover/focus/drawer) with slide-out Quick Spec Drawer and 1-click OEM copy.
-  - Full-catalog search (including legacy OEM code mapping `1761 / 1923 → 271002072`), brand/system filters, and interactive size/OEM configurators across **191 static pages**.
+  - Full-catalog search (including legacy OEM code mapping `1761 / 1923 → 271002072`), brand/system filters, and interactive size/OEM configurators across **95 products in 20 families** and **178 static pages**.
+  - Product photos come from the official `产品图片 整理版 20261216` set (multi-angle studio shots, `public/assets/products/`); all products are linked to every OEM number that cross-references them.
 - **Light-First Dual Theme & Liquid Glass UI**:
   - Defaults to Light Mode with instant Dark Mode toggle persisted in `localStorage` (`speed-theme`).
   - Apple Liquid Glass floating navbar with spring-sliding active capsule (`Home / Products / About / Support`), auto-hide on scroll down, and translucent brand-orange Liquid Glass buttons with diagonal specular sweep and unclipped outer glow.

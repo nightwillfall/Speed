@@ -8,3 +8,7 @@ Thumbs.db
 
 # 图册 PDF 大文件（64MB，站点不托管，不上传仓库）
 /*.pdf
+
+# 产品图片整理版原图归档（官网用的是压缩后的 public/assets/products/*.webp，原图不上传仓库）
+/产品图片 整理版*/
+/*.7z

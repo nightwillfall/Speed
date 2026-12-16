@@ -68,7 +68,7 @@ test('products.generated.json has valid visible products, unique slugs, and vali
   );
   assert.ok(Array.isArray(products) && products.length > 100, 'Expected >100 records (incl. 301 stubs)');
   const visible = products.filter(isVisibleProduct);
-  assert.ok(visible.length >= 80, `Expected >=80 visible products, got ${visible.length}`);
+  assert.ok(visible.length >= 90, `Expected >=90 visible products, got ${visible.length}`);
 
   const slugs = new Set();
   for (const p of visible) {
@@ -83,6 +83,11 @@ test('products.generated.json has valid visible products, unique slugs, and vali
     if (p.image && p.image.startsWith('/')) {
       const fp = path.join(ROOT, 'public', p.image);
       assert.ok(fs.existsSync(fp), `Missing product image on disk: ${p.image}`);
+    }
+    for (const img of p.images || []) {
+      if (typeof img === 'string' && img.startsWith('/')) {
+        assert.ok(fs.existsSync(path.join(ROOT, 'public', img)), `Missing product image on disk: ${img} (${p.slug})`);
+      }
     }
   }
 
@@ -129,6 +134,26 @@ test('known same-product OEM groups stay merged on a single card', () => {
   assert.ok(impeller, 'Impeller card missing');
   assert.ok(shaft, 'Impeller shaft card missing');
   assert.notEqual(impeller.slug, shaft.slug, 'Impeller and impeller shaft must not be the same record');
+
+  // 归档补充的别名
+  const blue = byRef('267000419');
+  for (const a of ['267000021', '267000104', '271001236']) {
+    assert.ok((blue.referenceNumbers || []).includes(a), `${a} alias missing on the 267000419 blue wear ring`);
+  }
+  const throttle = byRef('6ET-13750-01');
+  for (const a of ['6ET-13750-00', '6S5-13750-00', '6S5-13750-10']) {
+    assert.ok((throttle.referenceNumbers || []).includes(a), `${a} alias missing on the throttle body`);
+  }
+  const shaft2212 = byRef('271002212');
+  assert.ok((shaft2212.referenceNumbers || []).includes('271002142'), '271002142 alias missing on drive shaft 271002212');
+
+  // 由产品图片整理版补充上架的 14 个产品
+  for (const ref of [
+    '271002113', '296000455', '295100889', '295100747', '292002113', '295100858', '277002052',
+    '295100494', '291004813', '250000709', '250000625', '269502271', '264000145', '291005083',
+  ]) {
+    assert.ok(byRef(ref), `archive product ${ref} is missing`);
+  }
 });
 
 

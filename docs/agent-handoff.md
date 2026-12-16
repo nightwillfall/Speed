@@ -1,5 +1,16 @@
 # Agent Handoff — Speed PWC 产品分类与去重（2026-12-16 最终：仅图册产品）
 
+## 2026-12-16 晚更新 — 官方产品图（整理版 20261216）+ 补上 14 个产品（最新口径，覆盖下方旧口径）
+
+- 用户把归档 `产品图片 整理版 20261216`（75 个含图文件夹 / 279 张图）放进 A 仓库根目录；核对报告见 `docs/folder-image-audit-2026-12-16.md`。**原图归档和 7z 不提交**（已写进 `.gitignore`）。
+- **产品图全部换成归档里的官方图**：95 个产品 / 305 张（`public/assets/products/<key>-NN.webp`，webp q90，长边 ≤1500，共约 13 MB）；首图为官方产品卡/尺寸图，后面是多角度实拍图。旧 `/assets/catalog/*`（图册 300dpi 抠图）与 `/assets/alibaba/*` 旧图不再被产品引用（文件保留，便于回退）。
+- **补齐 14 个产品（用户确认全部上架）**：Drive Shaft Plug 271002113；Spark Plug KR9EI-8G 296000455；Cover Trailering Kit 295100889；Boarding Ladder 295100747/295100869；Ladder Attachment 292002113；LinQ Locking Anchor Kit 295100858；Stop/Start Switch 277002052/277002327；Reboarding Step 295100494/295100642；M6 Nut Housing 291004813/291006093；Plastite Torx Screw 250000709/250001007；Torx Screw M6×50 250000625/250000708/250001184/250000827；Shock Absorber Assembly 269502271/269502426；Air Shock Absorber Assy 264000145；Rear Corner Bumper 291005083/291005084。`provenance.source = 'folder-archive'`。
+- **补别名**：蓝色耐磨环 267000419 + 267000021/267000104/271001236；节气门 6ET-13750-01 + 6ET-13750-00/6S5-13750-00/6S5-13750-10；传动轴 271002212 + 271002142。别名会显示在 OEM 后缀并参与搜索。
+- **分类**：新增 `Stop/Start Switch` → `ignition-electrical` 规则；Drive Shaft Plug → `drive-shaft`；其余 11 个配件 → `body-hardware`。20 个 family 不变。
+- **数量**：JSON 记录 148（95 可见 + 53 跳转桩）；可见产品 **95**；family 卡片数：drive-shaft 18、ignition-electrical 5、body-hardware 23，其余同下方；构建 A 178 页 / B 177 页。
+- 分类封面 `preferredCover` 改为官方图首图；B 版 `.studio img` 改 `object-fit: contain`（官方卡面含标题/尺寸，主图不能裁）。
+- 门禁：A/B `npm run verify` 全绿；`test-logic` 阈值改为 ≥90，新增 14 个新品 + 3 组别名回归断言。
+
 ## 项目
 - 目录：`D:\speed-pwc-web`（A 版，`main` 分支，正式站点）
 - B 版：`D:\speed-pwc-web-v2`（`redesign-v2` 分支，新设计，与 A 的产品内容保持同步）
