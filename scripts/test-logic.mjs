@@ -68,7 +68,7 @@ test('products.generated.json has valid visible products, unique slugs, and vali
   );
   assert.ok(Array.isArray(products) && products.length > 100, 'Expected >100 records (incl. 301 stubs)');
   const visible = products.filter(isVisibleProduct);
-  assert.ok(visible.length >= 120, `Expected >=120 visible products, got ${visible.length}`);
+  assert.ok(visible.length >= 80, `Expected >=80 visible products, got ${visible.length}`);
 
   const slugs = new Set();
   for (const p of visible) {

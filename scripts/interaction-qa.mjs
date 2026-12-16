@@ -117,7 +117,7 @@ try {
       await go('/products/?q=6et1780010');
       assert.match(await p.locator('.result a').first().getAttribute('href'), /6ET-17800-10$/);
       const rows = await p.locator('[data-items]').evaluate((el) => JSON.parse(el.dataset.items));
-      for (const r of [rows.find((x) => !x.ref), rows.find((x) => x.ref === '271002194')]) {
+      for (const r of [rows.find((x) => !x.ref), rows.find((x) => x.ref === '267000388')]) {
         assert(r);
         await go('/products/family/' + r.slug + '/?id=' + encodeURIComponent(r.id));
         assert(!(await p.isDisabled('#copy')));
