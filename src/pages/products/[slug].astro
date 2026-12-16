@@ -101,11 +101,6 @@ const pageTitle = productHasOem ? `${product.name} ${product.reference} | Speed 
         {productHasOem && (
           <p class="sku-oem mono">OEM <strong>{product.reference}{product.referenceSuffix || ''}</strong></p>
         )}
-        {product.legacyReferences?.length && (
-          <p class="sku-notice">
-            Current OEM: <strong>{product.reference}</strong>. Previous numbers: {product.legacyReferences.join(', ')}.
-          </p>
-        )}
         {product.catalogReferences?.length && (
           <p class="sku-meta mono">Catalog codes: {product.catalogReferences.join(' / ')}</p>
         )}

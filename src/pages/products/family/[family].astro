@@ -127,8 +127,6 @@ const initial = variantsPayload[0];
               </strong>
             </div>
           </div>
-
-          <p class="legacy-note" data-legacy-note hidden></p>
         </div>
 
         <!-- Right: Interactive Size & OEM Variant Matrix -->
@@ -172,7 +170,6 @@ const initial = variantsPayload[0];
                 </div>
                 <div class="var-card-brand">
                   <span>{v.brand}</span>
-                  {v.legacyReferences.length > 0 && <span class="mono">Prev: {v.legacyReferences.join('/')}</span>}
                 </div>
               </button>
             ))}
@@ -455,16 +452,6 @@ const initial = variantsPayload[0];
     font-size: 1.04rem;
     color: var(--ink-primary);
     overflow-wrap: anywhere;
-  }
-
-  .legacy-note {
-    margin: 14px 0 0;
-    padding: 12px 15px;
-    border-radius: 12px;
-    background: var(--orange-soft-bg);
-    border: 1px solid var(--orange-soft-border);
-    font-size: 0.94rem;
-    color: var(--ink-primary);
   }
 
   .selector-head {
@@ -753,7 +740,6 @@ const initial = variantsPayload[0];
     const brandBar = shell.querySelector<HTMLElement>('[data-stage-brand]');
     const oemTag = shell.querySelector<HTMLElement>('[data-stage-oem]');
     const noteEl = shell.querySelector<HTMLElement>('[data-stage-note]');
-    const legacyEl = shell.querySelector<HTMLElement>('[data-legacy-note]');
     const specOemLabel = shell.querySelector<HTMLElement>('[data-spec-oem-label]');
     const specOem = shell.querySelector<HTMLElement>('[data-spec-oem]');
     const specBrand = shell.querySelector<HTMLElement>('[data-spec-brand]');
@@ -839,18 +825,6 @@ const initial = variantsPayload[0];
       if (noteEl) {
         noteEl.hidden = !v.catalogImageNote;
         noteEl.textContent = v.catalogImageNote;
-      }
-
-      if (legacyEl) {
-        if (v.legacyReferences.length) {
-          legacyEl.hidden = false;
-          legacyEl.textContent = `Current OEM: ${v.rawOem || v.oem}. Previous OEM numbers: ${v.legacyReferences.join(', ')} (same component).`;
-        } else if (v.catalogReferences.length > 1) {
-          legacyEl.hidden = false;
-          legacyEl.textContent = `Catalog grouped OEM codes: ${v.catalogReferences.join(' / ')}. Confirm exact fitment with supplier.`;
-        } else {
-          legacyEl.hidden = true;
-        }
       }
 
       const setBtnLabel = (el: HTMLElement | null, text: string) => {

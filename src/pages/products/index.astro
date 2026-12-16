@@ -68,10 +68,6 @@ const oemIndex = families.flatMap((fam) =>
         </select>
       </div>
 
-      <p id="legacy-banner" class="legacy-banner" hidden>
-        Legacy OEM match: <strong>1761 / 1923</strong> map to current Drive Shaft OEM <strong>271002072 (457 mm · 18T/18T)</strong>.
-      </p>
-
       <!-- Instant exact-OEM jump pills when searching -->
       <div id="oem-hits" class="oem-hits" hidden></div>
     </search>
@@ -217,16 +213,6 @@ const oemIndex = families.flatMap((fam) =>
     color: var(--ink-muted);
   }
 
-  .legacy-banner {
-    margin: 12px 0 0;
-    padding: 13px 16px;
-    border-radius: 12px;
-    background: var(--orange-soft-bg);
-    border: 1px solid var(--orange-soft-border);
-    color: var(--ink-primary);
-    font-size: 0.96rem;
-  }
-
   .oem-hits {
     display: flex;
     flex-wrap: wrap;
@@ -309,7 +295,6 @@ const oemIndex = families.flatMap((fam) =>
   const searchInput = document.querySelector<HTMLInputElement>('#family-search');
   const brandSelect = document.querySelector<HTMLSelectElement>('#brand-filter');
   const systemSelect = document.querySelector<HTMLSelectElement>('#system-filter');
-  const legacyBanner = document.querySelector<HTMLElement>('#legacy-banner');
   const oemHits = document.querySelector<HTMLElement>('#oem-hits');
   const cards = [...document.querySelectorAll<HTMLElement>('[data-family-card]')];
   const gridCount = document.querySelector<HTMLElement>('#grid-count');
@@ -352,8 +337,6 @@ const oemIndex = families.flatMap((fam) =>
     const bVal = brandSelect?.value || '';
     const sVal = systemSelect?.value || '';
     const hasActiveFilter = Boolean(term || bVal || sVal);
-
-    if (legacyBanner) legacyBanner.hidden = !legacy;
 
     let visible = 0;
     cards.forEach((card) => {
