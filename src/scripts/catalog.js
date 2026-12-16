@@ -66,7 +66,7 @@ function render(useDial = false) {
     el('.sub').textContent = r.brand + ' / ' + r.system;
     el('h3').textContent = r.name;
     el('p').textContent = r.ref ? 'OEM ' + r.ref : r.label;
-    el('.past').textContent = r.old.length ? 'Previous OEMs  ' + r.old.join(', ') : r.ref ? r.label : '';
+    el('.past').textContent = r.ref ? r.label : '';
     if (r.spec?.overallLength)
       for (const [label, value] of [
         ['Overall length', r.spec.overallLength],
@@ -82,13 +82,6 @@ function render(useDial = false) {
     el('a').href =
       '/products/family/' + r.slug + '/?' + new URLSearchParams(r.ref ? { oem: r.ref } : { id: r.id });
     $('#matches').append(node);
-  }
-  if (legacy && matches.length) {
-    const tip = document.createElement('p');
-    tip.className = 'refhelp';
-    tip.textContent =
-      'Previous reference ' + t + ' maps to current OEM 271002072. Use this number when requesting a quote.';
-    $('#matches').append(tip);
   }
 }
 for (const c of [q, brand, system]) c.oninput = () => render();

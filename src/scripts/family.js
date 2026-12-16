@@ -93,11 +93,7 @@ function set(v, notice = 'Choose an option') {
   copy.textContent = v && !v.hasOem ? 'Copy part name' : 'Copy';
   link.hidden = !v;
   link.removeAttribute('href');
-  $('.legacy').textContent = !v
-    ? notice
-    : v.legacyReferences.length
-      ? 'Previous OEMs   ' + v.legacyReferences.join(', ')
-      : '';
+  $('.legacy').textContent = !v ? notice : '';
   $('dl').replaceChildren();
   $('.specinfo').dataset.current = '';
   if (!v) return;
