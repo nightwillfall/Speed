@@ -142,7 +142,7 @@ async function main() {
 
     const homeInit = await cdp.evalJs(`(async () => {
       await document.fonts.ready;
-      const h1 = document.querySelector('.kinetic-title');
+      const h1 = document.querySelector('h1');
       const r0 = h1.getBoundingClientRect();
       h1.dispatchEvent(new PointerEvent('pointerenter', { clientX: r0.left + 150, clientY: r0.top + 40, bubbles: true }));
       const r1 = h1.getBoundingClientRect();
@@ -175,6 +175,29 @@ async function main() {
     check('Act 2 layer stack: Parts > Rider > Speed', homeInit.layerOrderOk);
     check('Act 3 all 13 orbiting racing thumbnails loaded', homeInit.ringCount === 13 && homeInit.loadedRing === 13, `${homeInit.loadedRing}/${homeInit.ringCount}`);
     check('Dual emails (163 + QQ) and dual WhatsApp QR codes present', homeInit.dualEmails && homeInit.dualQrsLoaded);
+
+    const titleFx = await cdp.evalJs(`(async () => {
+      const h1 = document.querySelector('h1');
+      const stage = h1.querySelector('.depth-text__stage');
+      const r = h1.getBoundingClientRect();
+      h1.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse', clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, bubbles: true }));
+      await new Promise((resolve) => setTimeout(resolve, 850));
+      const hoverGrow = Number(stage.style.getPropertyValue('--depth-text-grow') || 1);
+      h1.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse', bubbles: true }));
+      await new Promise((resolve) => setTimeout(resolve, 850));
+      return {
+        layers: h1.querySelectorAll('.depth-text__layer').length,
+        face: h1.querySelector('.depth-text__face')?.textContent.trim(),
+        hoverGrow,
+        restGrow: Number(stage.style.getPropertyValue('--depth-text-grow') || 1),
+        perspective: getComputedStyle(h1).perspective,
+      };
+    })()`);
+    check(
+      'Hero title renders DepthText (22 layers, 850px perspective, hover push)',
+      titleFx.layers === 22 && titleFx.face === 'Speed PWC' && titleFx.perspective === '850px' && titleFx.hoverGrow < 0.9 && titleFx.restGrow > 0.98,
+      JSON.stringify(titleFx)
+    );
 
     // Act 2 six-product circular slider & synced racing backdrop audit at 1440 & 1280
     for (const [vw, vh] of [[1440, 900], [1280, 720]]) {

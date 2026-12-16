@@ -1,0 +1,79 @@
+---
+import '../styles/depth-text.css';
+import { DEPTH_TEXT_DEFAULTS, type DepthTextConfig } from '../scripts/depth-text';
+
+type Tag = 'span' | 'h1' | 'h2' | 'h3' | 'p' | 'div';
+
+interface Props extends Partial<DepthTextConfig> {
+  as?: Tag;
+  class?: string;
+  id?: string;
+  /** The preview owns the controller so it can update options live. */
+  manualInit?: boolean;
+}
+
+const {
+  as: Tag = 'span',
+  class: className = '',
+  id,
+  manualInit = false,
+  ...overrides
+} = Astro.props;
+
+const config: DepthTextConfig = { ...DEPTH_TEXT_DEFAULTS, ...overrides };
+
+const safeLayers = Math.min(64, Math.max(2, Math.round(Number(config.layers) || 1)));
+const safeDepth = Math.min(12, Math.max(0, Number(config.depth) || 0));
+const safeTilt = Math.min(12, Math.max(0, Number(config.tilt) || 0));
+const safePerspective = Math.min(2000, Math.max(300, Number(config.perspective) || 900));
+
+const baseX = -safeTilt * 0.32;
+const baseY = safeTilt * 0.42;
+const initialTransform = `rotateX(${baseX.toFixed(3)}deg) rotateY(${baseY.toFixed(3)}deg)`;
+
+const faceShadow = config.shadow ? '0 0.035em 0.07em rgba(0, 0, 0, 0.28)' : 'none';
+const depthShadow =
+  config.shadow && !config.gradientDepth
+    ? `0 0.18em 0.32em color-mix(in srgb, ${config.depthColor} 24%, rgba(0, 0, 0, 0.42))`
+    : 'none';
+
+const rootStyle = [
+  `--depth-text-perspective:${safePerspective}px`,
+  `--depth-text-font-size:${config.fontSize}`,
+  `--depth-text-font-weight:${config.fontWeight}`,
+  `--depth-text-face-color:${config.faceColor}`,
+  `--depth-text-letter-spacing:${config.letterSpacing ?? '-0.065em'}`,
+  `--depth-text-line-height:${config.lineHeight ?? 0.86}`,
+  `--depth-text-shadow:${depthShadow}`,
+  `--depth-text-face-shadow:${faceShadow}`
+].join(';');
+
+const configJson = JSON.stringify({
+  ...config,
+  layers: safeLayers,
+  depth: safeDepth,
+  tilt: safeTilt,
+  perspective: safePerspective
+});
+---
+
+<Tag
+  id={id}
+  class:list={['depth-text', config.outline && 'depth-text--outline', className]}
+  style={rootStyle}
+  data-depth-text
+  data-depth-config={configJson}
+  data-depth-manual={manualInit ? '' : undefined}
+>
+  <span
+    class="depth-text__stage"
+    style={`transform:${initialTransform};--depth-text-grow:${config.intro ? 0 : 1}`}
+  >
+    <span class="depth-text__face">{config.text}</span>
+  </span>
+</Tag>
+
+<script>
+  import { initAllDepthText } from '../scripts/depth-text';
+  initAllDepthText();
+</script>

@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DepthText from '../components/DepthText.astro';
 import imageManifest from '../data/image-manifest.json';
 import { getAllFamilies, getOrbitFamilies } from '../lib/product-families';
+import { DEPTH_TITLE_CONFIG } from '../config/depth-title';
 
 const allFamilies = getAllFamilies();
 const families = getOrbitFamilies();
@@ -64,7 +66,7 @@ const SHOWROOM_KEYS = [
 >
   <!-- ================= ACT 1 + ACT 2 — one pinned stage, one photograph ================= -->
   <section class="stage-track" id="stage-track" aria-label="Speed PWC introduction">
-    <div class="stage-pin">
+    <div class="stage-pin" data-depth-track>
       <div class="stage-frame" data-frame aria-hidden="true">
         <img
           class="hero-photo hero-photo--dark"
@@ -129,9 +131,9 @@ const SHOWROOM_KEYS = [
 
       <!-- ACT 1 -->
       <div class="act act1" data-act="1">
-        <h1 class="kinetic-title" data-kinetic aria-label="Speed PWC">
-          <span class="kc" data-kc-idx="0" data-ch="S">S</span><span class="kc" data-kc-idx="1" data-ch="p">p</span><span class="kc" data-kc-idx="2" data-ch="e">e</span><span class="kc" data-kc-idx="3" data-ch="e">e</span><span class="kc" data-kc-idx="4" data-ch="d">d</span><span class="kc kc-space" data-kc-idx="5">&nbsp;</span><span class="kc" data-kc-idx="6" data-ch="P">P</span><span class="kc" data-kc-idx="7" data-ch="W">W</span><span class="kc" data-kc-idx="8" data-ch="C">C</span>
-        </h1>
+        <div class="hero-title-wrap">
+          <DepthText as="h1" {...DEPTH_TITLE_CONFIG} class="hero-depth-title" />
+        </div>
         <button class="scroll-cta" type="button" data-scroll-cta>
           <span class="scroll-label">SCROLL TO EXPLORE</span>
           <span class="scroll-chevrons" aria-hidden="true">
@@ -379,93 +381,21 @@ const SHOWROOM_KEYS = [
     gap: var(--home-space-section);
     padding-bottom: 10vh;
     will-change: opacity, transform;
+    container-type: inline-size;
   }
-  /* Hero Speed PWC: strict font/proportion preservation + opacity 1.00 zero-outer-glow Liquid Glass internal refraction */
-  .kinetic-title {
-    display: flex;
-    align-items: baseline;
-    margin: 0;
-    font-family: var(--font-hero);
-    font-weight: 700;
-    font-style: oblique;
-    font-size: clamp(3.375rem, calc(0.25rem + 7.2vw), 7.25rem);
-    line-height: 1.02;
-    letter-spacing: -0.008em;
-    white-space: nowrap;
-    color: rgba(255, 255, 255, 1);
-    cursor: pointer;
-    user-select: none;
-    transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .kinetic-title.is-pressed {
-    transform: scale(0.98);
-  }
-  .kc {
+  /* Hero Speed PWC — DepthText extrusion (single source of truth: src/config/depth-title.ts).
+     The wrapper preserves the brand cut and gives cqi units a full-width container. */
+  .hero-title-wrap {
     position: relative;
-    display: inline-block;
-    padding: 0.08em 0.1em;
-    margin: -0.08em -0.1em;
-    color: rgba(255, 255, 255, 1);
-    text-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-    -webkit-text-stroke: 0px rgba(255, 255, 255, 0);
-    transition: -webkit-text-stroke 220ms ease;
-    will-change: transform, opacity;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    color: #fff;
+    font-family: var(--font-hero);
+    font-style: oblique;
   }
-  .kinetic-title.is-hot .kc,
-  .kinetic-title.is-pressed .kc {
-    color: rgba(255, 255, 255, 1);
-    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.85);
-  }
-  .kc[data-ch]::before,
-  .kc[data-ch]::after {
-    content: attr(data-ch);
-    position: absolute;
-    inset: 0;
-    padding: inherit;
-    pointer-events: none;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    text-shadow: none;
-    -webkit-text-stroke: 0 transparent;
-  }
-  /* Internal Layer 1: 112deg diagonal prism sweep (pure white core + subtle brand-orange & ice-blue prismatic edge) */
-  .kc[data-ch]::before {
-    opacity: 0;
-    background-image: linear-gradient(
-      112deg,
-      rgba(255, 255, 255, 0) 34%,
-      rgba(120, 212, 255, 0.62) 44%,
-      rgba(255, 255, 255, 1) 50%,
-      rgba(242, 106, 33, 0.56) 56%,
-      rgba(255, 255, 255, 0) 66%
-    );
-    background-size: calc(var(--tw, 980px) * 2.5) 100%;
-    background-repeat: no-repeat;
-    background-position: calc(var(--sweep-x, -400px) - var(--cx, 0px)) 0;
-    transition: opacity 160ms ease;
-  }
-  .kinetic-title.is-sweeping .kc[data-ch]::before {
-    opacity: 1;
-  }
-  /* Internal Layer 2: Smooth cursor-following radial specular highlight strictly inside glyph */
-  .kc[data-ch]::after {
-    opacity: 0;
-    background-image: radial-gradient(
-      210px circle at calc(var(--mx-px, 50%) - var(--cx, 0px)) calc(var(--my-px, 50%) - var(--cy, 0px)),
-      rgba(255, 255, 255, 1) 0%,
-      rgba(255, 255, 255, 0.92) 22%,
-      rgba(128, 214, 255, 0.52) 48%,
-      rgba(242, 106, 33, 0.44) 70%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    transition: opacity 220ms ease;
-  }
-  .kinetic-title.is-hot .kc[data-ch]::after {
-    opacity: 1;
-  }
-  .kc-space { width: 0.58em; padding: 0; margin: 0; }
 
   .scroll-cta {
     display: grid;
@@ -481,7 +411,7 @@ const SHOWROOM_KEYS = [
   .scroll-label {
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: clamp(0.875rem, calc(0.625rem + 0.42vw), 1.0625rem);
+    font-size: clamp(1.0625rem, calc(0.75rem + 0.5vw), 1.25rem);
     letter-spacing: 0.34em;
     padding-left: 0.34em;
     color: #f6faff;
@@ -544,6 +474,11 @@ const SHOWROOM_KEYS = [
   }
   .act2.is-interactive {
     pointer-events: auto;
+  }
+  /* While Act 2 is hidden, its cards/arrows must not steal hover/click from the Act 1 title. */
+  .act2:not(.is-interactive) .act2-orb-card,
+  .act2:not(.is-interactive) .act2-side-arrow {
+    pointer-events: none;
   }
   .act2-orbit-stage {
     position: relative;
@@ -1007,9 +942,7 @@ const SHOWROOM_KEYS = [
       padding-inline: var(--home-gutter);
     }
     .speed-layer { top: 15dvh; font-size: 15.5vw; }
-    .kinetic-title { font-size: clamp(2rem, calc(0.125rem + 8.1vw), 4.125rem); letter-spacing: -0.002em; }
-    .kc-space { width: 0.46em; padding: 0; margin: 0; }
-    .scroll-label { font-size: 0.875rem; letter-spacing: 0.18em; }
+    .scroll-label { font-size: 1rem; letter-spacing: 0.2em; padding-left: 0.2em; }
 
     .act2 {
       --orb-d: clamp(220px, 55vw, 300px);
@@ -1101,7 +1034,6 @@ const SHOWROOM_KEYS = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .kc,
     .node,
     .node-float,
     .scroll-chevrons,
@@ -1141,8 +1073,6 @@ const SHOWROOM_KEYS = [
   const act1El = document.querySelector('[data-act="1"]') as HTMLElement | null;
   const act2El = document.querySelector('[data-act="2"]') as HTMLElement | null;
   const scrollCta = document.querySelector('[data-scroll-cta]') as HTMLElement | null;
-  const kineticTitle = document.querySelector('[data-kinetic]') as HTMLElement | null;
-  const kineticChars = kineticTitle ? Array.from(kineticTitle.querySelectorAll<HTMLElement>('.kc')) : [];
 
   /* ---------- Act 2 Five visible discs + Synced Racing Backdrop ---------- */
   const orbSlides = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-orb-slide]'));
@@ -1211,13 +1141,9 @@ const SHOWROOM_KEYS = [
   setAct2Slide(0, false);
   resetAct2Timer();
 
-  // Track kinetic scroll exit progress so pointer hover & scroll exit compose cleanly
-  let scrollExitProgress = 0;
-
   function updateStage() {
     if (!track) return;
     if (compactStage.matches) {
-      scrollExitProgress = 0;
       heroPhotos.forEach((img) => img.style.removeProperty('transform'));
       heroFgEls.forEach((img) => img.style.removeProperty('opacity'));
       if (act1El) {
@@ -1251,7 +1177,6 @@ const SHOWROOM_KEYS = [
     const showAct2 = reduceMotion ? raw >= 0.28 : eased > 0.32;
 
     if (reduceMotion) {
-      scrollExitProgress = showAct2 ? 1 : 0;
       if (speedLayer) speedLayer.style.opacity = showAct2 ? '1' : '0';
       if (act2Bg) act2Bg.style.opacity = showAct2 ? '1' : '0';
       heroFgEls.forEach((img) => { img.style.opacity = showAct2 ? '0' : '1'; });
@@ -1273,9 +1198,8 @@ const SHOWROOM_KEYS = [
       img.style.transform = `scale(${zoom.toFixed(4)}) translate3d(0, ${panY.toFixed(2)}px, 0)`;
     });
 
-    // 2. Act 1 Speed PWC kinetic exit
+    // 2. Act 1 Speed PWC exit
     const exitT = easeOutCubic(clamp01(eased / 0.48));
-    scrollExitProgress = exitT;
     if (act1El) {
       act1El.style.opacity = String(clamp01(1 - exitT * 1.18));
       act1El.style.transform = `translate3d(0, ${(exitT * -56).toFixed(2)}px, 0) scale(${(1 + exitT * 0.09).toFixed(3)})`;
@@ -1342,122 +1266,6 @@ const SHOWROOM_KEYS = [
   }, { passive: true });
   window.addEventListener('resize', updateStage);
   updateStage();
-
-  /* ---------- Act 1 Speed PWC Liquid Glass internal refraction + scroll exit fan-out ---------- */
-  if (kineticTitle) {
-    const midIdx = (kineticChars.length - 1) / 2;
-    let targetMx = 0;
-    let targetMy = 0;
-    let smoothMx = 0;
-    let smoothMy = 0;
-    let isHovered = false;
-    let sweepRaf = 0;
-
-    const syncCharOffsets = () => {
-      const titleRect = kineticTitle.getBoundingClientRect();
-      kineticTitle.style.setProperty('--tw', `${Math.max(300, titleRect.width).toFixed(1)}px`);
-      kineticChars.forEach((el) => {
-        el.style.setProperty('--cx', `${el.offsetLeft.toFixed(1)}px`);
-        el.style.setProperty('--cy', `${el.offsetTop.toFixed(1)}px`);
-      });
-    };
-    syncCharOffsets();
-    window.addEventListener('resize', syncCharOffsets);
-    document.fonts?.ready.then(syncCharOffsets);
-
-    const triggerTitleSweep = () => {
-      if (reduceMotion) return;
-      if (sweepRaf) cancelAnimationFrame(sweepRaf);
-      syncCharOffsets();
-      const tw = Math.max(300, kineticTitle.getBoundingClientRect().width);
-      const startX = -tw * 1.45;
-      const endX = tw * 0.95;
-      const duration = 750;
-      const startTime = performance.now();
-      kineticTitle.classList.add('is-sweeping');
-
-      const stepSweep = (now: number) => {
-        const p = clamp01((now - startTime) / duration);
-        // Smooth optical glide easing
-        const easedP = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        const x = startX + (endX - startX) * easedP;
-        kineticTitle.style.setProperty('--sweep-x', `${x.toFixed(1)}px`);
-        if (p < 1) {
-          sweepRaf = requestAnimationFrame(stepSweep);
-        } else {
-          kineticTitle.classList.remove('is-sweeping');
-          sweepRaf = 0;
-        }
-      };
-      sweepRaf = requestAnimationFrame(stepSweep);
-    };
-
-    kineticTitle.addEventListener('pointerenter', (e) => {
-      if (scrollExitProgress > 0.5) return;
-      syncCharOffsets();
-      const r = kineticTitle.getBoundingClientRect();
-      targetMx = e.clientX - r.left;
-      targetMy = e.clientY - r.top;
-      smoothMx = targetMx;
-      smoothMy = targetMy;
-      kineticTitle.style.setProperty('--mx-px', `${smoothMx.toFixed(1)}px`);
-      kineticTitle.style.setProperty('--my-px', `${smoothMy.toFixed(1)}px`);
-      isHovered = true;
-      kineticTitle.classList.add('is-hot');
-      triggerTitleSweep();
-    });
-
-    kineticTitle.addEventListener('pointermove', (e) => {
-      if (scrollExitProgress > 0.5) return;
-      const r = kineticTitle.getBoundingClientRect();
-      targetMx = e.clientX - r.left;
-      targetMy = e.clientY - r.top;
-    }, { passive: true });
-
-    kineticTitle.addEventListener('pointerleave', () => {
-      isHovered = false;
-      kineticTitle.classList.remove('is-hot', 'is-pressed');
-    });
-
-    kineticTitle.addEventListener('pointerdown', (e) => {
-      if (scrollExitProgress > 0.5) return;
-      const r = kineticTitle.getBoundingClientRect();
-      targetMx = e.clientX - r.left;
-      targetMy = e.clientY - r.top;
-      kineticTitle.classList.add('is-pressed', 'is-hot');
-      triggerTitleSweep();
-    });
-
-    window.addEventListener('pointerup', () => {
-      kineticTitle.classList.remove('is-pressed');
-    });
-
-    if (!reduceMotion) {
-      const renderKinetic = () => {
-        if (isHovered) {
-          smoothMx += (targetMx - smoothMx) * 0.16;
-          smoothMy += (targetMy - smoothMy) * 0.16;
-          kineticTitle.style.setProperty('--mx-px', `${smoothMx.toFixed(1)}px`);
-          kineticTitle.style.setProperty('--my-px', `${smoothMy.toFixed(1)}px`);
-        }
-
-        // Preserve exact resting proportions (zero hover stretching); apply per-letter fan-out strictly on scroll exit
-        if (scrollExitProgress > 0.001) {
-          kineticChars.forEach((el, idx) => {
-            const fanX = (idx - midIdx) * scrollExitProgress * 18;
-            const fanY = -Math.abs(idx - midIdx) * scrollExitProgress * 5;
-            el.style.transform = `translate3d(${fanX.toFixed(2)}px, ${fanY.toFixed(2)}px, 0) rotate(${((idx - midIdx) * scrollExitProgress * 1.4).toFixed(2)}deg)`;
-          });
-        } else {
-          kineticChars.forEach((el) => {
-            if (el.style.transform) el.style.transform = '';
-          });
-        }
-        requestAnimationFrame(renderKinetic);
-      };
-      requestAnimationFrame(renderKinetic);
-    }
-  }
 
   /* ---------- Act 3 Showroom continuous orbiting photo ring ---------- */
   const showroom = document.getElementById('showroom');

@@ -11,6 +11,8 @@ export default defineConfig({
     sitemap({
       filter: (url) => {
         if (url.endsWith('/_redirects')) return false;
+        // /preview/* are noindex design previews, keep them out of the sitemap
+        if (new URL(url).pathname.startsWith('/preview/')) return false;
         const products = JSON.parse(
           fs.readFileSync(new URL('./src/data/products.generated.json', import.meta.url), 'utf8')
         );

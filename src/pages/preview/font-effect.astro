@@ -1,0 +1,1403 @@
+---
+import '../../styles/global.css';
+import DepthText from '../../components/DepthText.astro';
+import { site } from '../../config/site';
+import {
+  DEPTH_TITLE_BASELINE,
+  DEPTH_TITLE_CONFIG,
+  DEPTH_TITLE_FACE_COLOR,
+  DEPTH_TITLE_LETTER_SPACING,
+  DEPTH_TITLE_LINE_HEIGHT,
+  DEPTH_TITLE_TEXT
+} from '../../config/depth-title';
+
+/* Baseline = the exact parameters in the supplied screenshot (shared with the homepage). */
+const baseline = DEPTH_TITLE_BASELINE;
+
+type BaselineKey = keyof typeof baseline;
+
+type Field = {
+  key: BaselineKey;
+  label: string;
+  kind: 'color' | 'switch' | 'range' | 'select';
+  min?: number;
+  max?: number;
+  step?: number;
+  options?: { value: string; label: string }[];
+  format?: (value: number) => string;
+};
+
+const fmt = {
+  hoverPush: (value: number) => String(Number(Number(value).toFixed(2))),
+  tilt: (value: number) => `${Number(value.toFixed(1))}°`,
+  smoothing: (value: number) => Number(value).toFixed(2),
+  orbitSpeed: (value: number) => Number(value).toFixed(2),
+  layers: (value: number) => String(Math.round(value)),
+  depth: (value: number) => `${Number(Number(value).toFixed(1))}px`,
+  perspective: (value: number) => `${Math.round(value)}px`
+};
+
+/* Ordered to mirror the screenshot's three-column grid. */
+const fields: Field[] = [
+  { key: 'depthColor', label: '深度颜色', kind: 'color' },
+  { key: 'gradientDepth', label: '渐变深度', kind: 'switch' },
+  { key: 'hoverPush', label: '悬停推送', kind: 'range', min: 0, max: 1, step: 0.05, format: fmt.hoverPush },
+  { key: 'float', label: '浮动', kind: 'switch' },
+  { key: 'tilt', label: '倾斜', kind: 'range', min: 0, max: 12, step: 0.5, format: fmt.tilt },
+  { key: 'smoothing', label: '平滑处理', kind: 'range', min: 0.04, max: 0.3, step: 0.01, format: fmt.smoothing },
+  { key: 'orbitSpeed', label: '轨道速度', kind: 'range', min: 0.05, max: 1, step: 0.05, format: fmt.orbitSpeed },
+  { key: 'pointerTracking', label: '指针跟踪', kind: 'switch' },
+  { key: 'autoOrbit', label: '自动轨道', kind: 'switch' },
+  { key: 'intro', label: '入场动画', kind: 'switch' },
+  {
+    key: 'fontSize',
+    label: '字体大小',
+    kind: 'select',
+    options: [
+      { value: 'compact', label: 'Compact 紧凑' },
+      { value: 'hero', label: 'Hero 主标题' },
+      { value: 'billboard', label: 'Billboard 巨幅' }
+    ]
+  },
+  {
+    key: 'fontWeight',
+    label: '重量',
+    kind: 'select',
+    options: [
+      { value: '700', label: '粗体 700' },
+      { value: '800', label: '特粗 800' },
+      { value: '900', label: '黑色 900' }
+    ]
+  },
+  { key: 'layers', label: '图层', kind: 'range', min: 4, max: 56, step: 1, format: fmt.layers },
+  { key: 'depth', label: '深度', kind: 'range', min: 0.8, max: 8, step: 0.1, format: fmt.depth },
+  { key: 'perspective', label: '透视', kind: 'range', min: 450, max: 1500, step: 25, format: fmt.perspective },
+  { key: 'shadow', label: '阴影', kind: 'switch' },
+  { key: 'outline', label: '轮廓', kind: 'switch' }
+];
+
+const depthConfig = DEPTH_TITLE_CONFIG;
+
+const rangeStyle = (field: Field) => {
+  const value = baseline[field.key] as number;
+  const min = field.min ?? 0;
+  const max = field.max ?? 100;
+  const pct = max <= min ? 0 : ((value - min) / (max - min)) * 100;
+  return `--fill:${Math.min(100, Math.max(0, pct)).toFixed(2)}%`;
+};
+
+const fieldId = (key: BaselineKey) => `fx-${key}`;
+
+const specLine = `${baseline.layers} 层 · ${fmt.depth(baseline.depth)} 层距 · ${fmt.perspective(
+  baseline.perspective
+)} 透视 · ${baseline.depthColor}`;
+---
+
+<!doctype html>
+<!-- Static default is light to mirror the site; the head script below switches the preview to its dark default at runtime. -->
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>标题景深预览 · Speed PWC</title>
+    <meta name="description" content="Speed PWC 首页标题 Depth Text 特效本地预览" />
+    <meta name="theme-color" content="#f4f7fb" id="fx-meta-theme" />
+    <link rel="canonical" href={`${site.domain}/preview/font-effect/`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/librestile/librestile-ext-bold-oblique.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins/poppins-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('speed-theme');
+        } catch (error) {}
+        // The preview opens on the night scene unless the site theme was set explicitly.
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+  </head>
+  <body class="fx-page">
+    <main
+      class="fx-lab"
+      data-fx-lab
+      data-preview-baseline={JSON.stringify(baseline)}
+      data-tray="open"
+      data-dirty="false"
+    >
+      <div class="fx-scene" data-depth-track>
+        <div class="fx-bg" aria-hidden="true">
+          <img
+            class="fx-bg-img fx-bg-img--dark"
+            src="/assets/hero/hero-33-dark.webp"
+            alt=""
+            width="2400"
+            height="1500"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <img
+            class="fx-bg-img fx-bg-img--light"
+            src="/assets/hero/hero-33-light.webp"
+            alt=""
+            width="2400"
+            height="1500"
+            decoding="async"
+          />
+        </div>
+        <div class="fx-scrim" aria-hidden="true"></div>
+
+        <header class="fx-topbar">
+          <div class="fx-brand">
+            <a href="/" class="fx-brand-link" aria-label="Speed PWC 首页">
+              <img
+                class="fx-logo"
+                src="/assets/brand/speed-trademark-full.svg"
+                alt="SPEED"
+                width="193"
+                height="51"
+                decoding="async"
+              />
+              <span class="fx-brand-tag">PWC PARTS</span>
+            </a>
+            <span class="fx-brand-divider" aria-hidden="true"></span>
+            <span class="fx-brand-context">标题景深预览</span>
+          </div>
+
+          <div class="fx-top-actions">
+            <button
+              type="button"
+              class="fx-icon-btn"
+              data-motion-toggle
+              aria-label="暂停自动轨道"
+              title="暂停自动轨道"
+            >
+              <svg
+                class="fx-icon fx-icon-pause"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M8.5 5v14M15.5 5v14"></path>
+              </svg>
+              <svg
+                class="fx-icon fx-icon-play"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="currentColor"
+                stroke="none"
+                aria-hidden="true"
+              >
+                <path d="M8 5.2v13.6L19 12z"></path>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="fx-icon-btn"
+              data-theme-toggle
+              aria-label="切换到日景"
+              title="切换到日景"
+            >
+              <svg
+                class="fx-icon fx-icon-sun"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <svg
+                class="fx-icon fx-icon-moon"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="fx-pill-btn"
+              data-replay
+              aria-label="重播入场动画"
+              title="重播入场动画"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+                <path d="M3 4v5h5"></path>
+              </svg>
+              <span class="fx-btn-label">重播入场</span>
+            </button>
+
+            <a href="/" class="fx-pill-btn fx-home-link" aria-label="返回首页">
+              <span class="fx-btn-label">返回首页</span>
+              <svg
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <div class="fx-stage">
+          <div class="fx-title-wrap">
+            <DepthText
+              as="h1"
+              text={DEPTH_TITLE_TEXT}
+              faceColor={DEPTH_TITLE_FACE_COLOR}
+              depthColor={depthConfig.depthColor}
+              gradientDepth={depthConfig.gradientDepth}
+              tilt={depthConfig.tilt}
+              pointerTracking={depthConfig.pointerTracking}
+              smoothing={depthConfig.smoothing}
+              perspective={depthConfig.perspective}
+              autoOrbit={depthConfig.autoOrbit}
+              orbitSpeed={depthConfig.orbitSpeed}
+              hoverPush={depthConfig.hoverPush}
+              float={depthConfig.float}
+              fontSize={depthConfig.fontSize}
+              fontWeight={depthConfig.fontWeight}
+              layers={depthConfig.layers}
+              depth={depthConfig.depth}
+              shadow={depthConfig.shadow}
+              outline={depthConfig.outline}
+              intro={depthConfig.intro}
+              letterSpacing={DEPTH_TITLE_LETTER_SPACING}
+              lineHeight={DEPTH_TITLE_LINE_HEIGHT}
+              manualInit
+              class="fx-title"
+            />
+          </div>
+
+          <p class="fx-hint">移动指针观察视差 · 悬停标题按压挤出</p>
+          <p class="fx-spec" data-spec>{specLine}</p>
+        </div>
+      </div>
+
+      <section class="fx-tray" data-fx-tray aria-label="标题特效参数">
+        <div class="fx-tray-head">
+          <div class="fx-tray-heading">
+            <h2 class="fx-tray-title">效果参数</h2>
+            <span class="fx-tray-status" data-dirty-status>截图参数已应用</span>
+          </div>
+
+          <div class="fx-tray-actions">
+            <button type="button" class="fx-tray-btn" data-copy title="复制当前参数为 JSON">
+              <span data-copy-label>复制参数</span>
+            </button>
+            <button
+              type="button"
+              class="fx-tray-btn fx-tray-btn--reset"
+              data-reset
+              title="恢复为截图参数"
+              disabled
+            >
+              重置
+            </button>
+            <button
+              type="button"
+              class="fx-tray-btn fx-tray-toggle"
+              data-tray-toggle
+              aria-expanded="true"
+              aria-controls="fx-controls"
+            >
+              <span data-tray-toggle-label>收起参数</span>
+              <svg
+                viewBox="0 0 24 24"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 15l6-6 6 6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="fx-controls" id="fx-controls" data-fx-controls>
+          <div class="fx-grid">
+            {
+              fields.map((field) => {
+                const value = baseline[field.key];
+                if (field.kind === 'color') {
+                  return (
+                    <div class="fx-field fx-field--color">
+                      <label for={fieldId(field.key)}>{field.label}</label>
+                      <div class="fx-color-control">
+                        <input
+                          class="fx-color"
+                          type="color"
+                          id={fieldId(field.key)}
+                          data-key={field.key}
+                          value={String(value)}
+                          aria-label={`${field.label}颜色`}
+                        />
+                        <input
+                          class="fx-hex"
+                          type="text"
+                          value={String(value)}
+                          data-hex-for={field.key}
+                          maxlength="7"
+                          spellcheck="false"
+                          autocomplete="off"
+                          aria-label={`${field.label}十六进制值`}
+                        />
+                      </div>
+                    </div>
+                  );
+                }
+                if (field.kind === 'switch') {
+                  return (
+                    <label class="fx-field fx-field--switch" for={fieldId(field.key)}>
+                      <span>{field.label}</span>
+                      <input
+                        class="fx-switch-input"
+                        type="checkbox"
+                        role="switch"
+                        id={fieldId(field.key)}
+                        data-key={field.key}
+                        checked={Boolean(value)}
+                      />
+                    </label>
+                  );
+                }
+                if (field.kind === 'select') {
+                  return (
+                    <div class="fx-field fx-field--select">
+                      <label for={fieldId(field.key)}>{field.label}</label>
+                      <span class="fx-select-wrap">
+                        <select
+                          class="fx-select"
+                          id={fieldId(field.key)}
+                          data-key={field.key}
+                          title={field.key === 'fontWeight' ? '站内 Librestile 仅含 Bold 700；700 / 800 / 900 均呈现为 700' : undefined}
+                        >
+                          {field.options?.map((option) => (
+                            <option
+                              value={option.value}
+                              selected={String(value) === option.value}
+                            >
+                              {option.label}
+                            </option>
+                          ))}
+                        </select>
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="13"
+                          height="13"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M6 9l6 6 6-6"></path>
+                        </svg>
+                      </span>
+                    </div>
+                  );
+                }
+                const numeric = Number(value);
+                return (
+                  <div class="fx-field fx-field--range">
+                    <label for={fieldId(field.key)}>{field.label}</label>
+                    <input
+                      class="fx-range"
+                      type="range"
+                      id={fieldId(field.key)}
+                      data-key={field.key}
+                      min={field.min}
+                      max={field.max}
+                      step={field.step}
+                      value={numeric}
+                      aria-valuetext={field.format ? field.format(numeric) : String(numeric)}
+                      style={rangeStyle(field)}
+                    />
+                    <output class="fx-value" for={fieldId(field.key)} data-value-for={field.key}>
+                      {field.format ? field.format(numeric) : numeric}
+                    </output>
+                  </div>
+                );
+              })
+            }
+          </div>
+
+          <p class="fx-note">
+            标题沿用站内 Librestile 展示字体（仅含 Bold 700）：重量 700 / 800 / 900 均呈现为 700；其余参数与截图一致。若需真正的 900 字重，可另配 Black 字体文件。参数面板仅用于本地预览。
+          </p>
+        </div>
+      </section>
+
+      <span class="sr-only" role="status" aria-live="polite" data-live-status></span>
+    </main>
+
+    <script>
+      import { initDepthPreview } from '../../scripts/depth-preview';
+      initDepthPreview();
+    </script>
+
+    <style is:global>
+      .fx-page {
+        --fx-accent: #f97316;
+        --fx-accent-soft: rgba(249, 115, 22, 0.16);
+        --fx-ink: #f7fafc;
+        --fx-ink-muted: rgba(232, 240, 249, 0.68);
+        --fx-ink-faint: rgba(232, 240, 249, 0.44);
+        --fx-glass-line: rgba(255, 255, 255, 0.12);
+        --fx-topbar-h: 76px;
+        --fx-tray-h: 410px;
+        min-height: 100dvh;
+        overflow: hidden;
+        background: #04090f;
+        color: var(--fx-ink);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .fx-lab {
+        position: relative;
+        height: 100dvh;
+        min-height: 34rem;
+        overflow: hidden;
+        isolation: isolate;
+        background: #04090f;
+      }
+
+      .fx-scene {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        background: #04090f;
+      }
+
+      .fx-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+
+      .fx-bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 52% 46%;
+        opacity: 0;
+        transition: opacity 480ms ease;
+        user-select: none;
+        pointer-events: none;
+      }
+
+      html[data-theme='dark'] .fx-bg-img--dark,
+      html[data-theme='light'] .fx-bg-img--light {
+        opacity: 1;
+      }
+
+      .fx-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          radial-gradient(60% 48% at 50% 43%, rgba(2, 8, 15, 0.3) 0%, rgba(2, 8, 15, 0) 72%),
+          linear-gradient(
+            180deg,
+            rgba(2, 7, 13, 0.74) 0%,
+            rgba(2, 7, 13, 0.26) 16%,
+            rgba(2, 7, 13, 0) 38%,
+            rgba(2, 7, 13, 0.12) 62%,
+            rgba(2, 7, 13, 0.58) 86%,
+            rgba(2, 7, 13, 0.9) 100%
+          );
+        transition: background 420ms ease;
+      }
+
+      html[data-theme='light'] .fx-scrim {
+        background:
+          radial-gradient(60% 48% at 50% 43%, rgba(3, 15, 27, 0.44) 0%, rgba(3, 15, 27, 0) 74%),
+          linear-gradient(
+            180deg,
+            rgba(3, 14, 25, 0.58) 0%,
+            rgba(3, 14, 25, 0.18) 16%,
+            rgba(3, 14, 25, 0) 38%,
+            rgba(3, 14, 25, 0.12) 62%,
+            rgba(3, 14, 25, 0.56) 86%,
+            rgba(3, 14, 25, 0.88) 100%
+          );
+      }
+
+      /* ---------------- top bar ---------------- */
+
+      .fx-topbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 24px 0;
+      }
+
+      .fx-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        color: #fff;
+        text-shadow: 0 2px 14px rgba(1, 6, 12, 0.5);
+      }
+
+      .fx-brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .fx-logo {
+        display: block;
+        width: auto;
+        height: 26px;
+      }
+
+      .fx-brand-tag {
+        font-family: var(--font-body);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        color: rgba(255, 255, 255, 0.7);
+        white-space: nowrap;
+      }
+
+      .fx-brand-divider {
+        width: 1px;
+        height: 16px;
+        background: rgba(255, 255, 255, 0.26);
+      }
+
+      .fx-brand-context {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.82);
+        white-space: nowrap;
+      }
+
+      .fx-top-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 auto;
+      }
+
+      .fx-icon-btn,
+      .fx-pill-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 36px;
+        color: #fff;
+        background: rgba(6, 12, 21, 0.46);
+        border: 1px solid rgba(255, 255, 255, 0.17);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 24px rgba(0, 0, 0, 0.16);
+        backdrop-filter: blur(18px) saturate(150%);
+        -webkit-backdrop-filter: blur(18px) saturate(150%);
+        cursor: pointer;
+        transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+      }
+
+      .fx-icon-btn {
+        width: 36px;
+        padding: 0;
+        border-radius: 999px;
+      }
+
+      .fx-pill-btn {
+        gap: 6px;
+        padding: 0 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+
+      .fx-icon-btn:hover,
+      .fx-pill-btn:hover {
+        background: rgba(12, 21, 34, 0.68);
+        border-color: rgba(249, 115, 22, 0.58);
+      }
+
+      .fx-icon-btn:active,
+      .fx-pill-btn:active {
+        transform: scale(0.96);
+      }
+
+      .fx-pill-btn:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+
+      .fx-icon-sun {
+        display: block;
+      }
+
+      .fx-icon-moon {
+        display: none;
+      }
+
+      html[data-theme='light'] .fx-icon-sun {
+        display: none;
+      }
+
+      html[data-theme='light'] .fx-icon-moon {
+        display: block;
+      }
+
+      .fx-icon-play {
+        display: none;
+      }
+
+      .fx-icon-btn[data-paused='true'] .fx-icon-pause {
+        display: none;
+      }
+
+      .fx-icon-btn[data-paused='true'] .fx-icon-play {
+        display: block;
+      }
+
+      .fx-icon-btn:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+
+      /* ---------------- title stage ---------------- */
+
+      .fx-stage {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        padding: calc(var(--fx-topbar-h) + 12px) 28px calc(var(--fx-tray-h) + 34px);
+        pointer-events: none;
+        container-type: inline-size;
+      }
+
+      .fx-title-wrap {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-width: 100%;
+        color: #fff;
+        font-family: var(--font-hero);
+        font-style: oblique;
+        pointer-events: auto;
+      }
+
+      .fx-title {
+        /* DepthText owns the face; the wrapper keeps the site's oblique display cut. */
+        text-align: center;
+      }
+
+      .fx-hint {
+        position: relative;
+        z-index: 2;
+        margin: 20px 0 0;
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        color: rgba(255, 255, 255, 0.72);
+        text-align: center;
+        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+      }
+
+      .fx-spec {
+        position: relative;
+        z-index: 2;
+        margin: 8px 0 0;
+        font-family: var(--font-body);
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.44);
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+      }
+
+      /* ---------------- parameter tray ---------------- */
+
+      .fx-tray {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        max-height: min(58vh, 600px);
+        padding: 13px 16px 12px;
+        overflow: hidden;
+        border-radius: 20px;
+        background:
+          radial-gradient(120% 180% at 15% -20%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 55%),
+          linear-gradient(180deg, rgba(11, 18, 29, 0.88) 0%, rgba(6, 11, 19, 0.93) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.52),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(28px) saturate(160%);
+        -webkit-backdrop-filter: blur(28px) saturate(160%);
+      }
+
+      .fx-lab[data-tray='collapsed'] .fx-tray {
+        max-height: none;
+      }
+
+      .fx-lab[data-tray='collapsed'] .fx-controls {
+        display: none;
+      }
+
+      .fx-tray-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        min-height: 30px;
+        margin-bottom: 10px;
+      }
+
+      .fx-tray-heading {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        min-width: 0;
+      }
+
+      .fx-tray-title {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #fff;
+      }
+
+      .fx-tray-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: rgba(255, 255, 255, 0.5);
+        white-space: nowrap;
+      }
+
+      .fx-tray-status::before {
+        content: '';
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.28);
+        transition: background 180ms ease, box-shadow 180ms ease;
+      }
+
+      .fx-lab[data-dirty='true'] .fx-tray-status {
+        color: #ffc297;
+      }
+
+      .fx-lab[data-dirty='true'] .fx-tray-status::before {
+        background: var(--fx-accent);
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+      }
+
+      .fx-tray-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+      }
+
+      .fx-tray-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 9px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.055);
+        color: rgba(255, 255, 255, 0.76);
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+      }
+
+      .fx-tray-btn:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.18);
+        color: #fff;
+      }
+
+      .fx-tray-btn:disabled {
+        opacity: 0.36;
+        cursor: default;
+      }
+
+      .fx-tray-btn--reset:not(:disabled) {
+        color: #ffd4b8;
+        border-color: rgba(249, 115, 22, 0.32);
+        background: rgba(249, 115, 22, 0.12);
+      }
+
+      .fx-tray-btn--reset:hover:not(:disabled) {
+        background: rgba(249, 115, 22, 0.22);
+        border-color: rgba(249, 115, 22, 0.55);
+      }
+
+      .fx-tray-toggle svg {
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .fx-lab[data-tray='collapsed'] .fx-tray-toggle svg {
+        transform: rotate(180deg);
+      }
+
+      .fx-controls {
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-right: 2px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      }
+
+      .fx-controls::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .fx-controls::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+      }
+
+      .fx-controls::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .fx-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .fx-field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 11px;
+        border: 1px solid rgba(255, 255, 255, 0.065);
+        background: rgba(255, 255, 255, 0.042);
+        color: rgba(238, 245, 252, 0.74);
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 0.015em;
+        transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      .fx-field:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.11);
+      }
+
+      .fx-field:focus-within {
+        border-color: rgba(249, 115, 22, 0.5);
+        background: rgba(255, 255, 255, 0.065);
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.11);
+      }
+
+      .fx-field > label,
+      .fx-field > span:first-child {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      .fx-field--switch {
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .fx-field--switch > span {
+        flex: 1 1 auto;
+      }
+
+      .fx-field.is-disabled {
+        opacity: 0.48;
+      }
+
+      .fx-field--range > label {
+        min-width: 4em;
+      }
+
+      .fx-value {
+        flex: 0 0 auto;
+        min-width: 44px;
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.01em;
+        color: #fff;
+        text-align: right;
+      }
+
+      /* switches */
+      .fx-switch-input {
+        appearance: none;
+        -webkit-appearance: none;
+        position: relative;
+        flex: 0 0 auto;
+        width: 38px;
+        height: 22px;
+        margin: 0;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        background: rgba(255, 255, 255, 0.14);
+        cursor: pointer;
+        transition: background 200ms ease, border-color 200ms ease;
+      }
+
+      .fx-switch-input::before {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #f7fafc;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.36);
+        transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .fx-switch-input:checked {
+        background: var(--fx-accent);
+        border-color: rgba(255, 208, 174, 0.55);
+        box-shadow: 0 0 14px rgba(249, 115, 22, 0.28);
+      }
+
+      .fx-switch-input:checked::before {
+        transform: translateX(16px);
+      }
+
+      /* selects */
+      .fx-select-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
+      }
+
+      .fx-select-wrap > svg {
+        position: absolute;
+        right: 9px;
+        color: rgba(255, 255, 255, 0.52);
+        pointer-events: none;
+      }
+
+      .fx-select {
+        appearance: none;
+        -webkit-appearance: none;
+        height: 30px;
+        max-width: 100%;
+        padding: 0 28px 0 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        transition: background 160ms ease, border-color 160ms ease;
+      }
+
+      .fx-select:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .fx-select option {
+        background: #0c1420;
+        color: #fff;
+      }
+
+      /* color */
+      .fx-color-control {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .fx-color {
+        appearance: none;
+        -webkit-appearance: none;
+        flex: 0 0 auto;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        background: transparent;
+        cursor: pointer;
+        overflow: hidden;
+      }
+
+      .fx-color::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+
+      .fx-color::-webkit-color-swatch {
+        border: 0;
+        border-radius: 7px;
+      }
+
+      .fx-color::-moz-color-swatch {
+        border: 0;
+        border-radius: 7px;
+      }
+
+      .fx-hex {
+        width: 76px;
+        height: 30px;
+        padding: 0 8px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+        transition: background 160ms ease, border-color 160ms ease;
+      }
+
+      .fx-hex:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .fx-hex[aria-invalid='true'] {
+        border-color: rgba(248, 113, 113, 0.8);
+        box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.14);
+      }
+
+      /* range */
+      .fx-range {
+        --fill: 50%;
+        appearance: none;
+        -webkit-appearance: none;
+        flex: 1 1 auto;
+        min-width: 56px;
+        max-width: 230px;
+        height: 26px;
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .fx-range::-webkit-slider-runnable-track {
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(
+          to right,
+          var(--fx-accent) 0%,
+          var(--fx-accent) var(--fill),
+          rgba(255, 255, 255, 0.28) var(--fill),
+          rgba(255, 255, 255, 0.28) 100%
+        );
+      }
+
+      .fx-range::-webkit-slider-thumb {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 12px;
+        height: 12px;
+        margin-top: -4.5px;
+        border-radius: 50%;
+        border: 2px solid var(--fx-accent);
+        background: #fff;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.42);
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      .fx-range:hover::-webkit-slider-thumb {
+        transform: scale(1.14);
+        box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.16), 0 1px 5px rgba(0, 0, 0, 0.42);
+      }
+
+      .fx-range::-moz-range-track {
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      .fx-range::-moz-range-progress {
+        height: 3px;
+        border-radius: 999px;
+        background: var(--fx-accent);
+      }
+
+      .fx-range::-moz-range-thumb {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: 2px solid var(--fx-accent);
+        background: #fff;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.42);
+      }
+
+      .fx-range:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+
+      .fx-note {
+        margin: 10px 2px 2px;
+        font-size: 10.5px;
+        line-height: 1.7;
+        letter-spacing: 0.015em;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* ---------------- responsive ---------------- */
+
+      @media (max-width: 900px) {
+        .fx-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 760px) {
+        .fx-page {
+          --fx-topbar-h: 62px;
+        }
+
+        .fx-topbar {
+          padding: 14px 14px 0;
+          gap: 10px;
+        }
+
+        .fx-brand {
+          gap: 8px;
+        }
+
+        .fx-brand-link {
+          gap: 8px;
+        }
+
+        .fx-logo {
+          height: 23px;
+        }
+
+        .fx-brand-tag,
+        .fx-brand-divider {
+          display: none;
+        }
+
+        .fx-brand-context {
+          font-size: 11.5px;
+          letter-spacing: 0.03em;
+        }
+
+        .fx-top-actions {
+          gap: 6px;
+        }
+
+        .fx-icon-btn,
+        .fx-pill-btn {
+          height: 34px;
+        }
+
+        .fx-icon-btn {
+          width: 34px;
+        }
+
+        .fx-pill-btn {
+          width: 34px;
+          padding: 0;
+        }
+
+        .fx-btn-label {
+          display: none;
+        }
+
+        .fx-stage {
+          padding-inline: 14px;
+          padding-bottom: calc(var(--fx-tray-h) + 24px);
+        }
+
+        .fx-hint {
+          margin-top: 14px;
+          font-size: 10.5px;
+          letter-spacing: 0.1em;
+        }
+
+        .fx-spec {
+          font-size: 10px;
+        }
+
+        .fx-scene .fx-bg-img {
+          object-position: 58% 44%;
+        }
+
+        .fx-tray {
+          left: 10px;
+          right: 10px;
+          bottom: 10px;
+          padding: 11px 12px 10px;
+          border-radius: 16px;
+          max-height: min(62vh, 560px);
+        }
+
+        .fx-tray-head {
+          margin-bottom: 8px;
+        }
+
+        .fx-tray-heading {
+          gap: 3px 6px;
+        }
+
+        .fx-tray-btn {
+          padding: 0 8px;
+          font-size: 11px;
+        }
+
+        .fx-lab[data-dirty='false'] .fx-tray-status {
+          display: none;
+        }
+
+        .fx-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 7px;
+        }
+
+        .fx-field {
+          min-height: 44px;
+          padding: 0 11px;
+        }
+
+        .fx-range {
+          max-width: none;
+        }
+
+        .fx-note {
+          font-size: 10px;
+          margin-top: 9px;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .fx-brand-context {
+          display: none;
+        }
+
+        .fx-tray-btn {
+          padding: 0 8px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        /* Keep colour/opacity feedback; drop spatial transitions and press scaling. */
+        .fx-switch-input::before,
+        .fx-tray-toggle svg,
+        .fx-range::-webkit-slider-thumb {
+          transition: none;
+        }
+
+        .fx-icon-btn:active,
+        .fx-pill-btn:active {
+          transform: none;
+        }
+      }
+    </style>
+  </body>
+</html>
