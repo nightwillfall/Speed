@@ -591,6 +591,10 @@ dl div,
   object-fit: cover;
   mix-blend-mode: multiply;
 }
+/* 官方产品图含尺寸标注/标题，主图不裁切 */
+.studio img {
+  object-fit: contain;
+}
 .studio .icon {
   position: absolute;
   right: 20px;

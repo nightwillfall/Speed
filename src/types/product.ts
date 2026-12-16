@@ -1,6 +1,6 @@
 export type ContentStatus = 'confirmed' | 'partial' | 'unknown';
 export type PublicationStatus = 'published' | 'needs-review' | 'draft';
-export type ProductSource = 'local-workbook' | 'alibaba-export' | 'merged' | 'pdf-catalog';
+export type ProductSource = 'local-workbook' | 'alibaba-export' | 'merged' | 'pdf-catalog' | 'folder-archive';
 
 export interface ProductProvenance {
   source: ProductSource;

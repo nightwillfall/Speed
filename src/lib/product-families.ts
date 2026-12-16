@@ -68,12 +68,12 @@ const FAMILY_DEFS: FamilyDef[] = [
     subtitle: 'CNC Precision Driveline',
     system: 'Drivetrain',
     summary:
-      'Full Sea-Doo drive shaft lineup from 451 mm to 642 mm with verified spline teeth and rotary-ring positions, every OEM revision grouped on one card.',
-    heroMetric: '17 shafts · 451–642 mm',
+      'Full Sea-Doo drive shaft lineup from 451 mm to 642 mm with verified spline teeth and rotary-ring positions, every OEM revision grouped on one card, plus the drive shaft plug.',
+    heroMetric: '17 shafts + plug · 451–642 mm',
     dialTelemetry: '457MM · 18T/18T · SEA-DOO',
     dialOrder: 1,
     orbitKey: 'drive-shaft',
-    preferredCover: '/assets/catalog/shaft-2072.webp',
+    preferredCover: '/assets/products/shaft-2072-01.webp',
   },
   {
     slug: 'wear-ring',
@@ -86,7 +86,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     dialTelemetry: '155MM · COMPOSITE',
     dialOrder: 2,
     orbitKey: 'wear-ring',
-    preferredCover: '/assets/catalog/ring-1741.webp',
+    preferredCover: '/assets/products/ring-1741-01.webp',
   },
   {
     slug: 'impeller',
@@ -99,7 +99,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     dialTelemetry: '6S5-R1321 · IMPELLER',
     dialOrder: 3,
     orbitKey: 'impeller',
-    preferredCover: '/assets/catalog/yamaha-impeller.webp',
+    preferredCover: '/assets/products/yamaha-impeller-01.webp',
   },
   {
     slug: 'impeller-shaft',
@@ -162,7 +162,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     dialTelemetry: '295501204 / 295501206',
     dialOrder: 4,
     orbitKey: 'carbon-ring-seals',
-    preferredCover: '/assets/catalog/carbon-1206.webp',
+    preferredCover: '/assets/products/carbon-1206-01.webp',
   },
   {
     slug: 'gear-unit-assy',
@@ -175,7 +175,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     dialTelemetry: '6ET-17800-10 · 27 ROLLER',
     dialOrder: 5,
     orbitKey: 'gear-unit-assy',
-    preferredCover: '/assets/catalog/gear-assembly.webp',
+    preferredCover: '/assets/products/gear-assembly-01.webp',
   },
   {
     slug: 'ignition-electrical',
@@ -183,12 +183,12 @@ const FAMILY_DEFS: FamilyDef[] = [
     subtitle: 'NGK Plugs & Starting',
     system: 'Engine & Electrical',
     summary:
-      'NGK CR9EB / DCPR8E / DCPR9E plug sets, each mapped to every OEM number that cross-references it.',
-    heroMetric: 'NGK · 3 plug families',
+      'NGK CR9EB / DCPR8E / DCPR9E / KR9EI plug sets and the start/stop switch, each mapped to every OEM number that cross-references it.',
+    heroMetric: 'NGK plugs · Start/Stop Switch',
     dialTelemetry: 'CR9EB · DCPR8E · DCPR9E',
     dialOrder: 6,
     orbitKey: 'ignition-electrical',
-    preferredCover: '/assets/catalog/spark-dcpr9e.webp',
+    preferredCover: '/assets/products/spark-dcpr9e-01.webp',
   },
   {
     slug: 'ibr-system',
@@ -201,7 +201,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     dialTelemetry: 'IBR ACTUATOR · TRACKS',
     dialOrder: 7,
     orbitKey: 'ibr-system',
-    preferredCover: '/assets/catalog/ibr-gear.webp',
+    preferredCover: '/assets/products/ibr-gear-01.webp',
   },
   {
     slug: 'gaskets-seals',
@@ -213,7 +213,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     heroMetric: 'Sea-Doo · Yamaha',
     dialTelemetry: 'HEAD · INTAKE · EXHAUST',
     dialOrder: 8,
-    preferredCover: '/assets/catalog/manifold-gasket.webp',
+    preferredCover: '/assets/products/manifold-gasket-01.webp',
   },
   {
     slug: 'engine-mounts',
@@ -261,10 +261,10 @@ const FAMILY_DEFS: FamilyDef[] = [
     subtitle: 'Deck, Latch & Fasteners',
     system: 'Body & Controls',
     summary:
-      'Hood and glove-box latches, mirror covers, speaker grilles, access caps, retainer clips, screws, studs, zinc anodes and the long lateral bumper.',
-    heroMetric: 'Latches · Trim · Fasteners',
+      'Hood and glove-box latches, mirror covers, speaker grilles, access caps, retainer clips, screws, studs, zinc anodes, plus ladders, covers, shocks, LinQ anchors and corner bumpers.',
+    heroMetric: 'Latches · Trim · Accessories',
     dialTelemetry: '264000133 · LATCHES',
-    preferredCover: '/assets/catalog/mirror-lh.webp',
+    preferredCover: '/assets/products/mirror-lh-01.webp',
   },
   {
     slug: 'controls-grips',
@@ -274,7 +274,7 @@ const FAMILY_DEFS: FamilyDef[] = [
     summary: 'Sea-Doo handlebar grip set and Yamaha 1.8L throttle body assembly.',
     heroMetric: 'Grips · Throttle Body',
     dialTelemetry: '6ET-13750-01 · GRIPS',
-    preferredCover: '/assets/catalog/throttle-body.webp',
+    preferredCover: '/assets/products/throttle-body-01.webp',
   },
   {
     slug: 'tools',
@@ -285,7 +285,7 @@ const FAMILY_DEFS: FamilyDef[] = [
       'Yamaha impeller and drive shaft removal tools plus the Sea-Doo tangled-object pliers for on-water recoveries.',
     heroMetric: 'Impeller · Shaft · Pliers',
     dialTelemetry: 'YAMAHA WORKSHOP TOOLS',
-    preferredCover: '/assets/catalog/impeller-tool.webp',
+    preferredCover: '/assets/products/impeller-tool-01.webp',
   },
 ];
 
@@ -312,7 +312,7 @@ function classifyFamilySlug(product: Product): string {
   if (/oil\s*filter|fuel\s*pump\s*filter|air\s*cleaner|filter\s*cotton|滤清器|过滤棉|空滤/.test(n))
     return 'filtration';
   if (/fuel\s*pump|fuel\s*level|fuel\s*ass|gasoline|燃油泵|油位/.test(n)) return 'fuel-system';
-  if (/spark\s*plug|starter|ignition\s*coil|camshaft|wiring\s*harness|火花塞/.test(n))
+  if (/spark\s*plug|starter|stop\s*[\/-]?\s*start|start\s*[\/-]?\s*stop|ignition\s*coil|camshaft|wiring\s*harness|火花塞|启停|启动按键/.test(n))
     return 'ignition-electrical';
   if (/engine\s*mount|mount\s*rubber|机脚/.test(n)) return 'engine-mounts';
   if (/bearing|valve|piston\s*ring|connecting\s*rod|crankshaft|轴瓦/.test(n)) return 'engine-internals';
